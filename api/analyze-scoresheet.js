@@ -79,6 +79,15 @@ module.exports = async (req, res) => {
         const finalImageData = deskew.applied ? deskew.buffer.toString('base64') : imageData;
         const finalMimeType = deskew.applied ? 'image/jpeg' : resolvedMimeType;
 
+        // 影像判讀先做：三黑表哪幾格有寫字要先知道，才能把那幾格切出來單獨數正字
+        const pixelRead = deskew.applied ? await readCheckboxes(deskew.buffer) : { applied: false, reason: 'deskew-skipped' };
+
+        // 三黑表有寫字的次數格切出來放大，跟整張照片放在同一次請求裡（不多花一次額度）
+        const tallySheet = await buildTallySheet(deskew, pixelRead).catch(err => {
+            console.warn('⚠️ 正字格子切圖失敗，改用整張辨識的數字:', err.message);
+            return null;
+        });
+
         const geminiResult = await callGemini({
             apiKey,
             imageData: finalImageData,
@@ -88,14 +97,15 @@ module.exports = async (req, res) => {
             awayTeam,
             homeRoster,
             awayRoster,
+            tallySheet,
         });
+        const tallies = readTallies(geminiResult, tallySheet);
 
         const withSides = mapSidesToTeams(geminiResult);
 
-        // 塗黑框改用影像處理判讀，蓋掉模型給的先攻／勝負（見 overrideWithPixelReading）。
+        // 勝負長條改用影像處理判讀，蓋掉模型給的答案（見 overrideWithPixelReading）。
         // 需要校正成功才有固定座標可量，校正失敗就只能沿用模型的答案。
-        const pixelRead = deskew.applied ? await readCheckboxes(deskew.buffer) : { applied: false, reason: 'deskew-skipped' };
-        const withPixelBoxes = mergeAwardCells(overrideWithPixelReading(withSides, pixelRead), pixelRead);
+        const withPixelBoxes = applyTallies(mergeAwardCells(overrideWithPixelReading(withSides, pixelRead), pixelRead), tallies);
 
         const withRosterMatch = applyRosterMatching(withPixelBoxes, homeRoster, awayRoster);
         const withCrossCheck = applyCrossCheck(withRosterMatch);
@@ -182,9 +192,22 @@ async function fetchGeminiWithRetry(url, body) {
     };
 }
 
-async function callGemini({ apiKey, imageData, mimeType, gameCode, homeTeam, awayTeam, homeRoster, awayRoster }) {
-    const prompt = buildPrompt({ gameCode, homeTeam, awayTeam, homeRoster, awayRoster });
+async function callGemini({ apiKey, imageData, mimeType, gameCode, homeTeam, awayTeam, homeRoster, awayRoster, tallySheet }) {
+    const hasTally = !!(tallySheet && tallySheet.cells.length);
+    const prompt = buildPrompt({ gameCode, homeTeam, awayTeam, homeRoster, awayRoster })
+        + (hasTally ? '\n\n' + tallyPrompt(tallySheet.cells.length) : '');
     const schema = buildResponseSchema();
+    if (hasTally) {
+        schema.properties.tallies = {
+            type: 'ARRAY',
+            items: {
+                type: 'OBJECT',
+                properties: { cell: { type: 'INTEGER' }, count: { type: 'INTEGER' }, confidence: { type: 'INTEGER' } },
+                required: ['cell', 'count', 'confidence'],
+            },
+        };
+        schema.required = [...schema.required, 'tallies'];
+    }
 
     const url = `${GEMINI_API_HOST}/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
 
@@ -193,6 +216,7 @@ async function callGemini({ apiKey, imageData, mimeType, gameCode, homeTeam, awa
             parts: [
                 { text: prompt },
                 { inlineData: { mimeType, data: imageData } },
+                ...(hasTally ? [{ inlineData: { mimeType: 'image/jpeg', data: tallySheet.image.toString('base64') } }] : []),
             ],
         }],
         generationConfig: {
@@ -248,7 +272,7 @@ function buildPrompt({ gameCode, homeTeam, awayTeam, homeRoster, awayRoster }) {
   4. 客隊選手（同上）
   5. 最右：客隊的「勝」長條框
 - 主表格下方是「三黑統計表」，左邊一張是主隊、右邊一張是客隊，各 ${AWARD_ROWS} 列。
-  每列從左到右是：選手姓名、HAT 次數、白馬次數、床次數（手寫阿拉伯數字，沒有就留白）
+  每列從左到右是：選手姓名、HAT 次數、白馬次數、床次數。次數用「正字記號」手寫計次（一筆＝1，一個完整的「正」＝5），沒有就留白
 
 各局人數：
 ${setList}
@@ -264,8 +288,10 @@ ${setList}
 6. **三黑統計表**：
    - 主隊那張的姓名只能是主隊名單中的人，客隊那張只能是客隊名單中的人
    - 整列空白（沒有寫名字）就不要回傳那一列；有回傳的列要附上 row（由上往下第幾列，1~8）
-   - 次數讀成整數；格子空白回傳 0，看不清楚回傳 null 並給低信心
-   - 這三個數字通常是 0~5 的小數字，讀到很大的數字請再確認一次
+   - 次數格是**正字記號**：請數筆畫。一個完整的「正」是 5；未完成的正字就數筆畫，筆順是：上橫(1)、中間直(2)、中間右短橫(3)、左下短直(4)、下長橫(5)
+   - 一格可能有好幾個正字，加總起來（例如「正 丅」＝7）
+   - 偶爾有人直接寫阿拉伯數字，就照數字讀
+   - 回傳整數；格子空白回傳 0，筆畫數不清楚回傳 null 並給低信心
 7. 若某個欄位字跡潦草、模糊到你沒有把握，請誠實給出低信心分數（甚至 0），**不要用猜測填一個看起來合理但沒有根據的答案**。
 8. 場次代號如果照片上有寫，讀出來放進 gameCodeOnPhoto；這場的實際場次是「${gameCode || '未提供'}」，僅供交叉核對。
 9. **塗改（劃掉重寫）的姓名**：被劃掉的名字一律不是答案，要讀補寫的那一個；只要這一格有劃掉的痕跡，就把 strikethrough 設為 true；分不出哪個才是最終答案時 name 回傳 null。
@@ -435,6 +461,89 @@ function mergeAwardCells(result, pixelRead) {
     return { ...result, awards };
 }
 
+// ===== 後處理 0.7：三黑表正字逐格計數 =====
+// 整張照片一起讀時，模型數正字常常少算一兩筆、或把下一列的字算到上一列。
+// 改成：影像判讀找出有寫字的次數格 → 每格切出來放大、編號排成一張圖 →
+// 跟整張照片放在同一次請求裡，請模型另外回傳「這幾格各有幾筆」。列與欄由影像決定，模型只負責數筆畫。
+
+const TALLY_CELL_W = 300, TALLY_CELL_H = 110, TALLY_LABEL_W = 70;
+
+async function buildTallySheet(deskew, pixelRead) {
+    if (!deskew.applied || !pixelRead.applied || !pixelRead.awards) return null;
+    const cells = [];
+    for (const side of ['home', 'away']) {
+        pixelRead.awards[side].forEach((r, i) => {
+            AWARD_KEYS.forEach(k => { if (r[k].ink) cells.push({ side, row: i + 1, key: k, box: r[k].box }); });
+        });
+    }
+    if (!cells.length) return { cells: [] };
+
+    const sharp = require('sharp');
+    const meta = await sharp(deskew.buffer).metadata();
+    const tiles = [];
+    for (let i = 0; i < cells.length; i++) {
+        const b = cells[i].box;
+        // 往內縮一點把格線切掉（格線被當成筆畫是最常見的多算），筆畫通常不會貼著格線寫
+        const padX = -Math.round((b.x2 - b.x1) * 0.06), padY = -Math.round((b.y2 - b.y1) * 0.1);
+        const left = Math.max(0, Math.round(b.x1 - padX)), top = Math.max(0, Math.round(b.y1 - padY));
+        const width = Math.min(meta.width - left, Math.round(b.x2 - b.x1 + padX * 2));
+        const height = Math.min(meta.height - top, Math.round(b.y2 - b.y1 + padY * 2));
+        const tile = await sharp(deskew.buffer).extract({ left, top, width, height })
+            .resize(TALLY_CELL_W, TALLY_CELL_H, { fit: 'contain', background: '#ffffff' }).png().toBuffer();
+        const y = i * (TALLY_CELL_H + 10);
+        tiles.push({ input: tile, left: TALLY_LABEL_W, top: y });
+        tiles.push({
+            input: Buffer.from(`<svg width="${TALLY_LABEL_W}" height="${TALLY_CELL_H}"><text x="8" y="${TALLY_CELL_H / 2 + 14}" font-size="40" font-family="Arial" font-weight="bold" fill="#c00">${i + 1}</text></svg>`),
+            left: 0, top: y,
+        });
+    }
+    const sheet = await sharp({
+        create: { width: TALLY_LABEL_W + TALLY_CELL_W, height: cells.length * (TALLY_CELL_H + 10), channels: 3, background: '#ffffff' },
+    }).composite(tiles).jpeg({ quality: 90 }).toBuffer();
+
+    if (process.env.TALLY_DEBUG) require('fs').writeFileSync(process.env.TALLY_DEBUG, sheet);
+    return { cells, image: sheet };
+}
+
+function tallyPrompt(n) {
+    return `另外附上第二張圖：從三黑統計表切下來、放大的 ${n} 個次數格，左邊紅色數字是格子編號。
+請在 tallies 裡回傳每一格的筆畫計數（cell＝編號、count＝次數、confidence＝0~100）：
+- 格子裡是「正字記號」：一個完整的「正」＝5，未完成的就數筆畫（筆順：上橫、中間直、中間右短橫、左下短直、下長橫）
+- 一格裡可能有好幾個正字，請加總；寫的是阿拉伯數字就照數字讀
+- 每一格都要回傳，數不清楚就給低信心
+- 三黑統計表 awards 的次數以這張放大圖為準`;
+}
+
+function readTallies(geminiResult, tallySheet) {
+    if (!tallySheet || !tallySheet.cells.length || !Array.isArray(geminiResult?.tallies)) return null;
+    return {
+        cells: tallySheet.cells.map((c, i) => {
+            const hit = geminiResult.tallies.find(x => x.cell === i + 1);
+            return { side: c.side, row: c.row, key: c.key, count: hit ? hit.count : null, confidence: hit ? hit.confidence : 0 };
+        }),
+    };
+}
+
+// 正字計數蓋掉整張辨識的次數；那一列整張辨識沒回傳（例如姓名讀不出來）就補一列空姓名
+function applyTallies(result, tallies) {
+    if (!tallies || !tallies.cells || !tallies.cells.length) return result;
+    const awards = { home: [...(result.awards?.home || [])], away: [...(result.awards?.away || [])] };
+    for (const t of tallies.cells) {
+        let r = awards[t.side].find(x => x.row === t.row);
+        if (!r) {
+            r = { row: t.row, player: { name: null, confidence: 0 }, hat: { value: 0, confidence: 100 }, wh: { value: 0, confidence: 100 }, bed: { value: 0, confidence: 100 } };
+            awards[t.side].push(r);
+        }
+        if (t.count === null || t.count === undefined || t.count <= 0) {
+            r[t.key] = { value: null, confidence: 0 };
+        } else {
+            r[t.key] = { value: t.count, confidence: t.confidence, tally: true };
+        }
+    }
+    for (const side of ['home', 'away']) awards[side].sort((a, b) => a.row - b.row);
+    return { ...result, awards };
+}
+
 // ===== 後處理 1：名單模糊比對 =====
 // 模型有時仍會回傳名單外的名字（尤其是低信心的情況），這裡再比對一次，
 // 不完全信任模型自己「保證只選名單內」的承諾。
@@ -455,9 +564,10 @@ function applyRosterMatching(result, homeRoster, awayRoster) {
         awayPlayers: (s.awayPlayers || []).map(p => matchAgainstRoster(p, awayRoster)),
     }));
     const awardSide = (rows, roster) => (rows || [])
-        .filter(r => r && r.player && r.player.name)
+        // 姓名讀不出來但有次數的列也要留著，後台會標紅請人手動選人
+        .filter(r => r && ((r.player && r.player.name) || ['hat', 'wh', 'bed'].some(k => r[k] && r[k].value !== 0)))
         .slice(0, AWARD_ROWS)
-        .map(r => ({ ...r, player: matchAgainstRoster(r.player, roster) }));
+        .map(r => ({ ...r, player: r.player && r.player.name ? matchAgainstRoster(r.player, roster) : { name: null, confidence: 0 } }));
     const awards = {
         home: awardSide(result.awards?.home, homeRoster),
         away: awardSide(result.awards?.away, awayRoster),

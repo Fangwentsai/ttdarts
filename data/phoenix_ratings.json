@@ -1,0 +1,313 @@
+{
+ "updatedAt": "2026-11-29",
+ "source": "隊伍報名表",
+ "teams": {
+  "Dally Bar": {
+   "阿泰": {
+    "card": "Dally.泰-Tamama衝擊波",
+    "webrate": "13.81",
+    "level": 13,
+    "icon": "images/rating30/13.webp",
+    "source": "registration"
+   },
+   "Vicky一姐": {
+    "card": "VICKY FANG",
+    "webrate": "10.91",
+    "level": 10,
+    "icon": "images/rating30/10.webp",
+    "source": "registration"
+   },
+   "小楊哥": {
+    "card": "Dally. Yuting",
+    "webrate": "11.14",
+    "level": 11,
+    "icon": "images/rating30/11.webp",
+    "source": "registration"
+   },
+   "小J": {
+    "card": "J",
+    "webrate": "5.4",
+    "level": 5,
+    "icon": "images/rating30/5.webp",
+    "source": "registration"
+   },
+   "阿德": {
+    "card": "阿卡BEN亞",
+    "webrate": "12.23",
+    "level": 12,
+    "icon": "images/rating30/12.webp",
+    "source": "registration"
+   },
+   "咚咚": {
+    "card": "咚咚",
+    "webrate": "7.92",
+    "level": 7,
+    "icon": "images/rating30/7.webp",
+    "source": "registration"
+   },
+   "羽翼": {
+    "card": "廖柏懿_羽翼",
+    "webrate": "19.27",
+    "level": 19,
+    "icon": "images/rating30/19.webp",
+    "source": "registration"
+   },
+   "小杜": {
+    "card": "G.T",
+    "webrate": "14.77",
+    "level": 14,
+    "icon": "images/rating30/14.webp",
+    "source": "registration"
+   },
+   "小黑": {
+    "card": "Blacky",
+    "webrate": "15.6",
+    "level": 15,
+    "icon": "images/rating30/15.webp",
+    "source": "registration"
+   },
+   "貝爾": {
+    "card": "蘇格蘭Bear.E",
+    "webrate": "12.05",
+    "level": 12,
+    "icon": "images/rating30/12.webp",
+    "source": "registration"
+   },
+   "大玟": {
+    "card": "Ye Min",
+    "webrate": "5.61",
+    "level": 5,
+    "icon": "images/rating30/5.webp",
+    "source": "registration"
+   },
+   "Buzz": {
+    "card": "Buzz_Yang",
+    "webrate": "4.62",
+    "level": 4,
+    "icon": "images/rating30/4.webp",
+    "source": "registration"
+   },
+   "毛毛": {
+    "card": "毛多人不怪@DallyBar.com",
+    "webrate": "9.79",
+    "level": 9,
+    "icon": "images/rating30/9.webp",
+    "source": "registration"
+   },
+   "彤彤": {
+    "card": "鏢頭乞丐",
+    "webrate": "12.24",
+    "level": 12,
+    "icon": "images/rating30/12.webp",
+    "source": "registration"
+   }
+  },
+  "夜露思哭": {
+   "馬爺": {
+    "card": "喨場 皇阿瑪",
+    "webrate": "13.04",
+    "level": 13,
+    "icon": "images/rating30/13.webp",
+    "source": "registration"
+   },
+   "喨場姐夫": {
+    "card": "神毓逍遙",
+    "webrate": "",
+    "level": 9,
+    "icon": "images/rating30/9.webp",
+    "source": "registration"
+   },
+   "Keven": {
+    "card": "喨場-Keven",
+    "webrate": "14.66",
+    "level": 14,
+    "icon": "images/rating30/14.webp",
+    "source": "registration"
+   },
+   "灰": {
+    "card": "Gray",
+    "webrate": "16.58",
+    "level": 16,
+    "icon": "images/rating30/16.webp",
+    "source": "registration"
+   },
+   "kirin": {
+    "card": "kirin",
+    "webrate": "",
+    "level": 10,
+    "icon": "images/rating30/10.webp",
+    "source": "registration"
+   },
+   "胤樺": {
+    "card": "Yin Hua",
+    "webrate": "8.96",
+    "level": 8,
+    "icon": "images/rating30/8.webp",
+    "source": "registration"
+   },
+   "凱翔": {
+    "card": "老屁股-凱翔",
+    "webrate": "17.57",
+    "level": 17,
+    "icon": "images/rating30/17.webp",
+    "source": "registration"
+   },
+   "小羅": {
+    "card": "小羅",
+    "webrate": "11.95",
+    "level": 11,
+    "icon": "images/rating30/11.webp",
+    "source": "registration"
+   },
+   "P2": {
+    "card": "Part2",
+    "webrate": "12.89",
+    "level": 12,
+    "icon": "images/rating30/12.webp",
+    "source": "registration"
+   },
+   "小碩": {
+    "card": "SHUO",
+    "webrate": "10.12",
+    "level": 10,
+    "icon": "images/rating30/10.webp",
+    "source": "registration"
+   },
+   "阿湖": {
+    "card": "ROC NAVY-斯文湖",
+    "webrate": "12.96",
+    "level": 12,
+    "icon": "images/rating30/12.webp",
+    "source": "registration"
+   },
+   "One": {
+    "card": "大澳周小龍",
+    "webrate": "",
+    "level": 9,
+    "icon": "images/rating30/9.webp",
+    "source": "registration"
+   },
+   "嶽": {
+    "card": "我是小處男",
+    "webrate": "",
+    "level": 9,
+    "icon": "images/rating30/9.webp",
+    "source": "registration"
+   }
+  },
+  "蜜蜂讚讚讚": {
+   "喨場姐姐": {
+    "card": "Cindy",
+    "webrate": "",
+    "level": 10,
+    "icon": "images/rating30/10.webp",
+    "source": "registration"
+   },
+   "J麵": {
+    "card": "James.L",
+    "webrate": "",
+    "level": 11,
+    "icon": "images/rating30/11.webp",
+    "source": "registration"
+   },
+   "Nancy": {
+    "card": "Nancy",
+    "webrate": "",
+    "level": 7,
+    "icon": "images/rating30/7.webp",
+    "source": "registration"
+   },
+   "胖胖": {
+    "card": "胖胖",
+    "webrate": "",
+    "level": 10,
+    "icon": "images/rating30/10.webp",
+    "source": "registration"
+   },
+   "丰": {
+    "card": "丰",
+    "webrate": "",
+    "level": 12,
+    "icon": "images/rating30/12.webp",
+    "source": "registration"
+   },
+   "老馬": {
+    "card": "口亮場老馬不會喝",
+    "webrate": "",
+    "level": 6,
+    "icon": "images/rating30/6.webp",
+    "source": "registration"
+   },
+   "白": {
+    "card": "林白白Annie",
+    "webrate": "",
+    "level": 7,
+    "icon": "images/rating30/7.webp",
+    "source": "registration"
+   },
+   "吉米": {
+    "card": "雞米花生米",
+    "webrate": "",
+    "level": 13,
+    "icon": "images/rating30/13.webp",
+    "source": "registration"
+   },
+   "姆哥": {
+    "card": "Sam",
+    "webrate": "",
+    "level": 10,
+    "icon": "images/rating30/10.webp",
+    "source": "registration"
+   },
+   "詹": {
+    "card": "梁山伯住陰廟",
+    "webrate": "",
+    "level": 7,
+    "icon": "images/rating30/7.webp",
+    "source": "registration"
+   },
+   "鍋鍋": {
+    "card": "鍋鍋",
+    "webrate": "",
+    "level": 15,
+    "icon": "images/rating30/15.webp",
+    "source": "registration"
+   },
+   "妮可": {
+    "card": "Nicole",
+    "webrate": "",
+    "level": 10,
+    "icon": "images/rating30/10.webp",
+    "source": "registration"
+   },
+   "凱凱": {
+    "card": "凱凱",
+    "webrate": "",
+    "level": 12,
+    "icon": "images/rating30/12.webp",
+    "source": "registration"
+   },
+   "Grey": {
+    "card": "Grey",
+    "webrate": "",
+    "level": 12,
+    "icon": "images/rating30/12.webp",
+    "source": "registration"
+   },
+   "小柯": {
+    "card": "sousuke.",
+    "webrate": "8.85",
+    "level": 8,
+    "icon": "images/rating30/8.webp",
+    "source": "registration"
+   },
+   "查理": {
+    "card": "Charlie Yen",
+    "webrate": "",
+    "level": 11,
+    "icon": "images/rating30/11.webp",
+    "source": "registration"
+   }
+  }
+ }
+}

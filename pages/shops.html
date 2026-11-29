@@ -12,75 +12,60 @@
             .teams-container { max-width: 860px; margin: 0 auto; padding: 16px; }
             .teams-title { color: #101A2C; font-size: 1.5rem; margin: 4px 0 16px; border-left: 5px solid #D4A845; padding-left: 10px; }
             .team-card { background: #fff; border: 1px solid #e3e6ec; border-radius: 12px; margin-bottom: 12px; overflow: hidden; box-shadow: 0 2px 6px rgba(16,26,44,.06); }
-            .team-card summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 16px 18px; background: #101A2C; color: #fff; }
+            .team-card summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: #101A2C; color: #fff; }
             .team-card summary::-webkit-details-marker { display: none; }
-            .team-name { font-size: 1.25rem; font-weight: 700; color: #D4A845; }
-            .team-meta { font-size: .9rem; color: #c9d1dd; flex: 1; }
+            .team-head { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+            .team-name { font-size: 1.3rem; font-weight: 700; color: #D4A845; }
+            .team-shop { font-size: .88rem; color: #c9d1dd; }
             .team-arrow { color: #D4A845; transition: transform .2s; }
             .team-card[open] .team-arrow { transform: rotate(180deg); }
-            .team-body { padding: 14px 18px 18px; }
-            .team-body h3 { font-size: 1rem; color: #101A2C; margin: 0 0 10px; }
-            .player-list { list-style: none; padding: 0; margin: 0 0 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
-            .player-list li { background: #f4f6f9; border-left: 3px solid #149E96; border-radius: 6px; padding: 7px 10px; font-size: .95rem; }
-            .team-shop { border-top: 1px dashed #d5dae2; padding-top: 12px; font-size: .9rem; color: #555; }
-            .shop-label { font-size: .8rem; color: #149E96; font-weight: 700; margin-bottom: 4px; }
-            .shop-line { margin: 2px 0; }
-            .shop-map { display: inline-block; margin-top: 8px; color: #149E96; text-decoration: none; font-weight: 600; }
-            .shop-map:hover { text-decoration: underline; }
+            .team-body { padding: 12px 18px 18px; }
+            .team-sub { font-size: .85rem; color: #666; margin-bottom: 12px; }
+            .team-sub a { color: #149E96; font-weight: 600; text-decoration: none; }
+            .player-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+            .player-list li { display: flex; align-items: center; gap: 8px; background: #f4f6f9; border-left: 3px solid #149E96; border-radius: 6px; padding: 6px 10px; }
+            .player-list .lv { width: 30px; height: 30px; flex: none; }
+            .player-list .pname { flex: 1; font-size: .98rem; color: #101A2C; }
+            .player-list .plv { font-size: .8rem; color: #888; }
         </style>
         <h1 class="teams-title">參賽隊伍</h1>
         <details class="team-card" id="dally-bar">
             <summary>
-                <span class="team-name">Dally Bar</span>
-                <span class="team-meta">14 人・主場 Dally Bar</span>
+                <div class="team-head">
+                    <span class="team-name">Dally Bar</span>
+                    <span class="team-shop">📍 Dally Bar　臺北市中山區民生東路二段8號2樓</span>
+                </div>
                 <span class="team-arrow" aria-hidden="true">▾</span>
             </summary>
             <div class="team-body">
-                <h3>選手名單</h3>
-                <ul class="player-list"><li>阿泰</li><li>Vicky一姐</li><li>小楊哥</li><li>小J</li><li>阿德</li><li>咚咚</li><li>羽翼</li><li>小杜</li><li>小黑</li><li>貝爾</li><li>大玟</li><li>Buzz</li><li>毛毛</li><li>彤彤</li></ul>
-                <div class="team-shop">
-                    <div class="shop-label">主場店家</div>
-                    <div class="shop-line"><strong>Dally Bar</strong></div>
-                    <div class="shop-line">臺北市中山區民生東路二段8號2樓</div>
-                    
-                    <a class="shop-map" href="https://www.google.com/maps/search/?api=1&query=Dally%20Bar%20%E8%87%BA%E5%8C%97%E5%B8%82%E4%B8%AD%E5%B1%B1%E5%8D%80%E6%B0%91%E7%94%9F%E6%9D%B1%E8%B7%AF%E4%BA%8C%E6%AE%B58%E8%99%9F2%E6%A8%93" target="_blank" rel="noopener">Google 地圖導航</a>
-                </div>
+                <div class="team-sub">14 位選手　｜　<a href="https://www.google.com/maps/search/?api=1&query=Dally%20Bar%20%E8%87%BA%E5%8C%97%E5%B8%82%E4%B8%AD%E5%B1%B1%E5%8D%80%E6%B0%91%E7%94%9F%E6%9D%B1%E8%B7%AF%E4%BA%8C%E6%AE%B58%E8%99%9F2%E6%A8%93" target="_blank" rel="noopener">Google 地圖導航</a></div>
+                <ul class="player-list"><li><img class="lv" src="images/rating30/19.webp" alt="Lv19" title="廖柏懿_羽翼　rating 19.27" loading="lazy"><span class="pname">羽翼</span><span class="plv">Lv19</span></li><li><img class="lv" src="images/rating30/15.webp" alt="Lv15" title="Blacky　rating 15.6" loading="lazy"><span class="pname">小黑</span><span class="plv">Lv15</span></li><li><img class="lv" src="images/rating30/14.webp" alt="Lv14" title="G.T　rating 14.77" loading="lazy"><span class="pname">小杜</span><span class="plv">Lv14</span></li><li><img class="lv" src="images/rating30/13.webp" alt="Lv13" title="Dally.泰-Tamama衝擊波　rating 13.81" loading="lazy"><span class="pname">阿泰</span><span class="plv">Lv13</span></li><li><img class="lv" src="images/rating30/12.webp" alt="Lv12" title="阿卡BEN亞　rating 12.23" loading="lazy"><span class="pname">阿德</span><span class="plv">Lv12</span></li><li><img class="lv" src="images/rating30/12.webp" alt="Lv12" title="蘇格蘭Bear.E　rating 12.05" loading="lazy"><span class="pname">貝爾</span><span class="plv">Lv12</span></li><li><img class="lv" src="images/rating30/12.webp" alt="Lv12" title="鏢頭乞丐　rating 12.24" loading="lazy"><span class="pname">彤彤</span><span class="plv">Lv12</span></li><li><img class="lv" src="images/rating30/11.webp" alt="Lv11" title="Dally. Yuting　rating 11.14" loading="lazy"><span class="pname">小楊哥</span><span class="plv">Lv11</span></li><li><img class="lv" src="images/rating30/10.webp" alt="Lv10" title="VICKY FANG　rating 10.91" loading="lazy"><span class="pname">Vicky一姐</span><span class="plv">Lv10</span></li><li><img class="lv" src="images/rating30/9.webp" alt="Lv9" title="毛多人不怪@DallyBar.com　rating 9.79" loading="lazy"><span class="pname">毛毛</span><span class="plv">Lv9</span></li><li><img class="lv" src="images/rating30/7.webp" alt="Lv7" title="咚咚　rating 7.92" loading="lazy"><span class="pname">咚咚</span><span class="plv">Lv7</span></li><li><img class="lv" src="images/rating30/5.webp" alt="Lv5" title="J　rating 5.4" loading="lazy"><span class="pname">小J</span><span class="plv">Lv5</span></li><li><img class="lv" src="images/rating30/5.webp" alt="Lv5" title="Ye Min　rating 5.61" loading="lazy"><span class="pname">大玟</span><span class="plv">Lv5</span></li><li><img class="lv" src="images/rating30/4.webp" alt="Lv4" title="Buzz_Yang　rating 4.62" loading="lazy"><span class="pname">Buzz</span><span class="plv">Lv4</span></li></ul>
             </div>
         </details>
         <details class="team-card" id="yelu">
             <summary>
-                <span class="team-name">夜露思哭</span>
-                <span class="team-meta">13 人・主場 喨場</span>
+                <div class="team-head">
+                    <span class="team-name">夜露思哭</span>
+                    <span class="team-shop">📍 喨場　臺北市中山區民權東路一段70巷12號1樓</span>
+                </div>
                 <span class="team-arrow" aria-hidden="true">▾</span>
             </summary>
             <div class="team-body">
-                <h3>選手名單</h3>
-                <ul class="player-list"><li>馬爺</li><li>喨場姐夫</li><li>Keven</li><li>灰</li><li>kirin</li><li>胤樺</li><li>凱翔</li><li>小羅</li><li>P2</li><li>小碩</li><li>阿湖</li><li>One</li><li>嶽</li></ul>
-                <div class="team-shop">
-                    <div class="shop-label">主場店家</div>
-                    <div class="shop-line"><strong>喨場</strong></div>
-                    <div class="shop-line">臺北市中山區民權東路一段70巷12號1樓</div>
-                    <div class="shop-line">晚上六點營業・週日店休</div>
-                    <a class="shop-map" href="https://www.google.com/maps/search/?api=1&query=%E5%96%A8%E5%A0%B4%20%E8%87%BA%E5%8C%97%E5%B8%82%E4%B8%AD%E5%B1%B1%E5%8D%80%E6%B0%91%E6%AC%8A%E6%9D%B1%E8%B7%AF%E4%B8%80%E6%AE%B570%E5%B7%B712%E8%99%9F1%E6%A8%93" target="_blank" rel="noopener">Google 地圖導航</a>
-                </div>
+                <div class="team-sub">13 位選手　｜　晚上六點營業・週日店休　｜　<a href="https://www.google.com/maps/search/?api=1&query=%E5%96%A8%E5%A0%B4%20%E8%87%BA%E5%8C%97%E5%B8%82%E4%B8%AD%E5%B1%B1%E5%8D%80%E6%B0%91%E6%AC%8A%E6%9D%B1%E8%B7%AF%E4%B8%80%E6%AE%B570%E5%B7%B712%E8%99%9F1%E6%A8%93" target="_blank" rel="noopener">Google 地圖導航</a></div>
+                <ul class="player-list"><li><img class="lv" src="images/rating30/17.webp" alt="Lv17" title="老屁股-凱翔　rating 17.57" loading="lazy"><span class="pname">凱翔</span><span class="plv">Lv17</span></li><li><img class="lv" src="images/rating30/16.webp" alt="Lv16" title="Gray　rating 16.58" loading="lazy"><span class="pname">灰</span><span class="plv">Lv16</span></li><li><img class="lv" src="images/rating30/14.webp" alt="Lv14" title="喨場-Keven　rating 14.66" loading="lazy"><span class="pname">Keven</span><span class="plv">Lv14</span></li><li><img class="lv" src="images/rating30/13.webp" alt="Lv13" title="喨場 皇阿瑪　rating 13.04" loading="lazy"><span class="pname">馬爺</span><span class="plv">Lv13</span></li><li><img class="lv" src="images/rating30/12.webp" alt="Lv12" title="Part2　rating 12.89" loading="lazy"><span class="pname">P2</span><span class="plv">Lv12</span></li><li><img class="lv" src="images/rating30/12.webp" alt="Lv12" title="ROC NAVY-斯文湖　rating 12.96" loading="lazy"><span class="pname">阿湖</span><span class="plv">Lv12</span></li><li><img class="lv" src="images/rating30/11.webp" alt="Lv11" title="小羅　rating 11.95" loading="lazy"><span class="pname">小羅</span><span class="plv">Lv11</span></li><li><img class="lv" src="images/rating30/10.webp" alt="Lv10" title="kirin" loading="lazy"><span class="pname">kirin</span><span class="plv">Lv10</span></li><li><img class="lv" src="images/rating30/10.webp" alt="Lv10" title="SHUO　rating 10.12" loading="lazy"><span class="pname">小碩</span><span class="plv">Lv10</span></li><li><img class="lv" src="images/rating30/9.webp" alt="Lv9" title="神毓逍遙" loading="lazy"><span class="pname">喨場姐夫</span><span class="plv">Lv9</span></li><li><img class="lv" src="images/rating30/9.webp" alt="Lv9" title="大澳周小龍" loading="lazy"><span class="pname">One</span><span class="plv">Lv9</span></li><li><img class="lv" src="images/rating30/9.webp" alt="Lv9" title="我是小處男" loading="lazy"><span class="pname">嶽</span><span class="plv">Lv9</span></li><li><img class="lv" src="images/rating30/8.webp" alt="Lv8" title="Yin Hua　rating 8.96" loading="lazy"><span class="pname">胤樺</span><span class="plv">Lv8</span></li></ul>
             </div>
         </details>
         <details class="team-card" id="mifeng">
             <summary>
-                <span class="team-name">蜜蜂讚讚讚</span>
-                <span class="team-meta">16 人・主場 喨場</span>
+                <div class="team-head">
+                    <span class="team-name">蜜蜂讚讚讚</span>
+                    <span class="team-shop">📍 喨場　臺北市中山區民權東路一段70巷12號1樓</span>
+                </div>
                 <span class="team-arrow" aria-hidden="true">▾</span>
             </summary>
             <div class="team-body">
-                <h3>選手名單</h3>
-                <ul class="player-list"><li>喨場姐姐</li><li>J麵</li><li>Nancy</li><li>胖胖</li><li>丰</li><li>老馬</li><li>白</li><li>吉米</li><li>姆哥</li><li>詹</li><li>鍋鍋</li><li>妮可</li><li>凱凱</li><li>Grey</li><li>小柯</li><li>查理</li></ul>
-                <div class="team-shop">
-                    <div class="shop-label">主場店家</div>
-                    <div class="shop-line"><strong>喨場</strong></div>
-                    <div class="shop-line">臺北市中山區民權東路一段70巷12號1樓</div>
-                    <div class="shop-line">晚上六點營業・週日店休</div>
-                    <a class="shop-map" href="https://www.google.com/maps/search/?api=1&query=%E5%96%A8%E5%A0%B4%20%E8%87%BA%E5%8C%97%E5%B8%82%E4%B8%AD%E5%B1%B1%E5%8D%80%E6%B0%91%E6%AC%8A%E6%9D%B1%E8%B7%AF%E4%B8%80%E6%AE%B570%E5%B7%B712%E8%99%9F1%E6%A8%93" target="_blank" rel="noopener">Google 地圖導航</a>
-                </div>
+                <div class="team-sub">16 位選手　｜　晚上六點營業・週日店休　｜　<a href="https://www.google.com/maps/search/?api=1&query=%E5%96%A8%E5%A0%B4%20%E8%87%BA%E5%8C%97%E5%B8%82%E4%B8%AD%E5%B1%B1%E5%8D%80%E6%B0%91%E6%AC%8A%E6%9D%B1%E8%B7%AF%E4%B8%80%E6%AE%B570%E5%B7%B712%E8%99%9F1%E6%A8%93" target="_blank" rel="noopener">Google 地圖導航</a></div>
+                <ul class="player-list"><li><img class="lv" src="images/rating30/15.webp" alt="Lv15" title="鍋鍋" loading="lazy"><span class="pname">鍋鍋</span><span class="plv">Lv15</span></li><li><img class="lv" src="images/rating30/13.webp" alt="Lv13" title="雞米花生米" loading="lazy"><span class="pname">吉米</span><span class="plv">Lv13</span></li><li><img class="lv" src="images/rating30/12.webp" alt="Lv12" title="丰" loading="lazy"><span class="pname">丰</span><span class="plv">Lv12</span></li><li><img class="lv" src="images/rating30/12.webp" alt="Lv12" title="凱凱" loading="lazy"><span class="pname">凱凱</span><span class="plv">Lv12</span></li><li><img class="lv" src="images/rating30/12.webp" alt="Lv12" title="Grey" loading="lazy"><span class="pname">Grey</span><span class="plv">Lv12</span></li><li><img class="lv" src="images/rating30/11.webp" alt="Lv11" title="James.L" loading="lazy"><span class="pname">J麵</span><span class="plv">Lv11</span></li><li><img class="lv" src="images/rating30/11.webp" alt="Lv11" title="Charlie Yen" loading="lazy"><span class="pname">查理</span><span class="plv">Lv11</span></li><li><img class="lv" src="images/rating30/10.webp" alt="Lv10" title="Cindy" loading="lazy"><span class="pname">喨場姐姐</span><span class="plv">Lv10</span></li><li><img class="lv" src="images/rating30/10.webp" alt="Lv10" title="胖胖" loading="lazy"><span class="pname">胖胖</span><span class="plv">Lv10</span></li><li><img class="lv" src="images/rating30/10.webp" alt="Lv10" title="Sam" loading="lazy"><span class="pname">姆哥</span><span class="plv">Lv10</span></li><li><img class="lv" src="images/rating30/10.webp" alt="Lv10" title="Nicole" loading="lazy"><span class="pname">妮可</span><span class="plv">Lv10</span></li><li><img class="lv" src="images/rating30/8.webp" alt="Lv8" title="sousuke.　rating 8.85" loading="lazy"><span class="pname">小柯</span><span class="plv">Lv8</span></li><li><img class="lv" src="images/rating30/7.webp" alt="Lv7" title="Nancy" loading="lazy"><span class="pname">Nancy</span><span class="plv">Lv7</span></li><li><img class="lv" src="images/rating30/7.webp" alt="Lv7" title="林白白Annie" loading="lazy"><span class="pname">白</span><span class="plv">Lv7</span></li><li><img class="lv" src="images/rating30/7.webp" alt="Lv7" title="梁山伯住陰廟" loading="lazy"><span class="pname">詹</span><span class="plv">Lv7</span></li><li><img class="lv" src="images/rating30/6.webp" alt="Lv6" title="口亮場老馬不會喝" loading="lazy"><span class="pname">老馬</span><span class="plv">Lv6</span></li></ul>
             </div>
         </details>
     </div>

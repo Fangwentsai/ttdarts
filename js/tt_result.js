@@ -19,9 +19,13 @@ function ttEsc(t) {
     return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+// 跟難找聯賽一樣：四人賽兩行、每行兩人；雙人賽一行用逗號隔開
 function ttNames(list) {
-    const n = list.length;
-    return list.map(x => '<div class="nm' + (n >= 3 ? ' n' + n : '') + '">' + ttEsc(x) + '</div>').join('');
+    if (list.length >= 4) {
+        return '<div class="nm n4">' + ttEsc(list.slice(0, 2).join(', ')) + '<br>' + ttEsc(list.slice(2).join(', ')) + '</div>';
+    }
+    if (list.length === 3) return '<div class="nm n3">' + ttEsc(list.join(', ')) + '</div>';
+    return '<div class="nm">' + ttEsc(list.join(', ')) + '</div>';
 }
 
 function ttCmpRow(label, h, a) {

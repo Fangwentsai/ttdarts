@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>賽果示範：Dally Bar vs. sixth | TTDarts</title>
+    <link rel="stylesheet" href="../../../styles/common/game_result.css">
+    <link rel="stylesheet" href="../../../styles/common/match-result.css?v=20261129">
+    <style>.tt-stat td.aw { color:#B8892E; font-weight:bold; } .tt-stat td, .tt-stat th { text-align:center; } .tt-stat td:first-child, .tt-stat th:first-child { text-align:left; }
+    .demo-note { max-width:760px; margin:0 auto; background:#fff8e6; color:#7a5a00; font-size:12px; padding:8px 16px; }</style>
+</head>
+<body>
+    <div class="demo-note">示範頁：資料取自鳳凰官網 第16屆條通聯盟 11/17 賽果，套用 TTDarts 賽果版型</div>
+    <div class="container" id="matchResult"></div>
+<script src="../../../js/tt_result.js?v=20261129"></script>
+<script>
+const ttMeta = {"date": "11/17（二）", "venue": "Dally Bar", "home": "Dally Bar", "away": "sixth", "types": {"1": "單人 Count Up", "2": "單人 501 DI/DO", "3": "雙人 Half It", "4": "單人 501 OI/OO 女子賽", "5": "單人 Cricket", "6": "雙人 VS ARCHERY", "7": "四人 901 OI/OO", "8": "單人 701 OI/MO", "9": "雙人 Cricket", "10": "雙人 HIDDEN CR", "11": "單人 HYPER JUMP", "12": "單人 501 硬式 OI/DO", "13": "雙人 701 TEAM FREEZE", "14": "雙人 701 OI/OO", "15": "四人 Cricket"}};
+const ttSets = [{"set": 1, "home": ["咚咚"], "away": ["朱○"], "winner": "home"}, {"set": 2, "home": ["羽翼"], "away": ["蕭○哲"], "winner": "home"}, {"set": 3, "home": ["許○安", "阿泰"], "away": ["蕭○哲", "鄭○凱"], "winner": "away"}, {"set": 4, "home": ["大玟"], "away": ["朱○"], "winner": "home"}, {"set": 5, "home": ["小黑"], "away": ["錢○勳"], "winner": "away"}, {"set": 6, "home": ["阿德", "大玟"], "away": ["高○宏", "蕭○哲"], "winner": "away"}, {"set": 7, "home": ["羽翼", "許○安", "貝爾", "小J"], "away": ["蕭○哲", "鄭○凱", "錢○勳", "高○宏"], "winner": "home"}, {"set": 8, "home": ["許○安"], "away": ["錢○勳"], "winner": "away"}, {"set": 9, "home": ["阿德", "咚咚"], "away": ["錢○勳", "朱○"], "winner": "home"}, {"set": 10, "home": ["小黑", "貝爾"], "away": ["李○潾", "朱○"], "winner": "away"}, {"set": 11, "home": ["小J"], "away": ["鄭○凱"], "winner": "away"}, {"set": 12, "home": ["小杜"], "away": ["錢○勳"], "winner": "away"}, {"set": 13, "home": ["小杜", "Vicky一姐"], "away": ["李○潾", "林○宣"], "winner": "home"}, {"set": 14, "home": ["阿泰", "Buzz"], "away": ["蕭○哲", "高○宏"], "winner": "home"}, {"set": 15, "home": ["羽翼", "Vicky一姐", "小杜", "Buzz"], "away": ["蕭○哲", "李○潾", "錢○勳", "鄭○凱"], "winner": "away"}];
+const ttAwards = {"home": [{"name": "羽翼", "hat": 0, "wh": 0, "bed": 0}, {"name": "阿德", "hat": 0, "wh": 0, "bed": 0}, {"name": "許○安", "hat": 0, "wh": 0, "bed": 0}, {"name": "阿泰", "hat": 0, "wh": 0, "bed": 0}, {"name": "小杜", "hat": 2, "wh": 0, "bed": 0}, {"name": "貝爾", "hat": 0, "wh": 0, "bed": 0}, {"name": "Vicky一姐", "hat": 0, "wh": 0, "bed": 0}, {"name": "咚咚", "hat": 0, "wh": 0, "bed": 0}, {"name": "小黑", "hat": 1, "wh": 0, "bed": 0}, {"name": "Buzz", "hat": 0, "wh": 0, "bed": 0}, {"name": "大玟", "hat": 0, "wh": 0, "bed": 0}, {"name": "小J", "hat": 0, "wh": 0, "bed": 0}], "away": [{"name": "錢○勳", "hat": 1, "wh": 0, "bed": 0}, {"name": "李○潾", "hat": 0, "wh": 0, "bed": 0}, {"name": "蕭○哲", "hat": 1, "wh": 0, "bed": 0}, {"name": "高○宏", "hat": 0, "wh": 0, "bed": 0}, {"name": "鄭○凱", "hat": 0, "wh": 0, "bed": 0}, {"name": "林○宣", "hat": 0, "wh": 0, "bed": 0}, {"name": "朱○", "hat": 0, "wh": 0, "bed": 0}]};
+renderTTResult(ttMeta, ttSets, ttAwards);
+</script>
+</body>
+</html>

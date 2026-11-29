@@ -235,7 +235,7 @@ const CHECKBOX_LAYOUT = [
     }
 ];
 
-// 三黑統計表：每列高 rowHeight、從 rowTop 開始；各欄是 [左 x, 右 x]
+// 獎勵紀錄表：每列高 rowHeight、從 rowTop 開始；各欄是 [左 x, 右 x]
 const AWARD_LAYOUT = {
     "rowTop": 1066,
     "rowHeight": 36,

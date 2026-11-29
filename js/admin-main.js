@@ -46,7 +46,7 @@ const MATCH_WIN_BONUS = 2;
 // 一般選手每場最多出賽 8 局
 const MAX_SETS_PER_PLAYER = 8;
 
-// 三黑統計：每隊最多 8 列 { name, hat, wh, bed }
+// 獎勵紀錄：每隊最多 8 列 { name, hat, wh, bed }
 const AWARD_ROWS = 8;
 let awardsData = { home: [], away: [] };
 
@@ -985,11 +985,11 @@ function validateGameData() {
         });
     }
 
-    // 三黑統計：有填數字就要有名字
+    // 獎勵紀錄：有填數字就要有名字
     for (const team of ['home', 'away']) {
         awardsData[team].forEach((r, idx) => {
             const hasCount = (r.tb || 0) + (r.hat || 0) + (r.wh || 0) + (r.bed || 0) > 0;
-            if (hasCount && !r.name) missingData.push(`${team === 'home' ? '主隊' : '客隊'}三黑統計第 ${idx + 1} 列有次數但沒有選手`);
+            if (hasCount && !r.name) missingData.push(`${team === 'home' ? '主隊' : '客隊'}獎勵紀錄第 ${idx + 1} 列有次數但沒有選手`);
         });
     }
     
@@ -1032,7 +1032,7 @@ async function saveGameData() {
     const confirmMessage = `請確認比賽結果：\n\n比賽：${payload.gameId}\n\n` +
         `${payload.homeTeam}：勝 ${homeWins} 局，積分 ${homeTotal}\n` +
         `${payload.awayTeam}：勝 ${awayWins} 局，積分 ${awayTotal}\n\n` +
-        `三黑統計：${awardLines.length ? '\n' + awardLines.join('\n') : '無'}\n\n確認無誤後將寫入`;
+        `獎勵紀錄：${awardLines.length ? '\n' + awardLines.join('\n') : '無'}\n\n確認無誤後將寫入`;
 
     if (confirm(confirmMessage)) {
         await saveToTTGas(payload);
@@ -1094,7 +1094,7 @@ async function saveToTTGas(payload) {
     }
 }
 
-// ===== 三黑統計表 =====
+// ===== 獎勵紀錄表 =====
 function teamRoster(team) {
     if (!currentGame) return [];
     const name = team === 'home' ? currentGame.home : currentGame.away;

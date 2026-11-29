@@ -68,7 +68,7 @@ const SETS = 15;
         if (Math.abs(row.winLeft.y1 - row.winRight.y1) > 12) throw new Error(`SET${row.set} 左右長條沒有對齊`);
     }
 
-    // ---- 三黑統計表的格子 ----
+    // ---- 獎勵紀錄表的格子 ----
     // 表格在最後一列長條下方：找黑底表頭（整列幾乎全黑的區段），表頭下緣到
     // 下方計分表之間平分成 AWARD_ROWS 列；直線用整段的暗像素比例找。
     const AWARD_ROWS = 8;
@@ -85,7 +85,7 @@ const SETS = 15;
             headTop = -1;
         }
     }
-    if (headTop < 0) throw new Error('找不到三黑表表頭');
+    if (headTop < 0) throw new Error('找不到獎勵紀錄表表頭');
     const vlines = [];
     for (let x = 0; x < W; x++) {
         let c = 0; for (let y = headBottom + 5; y < headBottom + 200; y++) if (isDark(x, y)) c++;
@@ -93,7 +93,7 @@ const SETS = 15;
     }
     // 預期 12 條直線（左表 6 條、右表 6 條：姓名、三黑、HAT、白馬、床 五欄），取每表各自的 6 條
     const leftV = vlines.filter(x => x < W / 2), rightV = vlines.filter(x => x > W / 2);
-    if (leftV.length < 6 || rightV.length < 6) throw new Error(`三黑表直線數量不對：${vlines.join(',')}`);
+    if (leftV.length < 6 || rightV.length < 6) throw new Error(`獎勵紀錄表直線數量不對：${vlines.join(',')}`);
     const L = leftV.slice(-6), R = rightV.slice(0, 6);
     // 列高：表頭下方的橫線間距取中位數（列分隔線跟表格下緣、下方計分表的框線
     // 長得一樣，不能直接找「下緣」那條線）
@@ -105,18 +105,18 @@ const SETS = 15;
     // 只取間距像「一列」的線（排除表頭下緣、計分表框線），用頭尾平均算列高，誤差不會逐列累積
     const step = hlines.slice(1).map((y, k) => y - hlines[k]).sort((a, b) => a - b)[1] || 0;
     const rowLines = hlines.filter((y, k) => k === 0 || Math.abs((y - hlines[k - 1]) - step) <= 3 || Math.abs((y - hlines[k - 1]) - 2 * step) <= 4);
-    if (rowLines.length < 3) throw new Error('三黑表橫線太少：' + hlines.join(','));
+    if (rowLines.length < 3) throw new Error('獎勵紀錄表橫線太少：' + hlines.join(','));
     const nSteps = Math.round((rowLines[rowLines.length - 1] - rowLines[0]) / step);
     const exactStep = (rowLines[rowLines.length - 1] - rowLines[0]) / nSteps;
     const tableBottom = headBottom + exactStep * AWARD_ROWS;
-    console.log('三黑表橫線', hlines.join(','), '列高', exactStep.toFixed(2));
+    console.log('獎勵紀錄表橫線', hlines.join(','), '列高', exactStep.toFixed(2));
     const rowH = (tableBottom - headBottom) / AWARD_ROWS;
     const cols = xs => ({ name: [xs[0], xs[1]], tb: [xs[1], xs[2]], hat: [xs[2], xs[3]], wh: [xs[3], xs[4]], bed: [xs[4], xs[5]] });
     const awardLayout = {
         rowTop: headBottom, rowHeight: +rowH.toFixed(2), rows: AWARD_ROWS,
         home: cols(L), away: cols(R),
     };
-    console.log('三黑表', JSON.stringify(awardLayout));
+    console.log('獎勵紀錄表', JSON.stringify(awardLayout));
 
     const out = `/**
  * 分紙上 30 個勝負長條在校正後畫布（${W} x ${H}）上的座標。
@@ -129,7 +129,7 @@ const SETS = 15;
 
 const CHECKBOX_LAYOUT = ${JSON.stringify(layout, null, 4)};
 
-// 三黑統計表：每列高 rowHeight、從 rowTop 開始；各欄是 [左 x, 右 x]
+// 獎勵紀錄表：每列高 rowHeight、從 rowTop 開始；各欄是 [左 x, 右 x]
 const AWARD_LAYOUT = ${JSON.stringify(awardLayout, null, 4)};
 
 module.exports = { CHECKBOX_LAYOUT, AWARD_LAYOUT };

@@ -42,7 +42,7 @@ async function readCheckboxes(rectifiedBuffer) {
             return { set: row.set, winner: decidePair(cov.winLeft, cov.winRight), coverage: cov, located: { left, right } };
         });
 
-        // 三黑表跟主表格一起印在同一張紙上，用最後幾列長條實際找到的位移當作表格的位移
+        // 獎勵紀錄表跟主表格一起印在同一張紙上，用最後幾列長條實際找到的位移當作表格的位移
         const tail = sets.slice(-3);
         const shift = (key, k1) => tail.reduce((acc, r) => acc
             + (r.located.left[key] - CHECKBOX_LAYOUT[r.set - 1].winLeft[key])
@@ -144,7 +144,7 @@ function coverage(img, box, offset) {
 }
 
 /**
- * 三黑統計表：只判斷每一格「有沒有寫東西」，不讀數字（數字交給模型）。
+ * 獎勵紀錄表：只判斷每一格「有沒有寫東西」，不讀數字（數字交給模型）。
  *
  * 實測模型讀數字本身沒問題，但常把數字放錯欄（HAT 的 2 回成白馬），跟舊分紙
  * 先攻／勝負被讀反是同一類空間錯誤。所以哪一格有寫由影像決定，模型只負責

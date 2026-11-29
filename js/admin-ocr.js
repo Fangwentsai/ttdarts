@@ -2,11 +2,11 @@
  * Admin：拍照辨識分紙
  *
  * 流程：選好場次 → 拍照（含即時定位點偵測）→ 送 /api/analyze-scoresheet
- *      → 直接寫進 15 局表單和三黑統計表，並在欄位上標色
+ *      → 直接寫進 15 局表單和獎勵紀錄表，並在欄位上標色
  *
  * 辨識品質目前是兩種等級（見 SCORESHEET_OCR.md），所以標色而不是一律照填：
  *   勝負長條走影像處理，判不出來會誠實回 unclear，可以信任；
- *   三黑表「哪一格有寫」走影像處理、「寫的是幾」走 Gemini；
+ *   獎勵紀錄表「哪一格有寫」走影像處理、「寫的是幾」走 Gemini；
  *   姓名走 Gemini，信心分數不論對錯都落在 90~95，還沒有鑑別力。
  * 沒把握的填了但標黃底、讀不出來的留空標紅底，兩者都要人工過目。
  */
@@ -245,7 +245,7 @@
             }
         }
 
-        // 三黑統計：依分紙上的列順序填入；數字沒把握標黃、讀不出來留空標紅
+        // 獎勵紀錄：依分紙上的列順序填入；數字沒把握標黃、讀不出來留空標紅
         const awardsOut = { home: [], away: [] };
         for (const team of ['home', 'away']) {
             for (const r of (data.awards && data.awards[team]) || []) {
@@ -273,7 +273,7 @@
         const cc = data.crossCheck || {};
         const alerts = [];
         if (data.deskew && !data.deskew.applied) {
-            alerts.push('四角定位點沒抓到，這張沒做透視校正，勝負和三黑表的可信度會明顯下降，建議重拍');
+            alerts.push('四角定位點沒抓到，這張沒做透視校正，勝負和獎勵紀錄表的可信度會明顯下降，建議重拍');
         }
         if (!cc.sumValid) {
             alerts.push(`讀出的勝局數是 ${cc.computedHomeWins}:${cc.computedAwayWins}，合計不到 15 局，有局的勝負沒讀出來`);
@@ -282,7 +282,7 @@
             alerts.push('出賽超過 8 局：' + cc.overLimit.map(r => `${r.name}（${r.count} 局）`).join('、'));
         }
         if ((cc.awardsWithoutPlay || []).length) {
-            alerts.push('三黑表上的選手本場沒有出賽，可能認錯人：' + cc.awardsWithoutPlay.map(r => r.name).join('、'));
+            alerts.push('獎勵紀錄表上的選手本場沒有出賽，可能認錯人：' + cc.awardsWithoutPlay.map(r => r.name).join('、'));
         }
 
         const summary = `已填入表單。<b>黃底 ${warn} 項</b>請確認、<b>紅底 ${miss} 項</b>需自行選擇。點過該欄位即視為已確認。`;

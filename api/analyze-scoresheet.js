@@ -1,7 +1,7 @@
 /**
  * Vercel API Route: 分紙照片辨識
  *
- * 收到一張分紙照片 + 該場兩隊名單，辨識條通 15 局的選手、勝負，以及獎項統計表（三黑／HAT／白馬／床），
+ * 收到一張分紙照片 + 該場兩隊名單，辨識條通 15 局的選手、勝負，以及獎勵紀錄表（三黑／HAT／白馬／床），
  * 每個欄位都附信心分數，交給前端依信心分級處理（見 SCORESHEET_OCR.md）。
  *
  * 設計要點（詳見 SCORESHEET_OCR.md 的實測發現）：
@@ -45,7 +45,7 @@ const TOTAL_SETS = SET_DEFS.length; // 15，每局 1 分
 
 // 條通規則：一般選手每場最多出賽 8 局（A 級選手 5 局，名單上沒有等級資料，先只檢查 8 局）
 const MAX_SETS_PER_PLAYER = 8;
-// 三黑統計表每隊幾列（跟分紙一致）
+// 獎勵紀錄表每隊幾列（跟分紙一致）
 const AWARD_ROWS = 8;
 
 module.exports = async (req, res) => {
@@ -79,10 +79,10 @@ module.exports = async (req, res) => {
         const finalImageData = deskew.applied ? deskew.buffer.toString('base64') : imageData;
         const finalMimeType = deskew.applied ? 'image/jpeg' : resolvedMimeType;
 
-        // 影像判讀先做：三黑表哪幾格有寫字要先知道，才能把那幾格切出來單獨數正字
+        // 影像判讀先做：獎勵紀錄表哪幾格有寫字要先知道，才能把那幾格切出來單獨數正字
         const pixelRead = deskew.applied ? await readCheckboxes(deskew.buffer) : { applied: false, reason: 'deskew-skipped' };
 
-        // 三黑表有寫字的次數格切出來放大，跟整張照片放在同一次請求裡（不多花一次額度）
+        // 獎勵紀錄表有寫字的次數格切出來放大，跟整張照片放在同一次請求裡（不多花一次額度）
         const tallySheet = await buildTallySheet(deskew, pixelRead).catch(err => {
             console.warn('⚠️ 正字格子切圖失敗，改用整張辨識的數字:', err.message);
             return null;
@@ -271,7 +271,7 @@ function buildPrompt({ gameCode, homeTeam, awayTeam, homeRoster, awayRoster }) {
   3. 正中：SET 編號與局別說明
   4. 客隊選手（同上）
   5. 最右：客隊的「勝」長條框
-- 主表格下方是「三黑統計表」，左邊一張是主隊、右邊一張是客隊，各 ${AWARD_ROWS} 列。
+- 主表格下方是「獎勵紀錄表」，左邊一張是主隊、右邊一張是客隊，各 ${AWARD_ROWS} 列。
   每列從左到右是：選手姓名、三黑次數、HAT 次數、白馬次數、床次數（欄位名 tb＝三黑）。次數用「正字記號」手寫計次（一筆＝1，一個完整的「正」＝5），沒有就留白
 
 各局人數：
@@ -285,7 +285,7 @@ ${setList}
 3. 每一局回傳的選手數要等於該局人數；四人局的四個名字分在上下兩排，請全部讀出，不要漏讀下排。讀不出來的格子回傳 name: null，不要省略。
 4. **單字與簡稱綽號比對**：手寫可能只寫單字或簡稱，請優先比對並回傳名單中的完整標準姓名。
 5. **winner 只回答長條框「在左邊還右邊」有筆跡（left/right），不要自己換算成主隊或客隊**。勝方通常只在長條裡畫一筆，不一定塗滿；兩邊都沒有或都有筆跡就回 unclear。
-6. **三黑統計表**：
+6. **獎勵紀錄表**：
    - 主隊那張的姓名只能是主隊名單中的人，客隊那張只能是客隊名單中的人
    - 整列空白（沒有寫名字）就不要回傳那一列；有回傳的列要附上 row（由上往下第幾列，1~8）
    - 次數格是**正字記號**：請數筆畫。一個完整的「正」是 5；未完成的正字就數筆畫，筆順是：上橫(1)、中間直(2)、中間右短橫(3)、左下短直(4)、下長橫(5)
@@ -423,7 +423,7 @@ function overrideWithPixelReading(result, pixelRead) {
     return { ...result, sets };
 }
 
-// ===== 後處理 0.6：三黑表的數字放到對的欄 =====
+// ===== 後處理 0.6：獎勵紀錄表的數字放到對的欄 =====
 // 實測模型讀數字沒問題，但會放錯欄（HAT 的 2 回成白馬）。哪一格有寫字由影像
 // 判讀決定（readAwardCells），模型只負責讀「寫的是幾」：
 //   - 影像說空白 → 一定是 0
@@ -462,7 +462,7 @@ function mergeAwardCells(result, pixelRead) {
     return { ...result, awards };
 }
 
-// ===== 後處理 0.7：三黑表正字逐格計數 =====
+// ===== 後處理 0.7：獎勵紀錄表正字逐格計數 =====
 // 整張照片一起讀時，模型數正字常常少算一兩筆、或把下一列的字算到上一列。
 // 改成：影像判讀找出有寫字的次數格 → 每格切出來放大、編號排成一張圖 →
 // 跟整張照片放在同一次請求裡，請模型另外回傳「這幾格各有幾筆」。列與欄由影像決定，模型只負責數筆畫。
@@ -507,12 +507,12 @@ async function buildTallySheet(deskew, pixelRead) {
 }
 
 function tallyPrompt(n) {
-    return `另外附上第二張圖：從三黑統計表切下來、放大的 ${n} 個次數格，左邊紅色數字是格子編號。
+    return `另外附上第二張圖：從獎勵紀錄表切下來、放大的 ${n} 個次數格，左邊紅色數字是格子編號。
 請在 tallies 裡回傳每一格的筆畫計數（cell＝編號、count＝次數、confidence＝0~100）：
 - 格子裡是「正字記號」：一個完整的「正」＝5，未完成的就數筆畫（筆順：上橫、中間直、中間右短橫、左下短直、下長橫）
 - 一格裡可能有好幾個正字，請加總；寫的是阿拉伯數字就照數字讀
 - 每一格都要回傳，數不清楚就給低信心
-- 三黑統計表 awards 的次數以這張放大圖為準`;
+- 獎勵紀錄表 awards 的次數以這張放大圖為準`;
 }
 
 function readTallies(geminiResult, tallySheet) {
@@ -679,7 +679,7 @@ function levenshtein(a, b) {
 
 // ===== 後處理 2：客觀驗算 =====
 // 15 局每局 1 分，兩隊勝局數加總必須是 15；不到 15 代表有局的勝負沒讀出來。
-// 另外檢查：每人出賽局數上限、三黑表上的人有沒有出賽。
+// 另外檢查：每人出賽局數上限、獎勵紀錄表上的人有沒有出賽。
 
 function applyCrossCheck(result) {
     const sets = result.sets || [];
@@ -708,7 +708,7 @@ function applyCrossCheck(result) {
         }
     }
 
-    // 三黑表上的選手如果整場都沒出賽，多半是姓名認錯
+    // 獎勵紀錄表上的選手如果整場都沒出賽，多半是姓名認錯
     const awardsWithoutPlay = [];
     for (const side of ['home', 'away']) {
         for (const r of result.awards?.[side] || []) {
@@ -725,7 +725,7 @@ function applyCrossCheck(result) {
             sumValid: homeWins + awayWins === TOTAL_SETS,
             unclearSets,       // 這些局的勝負沒有讀出來，人工確認時要特別注意
             overLimit,         // 出賽超過上限的選手
-            awardsWithoutPlay, // 三黑表上有名字、但 15 局都沒出賽
+            awardsWithoutPlay, // 獎勵紀錄表上有名字、但 15 局都沒出賽
         },
     };
 }

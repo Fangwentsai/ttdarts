@@ -1228,7 +1228,7 @@ async function loadNewsData() {
 }
 
 // ===== 首頁排行榜：團隊總積分 + Hat Trick / White Horses / 3 In The Bed Leader =====
-// 團隊讀 schedule!O:V（P 隊名、V 總積分），個人三黑讀 personal!A:L（J HAT、K 白馬、L 床）
+// 團隊讀 schedule!O:V（P 隊名、V 總積分），個人三黑讀 personal!A:M（J HAT、K 白馬、L 床）
 async function loadNewsRankings() {
     const tables = document.querySelectorAll('.rankings table.ranking-table');
     if (tables.length < 4) return;
@@ -1250,7 +1250,7 @@ async function loadNewsRankings() {
         return list.map((x, i) => { if (x[key] !== prev) { rank = i + 1; prev = x[key]; } return { ...x, rank }; });
     };
     try {
-        const [teams, people] = await Promise.all([get('schedule!O:V'), get('personal!A:L')]);
+        const [teams, people] = await Promise.all([get('schedule!O:V'), get('personal!A:M')]);
         const t = ranked(teams.filter(r => r[1]).map(r => ({ team: r[1], total: Number(r[7]) || 0 }))
             .sort((a, b) => b.total - a.total), 'total');
         fill(tables[0], t.map(x => [x.rank, x.team, x.total]), 3);
@@ -1331,7 +1331,7 @@ async function loadRankData(page) {
         applyTeamGroupTabs(season);
 
         // 載入個人排名
-        const personalResponse = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${config.SHEET_ID}/values/personal!A:L?key=${config.API_KEY}`);
+        const personalResponse = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${config.SHEET_ID}/values/personal!A:M?key=${config.API_KEY}`);
         if (!personalResponse.ok) throw new Error(`HTTP 錯誤! 狀態: ${personalResponse.status}`);
 
         const personalData = await personalResponse.json();
@@ -1350,6 +1350,7 @@ async function loadRankData(page) {
             totalWins: parseFloat(row[6]) || 0,
             totalRate: parseFloat(row[7]) || 0,
             played: parseFloat(row[8]) || 0,
+            tb: parseFloat(row[12]) || 0,
             hat: parseFloat(row[9]) || 0,
             wh: parseFloat(row[10]) || 0,
             bed: parseFloat(row[11]) || 0
@@ -1394,6 +1395,7 @@ function initializePersonalRankings(rankings) {
                 <td>${row.rateCR}%</td>
                 <td>${row.totalWins}</td>
                 <td>${row.totalRate}%</td>
+                <td>${row.tb}</td>
                 <td>${row.hat}</td>
                 <td>${row.wh}</td>
                 <td>${row.bed}</td>

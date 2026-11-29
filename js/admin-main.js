@@ -988,7 +988,7 @@ function validateGameData() {
     // 三黑統計：有填數字就要有名字
     for (const team of ['home', 'away']) {
         awardsData[team].forEach((r, idx) => {
-            const hasCount = (r.hat || 0) + (r.wh || 0) + (r.bed || 0) > 0;
+            const hasCount = (r.tb || 0) + (r.hat || 0) + (r.wh || 0) + (r.bed || 0) > 0;
             if (hasCount && !r.name) missingData.push(`${team === 'home' ? '主隊' : '客隊'}三黑統計第 ${idx + 1} 列有次數但沒有選手`);
         });
     }
@@ -1027,7 +1027,7 @@ async function saveGameData() {
     const homeTotal = homeWins + (homeWins > awayWins ? MATCH_WIN_BONUS : 0);
     const awayTotal = awayWins + (awayWins > homeWins ? MATCH_WIN_BONUS : 0);
     const awardLines = ['home', 'away'].flatMap(t => payload.awards[t].map(r =>
-        `${r.name}：HAT ${r.hat}、白馬 ${r.wh}、床 ${r.bed}`));
+        `${r.name}：三黑 ${r.tb || 0}、HAT ${r.hat}、白馬 ${r.wh}、床 ${r.bed}`));
 
     const confirmMessage = `請確認比賽結果：\n\n比賽：${payload.gameId}\n\n` +
         `${payload.homeTeam}：勝 ${homeWins} 局，積分 ${homeTotal}\n` +
@@ -1056,8 +1056,8 @@ function buildTTPayload() {
         });
     }
     const clean = rows => rows
-        .filter(r => r && r.name && ((r.hat || 0) + (r.wh || 0) + (r.bed || 0) > 0))
-        .map(r => ({ name: r.name, hat: r.hat || 0, wh: r.wh || 0, bed: r.bed || 0 }));
+        .filter(r => r && r.name && ((r.tb || 0) + (r.hat || 0) + (r.wh || 0) + (r.bed || 0) > 0))
+        .map(r => ({ name: r.name, tb: r.tb || 0, hat: r.hat || 0, wh: r.wh || 0, bed: r.bed || 0 }));
 
     return {
         gameId: String(currentGame.id).toUpperCase(),
@@ -1111,7 +1111,7 @@ function renderAwardsTable() {
         const title = document.getElementById(`${team}AwardsTitle`);
         if (title && currentGame) title.textContent = `${team === 'home' ? '主隊' : '客隊'}：${team === 'home' ? currentGame.home : currentGame.away}`;
         const roster = teamRoster(team);
-        while (awardsData[team].length < AWARD_ROWS) awardsData[team].push({ name: '', hat: 0, wh: 0, bed: 0 });
+        while (awardsData[team].length < AWARD_ROWS) awardsData[team].push({ name: '', tb: 0, hat: 0, wh: 0, bed: 0 });
         body.innerHTML = awardsData[team].map((r, idx) => `
             <tr data-team="${team}" data-row="${idx}" class="${r.ocrMark ? 'ocr-' + r.ocrMark : ''}">
                 <td><select data-field="name">
@@ -1119,7 +1119,7 @@ function renderAwardsTable() {
                     ${roster.concat(r.name && !roster.includes(r.name) ? [r.name] : []).map(n =>
                         `<option value="${n}" ${n === r.name ? 'selected' : ''}>${n}</option>`).join('')}
                 </select></td>
-                ${['hat', 'wh', 'bed'].map(k => `<td class="${r.ocrMarks && r.ocrMarks[k] ? 'ocr-' + r.ocrMarks[k] : ''}">
+                ${['tb', 'hat', 'wh', 'bed'].map(k => `<td class="${r.ocrMarks && r.ocrMarks[k] ? 'ocr-' + r.ocrMarks[k] : ''}">
                     <input type="number" min="0" max="20" inputmode="numeric" data-field="${k}" value="${r[k] === null || r[k] === undefined ? '' : r[k]}"></td>`).join('')}
             </tr>`).join('');
     }

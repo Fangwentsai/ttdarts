@@ -14,7 +14,7 @@
  *   "homeTeam": "主隊", "awayTeam": "客隊",
  *   "sets": [ { "set": 1, "home": ["小明"], "away": ["小華"], "winner": "home" }, ... 共 15 局 ],
  *   "awards": {
- *     "home": [ { "name": "小明", "hat": 1, "wh": 0, "bed": 2 } ],
+ *     "home": [ { "name": "小明", "tb": 0, "hat": 1, "wh": 0, "bed": 2 } ],
  *     "away": [ ... ]
  *   }
  * }
@@ -92,8 +92,9 @@ function saveGame(d) {
   ['home', 'away'].forEach(function (side) {
     var team = side === 'home' ? d.homeTeam : d.awayTeam;
     ((d.awards || {})[side] || []).forEach(function (a) {
-      var hat = toInt(a.hat), wh = toInt(a.wh), bed = toInt(a.bed);
-      if (a.name && (hat || wh || bed)) awardRows.push([d.gameDate, d.gameId, team, a.name, hat, wh, bed, now]);
+      var hat = toInt(a.hat), wh = toInt(a.wh), bed = toInt(a.bed), tb = toInt(a.tb);
+      // 欄位：日期, 遊戲編號, 隊伍, 選手, HAT, 白馬, 床, 三黑, 寫入時間（三黑後加，放在床後面，原本的欄不動）
+      if (a.name && (hat || wh || bed || tb)) awardRows.push([d.gameDate, d.gameId, team, a.name, hat, wh, bed, tb, now]);
     });
   });
   appendRows(awards, awardRows);

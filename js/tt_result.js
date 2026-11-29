@@ -63,18 +63,18 @@ function renderTTResult(meta, sets, awards) {
     const statRows = side => {
         const map = {};
         sets.forEach(s => s[side].forEach(n => {
-            const p = map[n] || (map[n] = { name: n, played: 0, won: 0, hat: 0, wh: 0, bed: 0 });
+            const p = map[n] || (map[n] = { name: n, played: 0, won: 0, tb: 0, hat: 0, wh: 0, bed: 0 });
             p.played++; if (s.winner === side) p.won++;
         }));
         (awards[side] || []).forEach(a => {
-            const p = map[a.name] || (map[a.name] = { name: a.name, played: 0, won: 0, hat: 0, wh: 0, bed: 0 });
-            p.hat = a.hat || 0; p.wh = a.wh || 0; p.bed = a.bed || 0;
+            const p = map[a.name] || (map[a.name] = { name: a.name, played: 0, won: 0, tb: 0, hat: 0, wh: 0, bed: 0 });
+            p.tb = a.tb || 0; p.hat = a.hat || 0; p.wh = a.wh || 0; p.bed = a.bed || 0;
         });
         return Object.values(map).sort((x, y) => y.won - x.won || y.played - x.played)
             .map(p => '<tr><td>' + ttEsc(p.name) + '</td><td>' + p.played + '</td><td>' + p.won + '</td>'
-                + ['hat', 'wh', 'bed'].map(k => '<td' + (p[k] ? ' class="aw"' : '') + '>' + (p[k] || '') + '</td>').join('') + '</tr>').join('');
+                + ['tb', 'hat', 'wh', 'bed'].map(k => '<td' + (p[k] ? ' class="aw"' : '') + '>' + (p[k] || '') + '</td>').join('') + '</tr>').join('');
     };
-    const statHead = '<tr><th>選手</th><th>出賽</th><th>勝局</th><th>HAT</th><th>白馬</th><th>床</th></tr>';
+    const statHead = '<tr><th>選手</th><th>出賽</th><th>勝局</th><th>三黑</th><th>HAT</th><th>白馬</th><th>床</th></tr>';
 
     root.innerHTML =
         '<div class="head">'
@@ -90,6 +90,7 @@ function renderTTResult(meta, sets, awards) {
         + detRow(meta.home, 'var(--red)', 'home', !homeWin) + detRow(meta.away, 'var(--slate)', 'away', homeWin) + '</table>'
         + '</div>'
         + '<div class="sec">' + ttCmpRow('勝局', hw, aw)
+        + ttCmpRow('三黑', awardSum('home', 'tb'), awardSum('away', 'tb'))
         + ttCmpRow('HAT', awardSum('home', 'hat'), awardSum('away', 'hat'))
         + ttCmpRow('白馬', awardSum('home', 'wh'), awardSum('away', 'wh'))
         + ttCmpRow('床', awardSum('home', 'bed'), awardSum('away', 'bed')) + '</div>'

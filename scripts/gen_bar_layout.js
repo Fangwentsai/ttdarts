@@ -91,16 +91,16 @@ const SETS = 15;
         let c = 0; for (let y = headBottom + 5; y < headBottom + 200; y++) if (isDark(x, y)) c++;
         if (c > 170 && (!vlines.length || x - vlines[vlines.length - 1] > 4)) vlines.push(x);
     }
-    // 預期 10 條直線（左表 5 條、右表 5 條），兩表中間的空隙會造成相鄰兩條，取每表各自的 5 條
+    // 預期 12 條直線（左表 6 條、右表 6 條：姓名、三黑、HAT、白馬、床 五欄），取每表各自的 6 條
     const leftV = vlines.filter(x => x < W / 2), rightV = vlines.filter(x => x > W / 2);
-    if (leftV.length < 5 || rightV.length < 5) throw new Error(`三黑表直線數量不對：${vlines.join(',')}`);
-    const L = leftV.slice(-5), R = rightV.slice(0, 5);
+    if (leftV.length < 6 || rightV.length < 6) throw new Error(`三黑表直線數量不對：${vlines.join(',')}`);
+    const L = leftV.slice(-6), R = rightV.slice(0, 6);
     // 列高：表頭下方的橫線間距取中位數（列分隔線跟表格下緣、下方計分表的框線
     // 長得一樣，不能直接找「下緣」那條線）
     const hlines = [];
     for (let y = headBottom + 3; y < headBottom + 260; y++) {
-        let c = 0; for (let x = L[0]; x < L[4]; x++) if (isDark(x, y)) c++;
-        if (c > (L[4] - L[0]) * 0.9 && (!hlines.length || y - hlines[hlines.length - 1] > 4)) hlines.push(y);
+        let c = 0; for (let x = L[0]; x < L[5]; x++) if (isDark(x, y)) c++;
+        if (c > (L[5] - L[0]) * 0.9 && (!hlines.length || y - hlines[hlines.length - 1] > 4)) hlines.push(y);
     }
     // 只取間距像「一列」的線（排除表頭下緣、計分表框線），用頭尾平均算列高，誤差不會逐列累積
     const step = hlines.slice(1).map((y, k) => y - hlines[k]).sort((a, b) => a - b)[1] || 0;
@@ -111,7 +111,7 @@ const SETS = 15;
     const tableBottom = headBottom + exactStep * AWARD_ROWS;
     console.log('三黑表橫線', hlines.join(','), '列高', exactStep.toFixed(2));
     const rowH = (tableBottom - headBottom) / AWARD_ROWS;
-    const cols = xs => ({ name: [xs[0], xs[1]], hat: [xs[1], xs[2]], wh: [xs[2], xs[3]], bed: [xs[3], xs[4]] });
+    const cols = xs => ({ name: [xs[0], xs[1]], tb: [xs[1], xs[2]], hat: [xs[2], xs[3]], wh: [xs[3], xs[4]], bed: [xs[4], xs[5]] });
     const awardLayout = {
         rowTop: headBottom, rowHeight: +rowH.toFixed(2), rows: AWARD_ROWS,
         home: cols(L), away: cols(R),

@@ -249,11 +249,11 @@
         const awardsOut = { home: [], away: [] };
         for (const team of ['home', 'away']) {
             for (const r of (data.awards && data.awards[team]) || []) {
-                const row = { name: r.player && r.player.name ? r.player.name : '', hat: 0, wh: 0, bed: 0, ocrMarks: {} };
+                const row = { name: r.player && r.player.name ? r.player.name : '', tb: 0, hat: 0, wh: 0, bed: 0, ocrMarks: {} };
                 const nameShaky = !row.name || r.player.strikethrough || r.player.notInRoster || r.player.confidence < NAME_CONFIDENCE_MIN;
                 if (!row.name) { row.ocrMark = 'miss'; miss++; }
                 else if (nameShaky) { row.ocrMark = 'warn'; warn++; }
-                for (const k of ['hat', 'wh', 'bed']) {
+                for (const k of ['tb', 'hat', 'wh', 'bed']) {
                     const f = r[k] || {};
                     if (f.value === null || f.value === undefined) { row[k] = null; row.ocrMarks[k] = 'miss'; miss++; }
                     else {

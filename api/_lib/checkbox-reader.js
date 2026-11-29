@@ -166,7 +166,7 @@ function readAwardCells(img, dx, dy) {
                 const cov = coverageInset(img, box, CELL_INSET);
                 return { ink: cov >= CELL_INK, coverage: +cov.toFixed(3), box };
             };
-            out[side].push({ row: r + 1, name: cell('name'), hat: cell('hat'), wh: cell('wh'), bed: cell('bed') });
+            out[side].push({ row: r + 1, name: cell('name'), tb: cell('tb'), hat: cell('hat'), wh: cell('wh'), bed: cell('bed') });
         }
     }
     return out;

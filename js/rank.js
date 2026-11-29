@@ -191,7 +191,7 @@ if (!CONFIG[currentSeason]) {
     async function loadPersonalRankings() {
         try {
             console.log('開始載入個人排名...');
-            const range = 'personal!A:L';
+            const range = 'personal!A:M';
             const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${range}?key=${API_KEY}`;
             
             console.log("正在請求個人排名 URL:", url);
@@ -221,7 +221,8 @@ if (!CONFIG[currentSeason]) {
                 totalWins: parseFloat(row[6]) || 0,
                 totalRate: parseFloat(row[7]) || 0,
                 played: parseFloat(row[8]) || 0,
-                hat: parseFloat(row[9]) || 0,
+                tb: parseFloat(row[12]) || 0,
+            hat: parseFloat(row[9]) || 0,
                 wh: parseFloat(row[10]) || 0,
                 bed: parseFloat(row[11]) || 0
             }));
@@ -326,6 +327,7 @@ if (!CONFIG[currentSeason]) {
                 <td>${row.rateCR}%</td>
                 <td>${row.totalWins}</td>
                 <td>${row.totalRate}%</td>
+                <td>${row.tb}</td>
                 <td>${row.hat}</td>
                 <td>${row.wh}</td>
                 <td>${row.bed}</td>
@@ -462,6 +464,7 @@ if (!CONFIG[currentSeason]) {
                 <td>${row.rateCR}%</td>
                 <td>${row.totalWins}</td>
                 <td>${row.totalRate}%</td>
+                <td>${row.tb}</td>
                 <td>${row.hat}</td>
                 <td>${row.wh}</td>
                 <td>${row.bed}</td>

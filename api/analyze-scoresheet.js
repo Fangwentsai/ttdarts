@@ -1,7 +1,7 @@
 /**
  * Vercel API Route: 分紙照片辨識
  *
- * 收到一張分紙照片 + 該場兩隊名單，辨識條通 15 局的選手、勝負，以及三黑統計表（HAT／白馬／床），
+ * 收到一張分紙照片 + 該場兩隊名單，辨識條通 15 局的選手、勝負，以及獎項統計表（三黑／HAT／白馬／床），
  * 每個欄位都附信心分數，交給前端依信心分級處理（見 SCORESHEET_OCR.md）。
  *
  * 設計要點（詳見 SCORESHEET_OCR.md 的實測發現）：
@@ -272,7 +272,7 @@ function buildPrompt({ gameCode, homeTeam, awayTeam, homeRoster, awayRoster }) {
   4. 客隊選手（同上）
   5. 最右：客隊的「勝」長條框
 - 主表格下方是「三黑統計表」，左邊一張是主隊、右邊一張是客隊，各 ${AWARD_ROWS} 列。
-  每列從左到右是：選手姓名、HAT 次數、白馬次數、床次數。次數用「正字記號」手寫計次（一筆＝1，一個完整的「正」＝5），沒有就留白
+  每列從左到右是：選手姓名、三黑次數、HAT 次數、白馬次數、床次數（欄位名 tb＝三黑）。次數用「正字記號」手寫計次（一筆＝1，一個完整的「正」＝5），沒有就留白
 
 各局人數：
 ${setList}
@@ -341,11 +341,12 @@ function buildResponseSchema() {
             // 第幾列（1~8，由上往下）。影像判讀要靠這個對到實際的格子
             row: { type: 'INTEGER' },
             player: playerField,
+            tb: countField,
             hat: countField,
             wh: countField,
             bed: countField,
         },
-        required: ['row', 'player', 'hat', 'wh', 'bed'],
+        required: ['row', 'player', 'tb', 'hat', 'wh', 'bed'],
     };
 
     return {
@@ -430,7 +431,7 @@ function overrideWithPixelReading(result, pixelRead) {
 //   - 數字落點跟影像不一致時，若這一列「有寫的格數」等於「模型讀到的非零數字個數」，
 //     就依左到右的順序重新對應（模型通常只是整排錯位）；對不起來就標成讀不出來
 
-const AWARD_KEYS = ['hat', 'wh', 'bed'];
+const AWARD_KEYS = ['tb', 'hat', 'wh', 'bed'];
 
 function mergeAwardCells(result, pixelRead) {
     if (!pixelRead.applied || !pixelRead.awards) return result;
@@ -531,7 +532,7 @@ function applyTallies(result, tallies) {
     for (const t of tallies.cells) {
         let r = awards[t.side].find(x => x.row === t.row);
         if (!r) {
-            r = { row: t.row, player: { name: null, confidence: 0 }, hat: { value: 0, confidence: 100 }, wh: { value: 0, confidence: 100 }, bed: { value: 0, confidence: 100 } };
+            r = { row: t.row, player: { name: null, confidence: 0 }, tb: { value: 0, confidence: 100 }, hat: { value: 0, confidence: 100 }, wh: { value: 0, confidence: 100 }, bed: { value: 0, confidence: 100 } };
             awards[t.side].push(r);
         }
         if (t.count === null || t.count === undefined || t.count <= 0) {
@@ -565,7 +566,7 @@ function applyRosterMatching(result, homeRoster, awayRoster) {
     }));
     const awardSide = (rows, roster) => (rows || [])
         // 姓名讀不出來但有次數的列也要留著，後台會標紅請人手動選人
-        .filter(r => r && ((r.player && r.player.name) || ['hat', 'wh', 'bed'].some(k => r[k] && r[k].value !== 0)))
+        .filter(r => r && ((r.player && r.player.name) || AWARD_KEYS.some(k => r[k] && r[k].value !== 0)))
         .slice(0, AWARD_ROWS)
         .map(r => ({ ...r, player: r.player && r.player.name ? matchAgainstRoster(r.player, roster) : { name: null, confidence: 0 } }));
     const awards = {

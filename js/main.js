@@ -1204,180 +1204,42 @@ async function loadNewsData() {
     }
 }
 
-// 動態從 Google Sheets 載入新聞頁面上的排行榜（使用 config/config.js 設定的範圍）
+// ===== 首頁排行榜：團隊總積分 + Hat Trick / White Horses / 3 In The Bed Leader =====
+// 團隊讀 schedule!O:V（P 隊名、V 總積分），個人三黑讀 personal!A:L（J HAT、K 白馬、L 床）
 async function loadNewsRankings() {
+    const tables = document.querySelectorAll('.rankings table.ranking-table');
+    if (tables.length < 4) return;
+    const cfg = CONFIG[`SEASON${CURRENT_SEASON}`];
+    const get = r => fetch(`https://sheets.googleapis.com/v4/spreadsheets/${cfg.SHEET_ID}/values/${r}?key=${cfg.API_KEY}`)
+        .then(res => res.json()).then(d => (d.values || []).slice(1));
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const fill = (table, rows, cols) => {
+        table.querySelectorAll('tr:not(:first-child)').forEach(tr => tr.remove());
+        if (!rows.length) {
+            table.insertAdjacentHTML('beforeend', `<tr><td colspan="${cols}">尚無紀錄</td></tr>`);
+            return;
+        }
+        rows.forEach(r => table.insertAdjacentHTML('beforeend', '<tr>' + r.map(c => `<td>${esc(c)}</td>`).join('') + '</tr>'));
+    };
+    // 同分同名次
+    const ranked = (list, key) => {
+        let prev = null, rank = 0;
+        return list.map((x, i) => { if (x[key] !== prev) { rank = i + 1; prev = x[key]; } return { ...x, rank }; });
+    };
     try {
-        const seasonNum = (typeof CURRENT_SEASON !== 'undefined') ? CURRENT_SEASON : 7;
-        const seasonMeta = (typeof SEASONS !== 'undefined' && SEASONS[seasonNum]) || {};
-        const config = (typeof CONFIG !== 'undefined') ? CONFIG[`SEASON${seasonNum}`] : null;
-        if (!config || !config.SHEET_ID || !config.API_KEY) return;
-
-        const BADGE = { 掉鏢組: '掉鏢', 靶外組: '靶外' };
-        const groupOf = (team) => {
-            const g = seasonMeta.groups || {};
-            for (const k in g) {
-                if (g[k] && g[k].indexOf(team) >= 0) return k;
-            }
-            return '';
-        };
-
-        // 1. 動態抓取團隊總分分組排行（groupRankRanges）
-        if (seasonMeta.groupRankRanges) {
-            for (const [groupName, range] of Object.entries(seasonMeta.groupRankRanges)) {
-                try {
-                    const url = `https://sheets.googleapis.com/v4/spreadsheets/${config.SHEET_ID}/values/schedule!${range}?key=${config.API_KEY}`;
-                    const res = await fetch(url);
-                    if (res.ok) {
-                        const data = await res.json();
-                        if (data.values && data.values.length > 0) {
-                            const table = document.querySelector(`.ranking-table[data-league="${groupName}"]`);
-                            if (table) {
-                                let rowsHtml = `<tr><th>排名</th><th>隊名</th><th>總分</th></tr>`;
-                                data.values.forEach((row, idx) => {
-                                    const rank = row[0] || (idx + 1);
-                                    const team = row[1] || '';
-                                    const score = row[2] || '0';
-                                    if (team) {
-                                        rowsHtml += `<tr><td>${rank}</td><td>${team}</td><td>${score}</td></tr>`;
-                                    }
-                                });
-                                table.innerHTML = rowsHtml;
-                            }
-                        }
-                    }
-                } catch (err) {
-                    console.error(`動態載入團隊排行 ${groupName} 失敗:`, err);
-                }
-            }
-        }
-
-        // 2. 動態抓取個人勝場排行與 Top Lady（personalRankRanges）4 欄式: 組別 | 隊名 | 姓名 | 勝場數
-        if (seasonMeta.personalRankRanges) {
-            // 個人勝場排行
-            if (seasonMeta.personalRankRanges.勝場排行) {
-                try {
-                    const url = `https://sheets.googleapis.com/v4/spreadsheets/${config.SHEET_ID}/values/${seasonMeta.personalRankRanges.勝場排行}?key=${config.API_KEY}`;
-                    const res = await fetch(url);
-                    if (res.ok) {
-                        const data = await res.json();
-                        if (data.values && data.values.length > 0) {
-                            document.querySelectorAll('.section-title').forEach(title => {
-                                if (title.textContent.includes('個人勝場排行')) {
-                                    const table = (title.nextElementSibling && title.nextElementSibling.classList.contains('ranking-table'))
-                                        ? title.nextElementSibling
-                                        : title.parentElement.querySelector('.ranking-table');
-                                    if (table) {
-                                        let html = `<tr><th>組別</th><th>隊名</th><th>姓名</th><th>勝場數</th></tr>`;
-                                        data.values.forEach(row => {
-                                            const team = row[0] || '';
-                                            const name = row[1] || '';
-                                            const wins = row[2] || '0';
-                                            if (team && name) {
-                                                const g = groupOf(team);
-                                                const badgeHtml = g ? `<span class="league-badge">${BADGE[g] || g}</span>` : '';
-                                                html += `<tr><td>${badgeHtml}</td><td>${team}</td><td>${playerLinkHtml(name, team)}</td><td>${wins}</td></tr>`;
-                                            }
-                                        });
-                                        table.innerHTML = html;
-                                    }
-                                }
-                            });
-                        }
-                    }
-                } catch (err) {
-                    console.error('動態載入個人勝場排行失敗:', err);
-                }
-            }
-
-            // Top Lady
-            if (seasonMeta.personalRankRanges.TopLady) {
-                try {
-                    const url = `https://sheets.googleapis.com/v4/spreadsheets/${config.SHEET_ID}/values/${seasonMeta.personalRankRanges.TopLady}?key=${config.API_KEY}`;
-                    const res = await fetch(url);
-                    if (res.ok) {
-                        const data = await res.json();
-                        if (data.values && data.values.length > 0) {
-                            document.querySelectorAll('.section-title').forEach(title => {
-                                if (title.textContent.includes('Top Lady')) {
-                                    const table = (title.nextElementSibling && title.nextElementSibling.classList.contains('ranking-table'))
-                                        ? title.nextElementSibling
-                                        : null;
-                                    if (table) {
-                                        let html = `<tr><th>組別</th><th>隊名</th><th>姓名</th><th>勝場數</th></tr>`;
-                                        data.values.forEach(row => {
-                                            const team = row[0] || '';
-                                            const name = row[1] || '';
-                                            const wins = row[2] || '0';
-                                            if (team && name) {
-                                                const g = groupOf(team);
-                                                const badgeHtml = g ? `<span class="league-badge">${BADGE[g] || g}</span>` : '';
-                                                html += `<tr><td>${badgeHtml}</td><td>${team}</td><td>${playerLinkHtml(name, team)}</td><td>${wins}</td></tr>`;
-                                            }
-                                        });
-                                        table.innerHTML = html;
-                                    }
-                                }
-                            });
-                        }
-                    }
-                } catch (err) {
-                    console.error('動態載入 Top Lady 失敗:', err);
-                }
-            }
-
-            // 地獄倒霉鬼——改成直接從 personal!A2:N200 現算，不要依賴 W2:Y6
-            // （那個範圍在試算表裡的公式已經壞掉，整格回傳 #N/A，導致這裡
-            // validCount 永遠是 0、table.innerHTML 永遠不會被換掉，畫面停留
-            // 在新聞頁面寫死的舊資料，也沒有 league-badge 樣式，跟其他表格
-            // 看起來不一致。做法跟 scripts/weekly_update.js 現在的算法一致：
-            // I欄(index 8)=先攻率，M欄(index 12)=總場數。）
-            try {
-                const url = `https://sheets.googleapis.com/v4/spreadsheets/${config.SHEET_ID}/values/personal!A2:N200?key=${config.API_KEY}`;
-                const res = await fetch(url);
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data.values && data.values.length > 0) {
-                        const unlucky = data.values
-                            .filter(row => {
-                                const totalGames = parseInt(row[12]) || 0;
-                                const faRate = String(row[8] || '').trim();
-                                return row[0] && row[1] && totalGames > 0 && faRate && faRate !== 'DNP' && faRate !== '0%';
-                            })
-                            .map(row => ({
-                                team: row[0],
-                                name: row[1],
-                                faRate: row[8],
-                                faRateNum: parseFloat(String(row[8]).replace('%', '')) || 100
-                            }))
-                            .sort((a, b) => a.faRateNum - b.faRateNum)
-                            .slice(0, 5);
-
-                        if (unlucky.length > 0) {
-                            document.querySelectorAll('.section-title').forEach(title => {
-                                if (title.textContent.includes('地獄倒霉鬼')) {
-                                    const table = (title.nextElementSibling && title.nextElementSibling.classList.contains('ranking-table'))
-                                        ? title.nextElementSibling
-                                        : null;
-                                    if (table) {
-                                        let html = `<tr><th>組別</th><th>隊名</th><th>姓名</th><th>先攻機率</th></tr>`;
-                                        unlucky.forEach(p => {
-                                            const g = groupOf(p.team);
-                                            const badgeHtml = g ? `<span class="league-badge">${BADGE[g] || g}</span>` : '';
-                                            html += `<tr><td>${badgeHtml}</td><td>${p.team}</td><td>${playerLinkHtml(p.name, p.team)}</td><td>${p.faRate}</td></tr>`;
-                                        });
-                                        table.innerHTML = html;
-                                    }
-                                }
-                            });
-                        }
-                    }
-                }
-            } catch (err) {
-                console.error('動態載入地獄倒霉鬼失敗:', err);
-            }
-        }
+        const [teams, people] = await Promise.all([get('schedule!O:V'), get('personal!A:L')]);
+        const t = ranked(teams.filter(r => r[1]).map(r => ({ team: r[1], total: Number(r[7]) || 0 }))
+            .sort((a, b) => b.total - a.total), 'total');
+        fill(tables[0], t.map(x => [x.rank, x.team, x.total]), 3);
+        [9, 10, 11].forEach((col, k) => {
+            const list = ranked(people.filter(r => r[1] && Number(r[col]) > 0)
+                .map(r => ({ team: r[0], name: r[1], n: Number(r[col]) }))
+                .sort((a, b) => b.n - a.n), 'n').filter(x => x.rank <= 5);
+            fill(tables[k + 1], list.map(x => [x.rank, x.team, x.name, x.n]), 4);
+        });
+        if (typeof linkifyRankingTables === 'function') linkifyRankingTables();
     } catch (e) {
-        console.error('載入新聞排行榜時發生錯誤:', e);
+        console.error('首頁排行榜載入失敗', e);
     }
 }
 
@@ -1446,7 +1308,7 @@ async function loadRankData(page) {
         applyTeamGroupTabs(season);
 
         // 載入個人排名
-        const personalResponse = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${config.SHEET_ID}/values/personal!A:I?key=${config.API_KEY}`);
+        const personalResponse = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${config.SHEET_ID}/values/personal!A:L?key=${config.API_KEY}`);
         if (!personalResponse.ok) throw new Error(`HTTP 錯誤! 狀態: ${personalResponse.status}`);
 
         const personalData = await personalResponse.json();
@@ -1464,9 +1326,10 @@ async function loadRankData(page) {
             rateCR: parseFloat(row[5]) || 0,
             totalWins: parseFloat(row[6]) || 0,
             totalRate: parseFloat(row[7]) || 0,
-            firstRate: parseFloat(row[8]) || 0,
-            // I欄場次不足時試算表填 "DNP"，parseFloat 會變 0，畫面上要顯示「-」而不是 0%
-            firstRateDNP: !row[8] || String(row[8]).trim() === 'DNP'
+            played: parseFloat(row[8]) || 0,
+            hat: parseFloat(row[9]) || 0,
+            wh: parseFloat(row[10]) || 0,
+            bed: parseFloat(row[11]) || 0
         }));
 
         // 初始化個人排名相關功能
@@ -1508,7 +1371,9 @@ function initializePersonalRankings(rankings) {
                 <td>${row.rateCR}%</td>
                 <td>${row.totalWins}</td>
                 <td>${row.totalRate}%</td>
-                <td>${row.firstRateDNP ? '-' : row.firstRate + '%'}</td>
+                <td>${row.hat}</td>
+                <td>${row.wh}</td>
+                <td>${row.bed}</td>
             </tr>
         `).join('');
 

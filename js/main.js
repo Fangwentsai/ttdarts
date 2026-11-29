@@ -731,7 +731,7 @@ function generateMatchesHTML(matches) {
             let gameNumber = match.gameCode.replace(/^[Gg]/, '');
 
             // 生成比賽結果頁面的URL（news 頁一律顯示當季）
-            const gameResultPath = `game_result/${SEASONS[CURRENT_SEASON].resultDir}/g${gameNumber}.html`;
+            const gameResultPath = match.resultUrl || `game_result/${SEASONS[CURRENT_SEASON].resultDir}/g${gameNumber}.html`;
 
             // 如果有分數，添加可點擊的類和數據屬性
             // 未打比賽：檢查日期，比賽隔天起不顯示預覽
@@ -1180,11 +1180,13 @@ async function loadMatches() {
         const data = parseScheduleData(jsonData.values.slice(1), `SEASON${CURRENT_SEASON}`); // 跳過標題行
         debugLog('解析後的比賽數據:', data);
         if (data.length === 0) {
-            throw new Error('沒有有效的比賽數據');
+            showDemoMatches();
+            return;
         }
         displayMatches(data);
     } catch (error) {
         console.error('載入比賽時發生錯誤:', error);
+        if (showDemoMatches()) return;
         const lastWeekContent = document.getElementById('lastWeekMatchesContent');
         const upcomingContent = document.getElementById('upcomingMatchesContent');
         if (lastWeekContent) {
@@ -1194,6 +1196,25 @@ async function loadMatches() {
             upcomingContent.innerHTML = `<p>載入數據時發生錯誤: ${error.message}</p>`;
         }
     }
+}
+
+// 賽程還沒排之前，近期比賽先放鳳凰 11/17 三場的示範賽果（game_result/season1/demo/），
+// 讓隊伍先看到賽果頁長什麼樣。賽程表有資料之後就不會走到這裡。
+const DEMO_MATCHES = [
+    { date: '11/17', gameCode: '示範', venue: '喨場炭燒酒饌', team1: '夜露思哭', score1: '14', team2: '普隆宮山曉', score2: '3', resultUrl: 'game_result/season1/demo/demo1.html' },
+    { date: '11/17', gameCode: '示範', venue: '酌燒 串燒酒食', team1: '普龍制霸', score1: '6', team2: '蜜蜂讚讚讚', score2: '11', resultUrl: 'game_result/season1/demo/demo2.html' },
+    { date: '11/17', gameCode: '示範', venue: 'Dally Bar', team1: 'Dally Bar', score1: '7', team2: 'sixth', score2: '10', resultUrl: 'game_result/season1/demo/demo3.html' },
+];
+function showDemoMatches() {
+    const upcoming = document.getElementById('upcomingMatchesContent');
+    const lastWeek = document.getElementById('lastWeekMatchesContent');
+    if (!upcoming) return false;
+    const date = document.getElementById('upcomingDate');
+    if (date) date.textContent = '11/17 示範';
+    upcoming.innerHTML = '<p style="font-size:12px;color:#888;margin:0 0 8px;">賽程公布前，先以鳳凰 11/17 的實際賽果示範，點比賽看詳細</p>'
+        + generateMatchesHTML(DEMO_MATCHES);
+    if (lastWeek) lastWeek.innerHTML = '<p>賽季尚未開始</p>';
+    return true;
 }
 
 // 修改 loadNewsData，載入頁面時自動抓取 Google Sheets 賽事與動態排行榜

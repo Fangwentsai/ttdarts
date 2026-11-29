@@ -551,6 +551,8 @@ async function loadContent(page, anchor = null, pushState = true) {
                         });
 
                         if (element) {
+                            // 參賽隊伍頁是可展開的卡片，從側欄點隊名就直接展開那一隊
+                            if (element.tagName === 'DETAILS') element.open = true;
                             // 只計算真正固定在頂部的元素
                             const fixedElements = Array.from(document.querySelectorAll('header, nav, .fixed-top')).filter(el =>
                                 window.getComputedStyle(el).position === 'fixed' &&

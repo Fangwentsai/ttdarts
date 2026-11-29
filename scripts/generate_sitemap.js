@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const BASE_URL = 'https://dev.ttdarts.com';
+const BASE_URL = 'https://ttdarts.com';
 
 // 直接讀取 config/config.js 取得 SEASONS 與 CURRENT_SEASON
 const configSrc = fs.readFileSync(path.join(ROOT, 'config/config.js'), 'utf8');

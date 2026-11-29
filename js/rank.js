@@ -44,8 +44,10 @@ if (!seasonNumber && fileName === '' && window.location.pathname === '/') {
     console.log('Hash 為空，預設為當季');
 }
 
-const currentSeason = `SEASON${seasonNumber || 3}`; // 都判斷不出來時退回第三屆
-const seasonMeta = getSeason(seasonNumber || 3);
+// 條通只有一個賽季設定時，判斷不出來就用當季
+if (!seasonNumber || !getSeason(seasonNumber)) seasonNumber = CURRENT_SEASON;
+const currentSeason = `SEASON${seasonNumber}`;
+const seasonMeta = getSeason(seasonNumber);
 console.log('檢測到賽季:', seasonMeta.label);
 
 // 從 CONFIG 對象中獲取對應賽季的配置

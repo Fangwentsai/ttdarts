@@ -189,7 +189,7 @@ if (!CONFIG[currentSeason]) {
     async function loadPersonalRankings() {
         try {
             console.log('開始載入個人排名...');
-            const range = 'personal!A:I';
+            const range = 'personal!A:L';
             const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${range}?key=${API_KEY}`;
             
             console.log("正在請求個人排名 URL:", url);
@@ -218,9 +218,10 @@ if (!CONFIG[currentSeason]) {
                 rateCR: parseFloat(row[5]) || 0,
                 totalWins: parseFloat(row[6]) || 0,
                 totalRate: parseFloat(row[7]) || 0,
-                firstRate: parseFloat(row[8]) || 0,
-                // I欄場次不足時試算表填 "DNP"，parseFloat 會變 0，畫面上要顯示「-」而不是 0%
-                firstRateDNP: !row[8] || String(row[8]).trim() === 'DNP'
+                played: parseFloat(row[8]) || 0,
+                hat: parseFloat(row[9]) || 0,
+                wh: parseFloat(row[10]) || 0,
+                bed: parseFloat(row[11]) || 0
             }));
 
             // 設置初始數據
@@ -323,7 +324,9 @@ if (!CONFIG[currentSeason]) {
                 <td>${row.rateCR}%</td>
                 <td>${row.totalWins}</td>
                 <td>${row.totalRate}%</td>
-                <td>${row.firstRateDNP ? '-' : row.firstRate + '%'}</td>
+                <td>${row.hat}</td>
+                <td>${row.wh}</td>
+                <td>${row.bed}</td>
             `;
             tableBody.appendChild(tr);
         });
@@ -457,7 +460,9 @@ if (!CONFIG[currentSeason]) {
                 <td>${row.rateCR}%</td>
                 <td>${row.totalWins}</td>
                 <td>${row.totalRate}%</td>
-                <td>${row.firstRateDNP ? '-' : row.firstRate + '%'}</td>
+                <td>${row.hat}</td>
+                <td>${row.wh}</td>
+                <td>${row.bed}</td>
             `;
             tableBody.appendChild(tr);
         });

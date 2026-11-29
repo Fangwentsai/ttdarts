@@ -803,3 +803,43 @@ function linkifyRankingTables() {
     });
 }
 document.addEventListener('DOMContentLoaded', linkifyRankingTables);
+
+// ===== 首頁排行榜：團隊總積分 + Hat Trick / White Horses / 3 In The Bed Leader =====
+// 團隊讀 schedule!O:V（P 隊名、V 總積分），個人三黑讀 personal!A:L（J HAT、K 白馬、L 床）
+async function loadHomeRankings() {
+    const tables = document.querySelectorAll('.rankings table.ranking-table');
+    if (tables.length < 4) return;
+    const cfg = CONFIG[`SEASON${CURRENT_SEASON}`];
+    const get = r => fetch(`https://sheets.googleapis.com/v4/spreadsheets/${cfg.SHEET_ID}/values/${r}?key=${cfg.API_KEY}`)
+        .then(res => res.json()).then(d => (d.values || []).slice(1));
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const fill = (table, rows, cols) => {
+        table.querySelectorAll('tr:not(:first-child)').forEach(tr => tr.remove());
+        if (!rows.length) {
+            table.insertAdjacentHTML('beforeend', `<tr><td colspan="${cols}">尚無紀錄</td></tr>`);
+            return;
+        }
+        rows.forEach(r => table.insertAdjacentHTML('beforeend', '<tr>' + r.map(c => `<td>${esc(c)}</td>`).join('') + '</tr>'));
+    };
+    // 同分同名次
+    const ranked = (list, key) => {
+        let prev = null, rank = 0;
+        return list.map((x, i) => { if (x[key] !== prev) { rank = i + 1; prev = x[key]; } return { ...x, rank }; });
+    };
+    try {
+        const [teams, people] = await Promise.all([get('schedule!O:V'), get('personal!A:L')]);
+        const t = ranked(teams.filter(r => r[1]).map(r => ({ team: r[1], total: Number(r[7]) || 0 }))
+            .sort((a, b) => b.total - a.total), 'total');
+        fill(tables[0], t.map(x => [x.rank, x.team, x.total]), 3);
+        [9, 10, 11].forEach((col, k) => {
+            const list = ranked(people.filter(r => r[1] && Number(r[col]) > 0)
+                .map(r => ({ team: r[0], name: r[1], n: Number(r[col]) }))
+                .sort((a, b) => b.n - a.n), 'n').filter(x => x.rank <= 5);
+            fill(tables[k + 1], list.map(x => [x.rank, x.team, x.name, x.n]), 4);
+        });
+        linkifyRankingTables();
+    } catch (e) {
+        console.error('首頁排行榜載入失敗', e);
+    }
+}
+document.addEventListener('DOMContentLoaded', loadHomeRankings);

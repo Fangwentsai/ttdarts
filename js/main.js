@@ -1249,7 +1249,7 @@ async function loadNewsRankings() {
         const t = ranked(teams.filter(r => r[1]).map(r => ({ team: r[1], total: Number(r[7]) || 0 }))
             .sort((a, b) => b.total - a.total), 'total');
         fill(tables[0], t.map(x => [x.rank, x.team, x.total]), 3);
-        tables[0].querySelectorAll('tr:not(:first-child) td:nth-child(2)').forEach(td => teamLinkify(td));
+        [...tables[0].rows].slice(1).forEach(tr => tr.cells[1] && teamLinkify(tr.cells[1]));
         [9, 10, 11].forEach((col, k) => {
             const list = ranked(people.filter(r => r[1] && Number(r[col]) > 0)
                 .map(r => ({ team: r[0], name: r[1], n: Number(r[col]) }))

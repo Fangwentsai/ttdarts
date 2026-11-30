@@ -1,0 +1,4619 @@
+{
+ "generatedAt": "2026-11-30",
+ "source": "鳳凰官網 條通聯盟 個人排名（以本名比對）",
+ "seasons": {
+  "16": {
+   "label": "鳳凰第16屆",
+   "cpttnId": 97275,
+   "url": "https://play.phoenixdarts.com/selectPlyrRankingListML.do?cpttnId=97275&brcktId=&myTeamId=&searchDivision=94438&searchStage=145380"
+  },
+  "15": {
+   "label": "鳳凰第15屆",
+   "cpttnId": 92157,
+   "url": "https://play.phoenixdarts.com/selectPlyrRankingListML.do?cpttnId=92157&brcktId=&myTeamId=&searchDivision=91293&searchStage=140424"
+  },
+  "14": {
+   "label": "鳳凰第14屆",
+   "cpttnId": 85681,
+   "url": "https://play.phoenixdarts.com/selectPlyrRankingListML.do?cpttnId=85681&brcktId=&myTeamId=&searchDivision=87362&searchStage=133733"
+  },
+  "13": {
+   "label": "鳳凰第13屆",
+   "cpttnId": 80313,
+   "url": "https://play.phoenixdarts.com/selectPlyrRankingListML.do?cpttnId=80313&brcktId=&myTeamId=&searchDivision=83448&searchStage=127039"
+  },
+  "12": {
+   "label": "鳳凰第12屆",
+   "cpttnId": 75061,
+   "url": "https://play.phoenixdarts.com/selectPlyrRankingListML.do?cpttnId=75061&brcktId=&myTeamId=&searchDivision=79837&searchStage=120292"
+  }
+ },
+ "players": {
+  "Dally Bar|阿泰": {
+   "nick": "阿泰",
+   "realName": "劉振銘",
+   "phoenixName": "劉振銘",
+   "team": "Dally Bar",
+   "seasons": {
+    "12": [
+     {
+      "team": "Dally Bar",
+      "rank": 33,
+      "rating": 13.91,
+      "ppd": 26.39,
+      "mpr": 2.61,
+      "sets": 33,
+      "setWin": 16,
+      "setLose": 17,
+      "setRatio": 48,
+      "hat": 9,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 45,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "13": [
+     {
+      "team": "Dally Bar",
+      "rank": 142,
+      "rating": 0.0,
+      "ppd": 0.0,
+      "mpr": 0.0,
+      "sets": 0,
+      "setWin": 0,
+      "setLose": 0,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "14": [
+     {
+      "team": "Dally Bar",
+      "rank": 61,
+      "rating": 9.72,
+      "ppd": 18.94,
+      "mpr": 2.37,
+      "sets": 34,
+      "setWin": 15,
+      "setLose": 19,
+      "setRatio": 44,
+      "hat": 3,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 7,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "15": [
+     {
+      "team": "DallyBar",
+      "rank": 44,
+      "rating": 9.98,
+      "ppd": 18.96,
+      "mpr": 2.48,
+      "sets": 34,
+      "setWin": 17,
+      "setLose": 17,
+      "setRatio": 50,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 9,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "16": [
+     {
+      "team": "Dally Bar",
+      "rank": 15,
+      "rating": 13.41,
+      "ppd": 23.7,
+      "mpr": 3.01,
+      "sets": 36,
+      "setWin": 21,
+      "setLose": 15,
+      "setRatio": 58,
+      "hat": 6,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 1,
+      "lowton": 17,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ]
+   }
+  },
+  "Dally Bar|Vicky一姐": {
+   "nick": "Vicky一姐",
+   "realName": "房曉鈴",
+   "phoenixName": "房曉玲",
+   "team": "Dally Bar",
+   "seasons": {
+    "12": [
+     {
+      "team": "Dally Bar",
+      "rank": 54,
+      "rating": 11.97,
+      "ppd": 23.02,
+      "mpr": 2.7,
+      "sets": 43,
+      "setWin": 26,
+      "setLose": 17,
+      "setRatio": 60,
+      "hat": 5,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 43,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "13": [
+     {
+      "team": "Dally Bar",
+      "rank": 35,
+      "rating": 11.66,
+      "ppd": 23.63,
+      "mpr": 2.36,
+      "sets": 57,
+      "setWin": 32,
+      "setLose": 25,
+      "setRatio": 56,
+      "hat": 12,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 28,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "14": [
+     {
+      "team": "Dally Bar",
+      "rank": 31,
+      "rating": 11.87,
+      "ppd": 23.85,
+      "mpr": 2.39,
+      "sets": 38,
+      "setWin": 22,
+      "setLose": 16,
+      "setRatio": 57,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 33,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "15": [
+     {
+      "team": "DallyBar",
+      "rank": 35,
+      "rating": 11.05,
+      "ppd": 19.84,
+      "mpr": 2.7,
+      "sets": 35,
+      "setWin": 17,
+      "setLose": 18,
+      "setRatio": 48,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 16,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "16": [
+     {
+      "team": "Dally Bar",
+      "rank": 39,
+      "rating": 11.39,
+      "ppd": 21.82,
+      "mpr": 2.52,
+      "sets": 27,
+      "setWin": 12,
+      "setLose": 15,
+      "setRatio": 44,
+      "hat": 4,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 18,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ]
+   }
+  },
+  "Dally Bar|小楊哥": {
+   "nick": "小楊哥",
+   "realName": "楊宇亭",
+   "phoenixName": "楊宇亭",
+   "team": "Dally Bar",
+   "seasons": {
+    "12": [
+     {
+      "team": "Dally Bar",
+      "rank": 134,
+      "rating": 0.0,
+      "ppd": 0.0,
+      "mpr": 0.0,
+      "sets": 0,
+      "setWin": 0,
+      "setLose": 0,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "13": [
+     {
+      "team": "Dally Bar",
+      "rank": 149,
+      "rating": 0.0,
+      "ppd": 0.0,
+      "mpr": 0.0,
+      "sets": 0,
+      "setWin": 0,
+      "setLose": 0,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "14": [
+     {
+      "team": "Dally Bar",
+      "rank": 150,
+      "rating": 0.0,
+      "ppd": 0.0,
+      "mpr": 0.0,
+      "sets": 0,
+      "setWin": 0,
+      "setLose": 0,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ]
+   }
+  },
+  "Dally Bar|小J": {
+   "nick": "小J",
+   "realName": "詹明潔",
+   "phoenixName": "詹明潔",
+   "team": "Dally Bar",
+   "seasons": {
+    "15": [
+     {
+      "team": "DallyBar",
+      "rank": 88,
+      "rating": 5.8,
+      "ppd": 14.55,
+      "mpr": 1.86,
+      "sets": 24,
+      "setWin": 10,
+      "setLose": 14,
+      "setRatio": 41,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 5,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "16": [
+     {
+      "team": "Dally Bar",
+      "rank": 102,
+      "rating": 5.23,
+      "ppd": 14.86,
+      "mpr": 1.44,
+      "sets": 32,
+      "setWin": 18,
+      "setLose": 14,
+      "setRatio": 56,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 3,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ]
+   }
+  },
+  "Dally Bar|阿德": {
+   "nick": "阿德",
+   "realName": "江昱德",
+   "phoenixName": "江昱德",
+   "team": "Dally Bar",
+   "seasons": {
+    "12": [
+     {
+      "team": "Dally Bar",
+      "rank": 58,
+      "rating": 11.86,
+      "ppd": 23.79,
+      "mpr": 2.31,
+      "sets": 60,
+      "setWin": 35,
+      "setLose": 25,
+      "setRatio": 58,
+      "hat": 10,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 51,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "13": [
+     {
+      "team": "Dally Bar",
+      "rank": 16,
+      "rating": 13.36,
+      "ppd": 24.27,
+      "mpr": 3.28,
+      "sets": 79,
+      "setWin": 47,
+      "setLose": 32,
+      "setRatio": 59,
+      "hat": 17,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 66,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "14": [
+     {
+      "team": "Dally Bar",
+      "rank": 62,
+      "rating": 9.68,
+      "ppd": 19.89,
+      "mpr": 2.35,
+      "sets": 60,
+      "setWin": 29,
+      "setLose": 31,
+      "setRatio": 48,
+      "hat": 6,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 1,
+      "lowton": 40,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "15": [
+     {
+      "team": "DallyBar",
+      "rank": 29,
+      "rating": 11.71,
+      "ppd": 21.73,
+      "mpr": 3.19,
+      "sets": 47,
+      "setWin": 22,
+      "setLose": 25,
+      "setRatio": 46,
+      "hat": 10,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 28,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "16": [
+     {
+      "team": "Dally Bar",
+      "rank": 35,
+      "rating": 11.93,
+      "ppd": 22.65,
+      "mpr": 2.58,
+      "sets": 21,
+      "setWin": 8,
+      "setLose": 13,
+      "setRatio": 38,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 9,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ]
+   }
+  },
+  "Dally Bar|咚咚": {
+   "nick": "咚咚",
+   "realName": "廖顯益",
+   "phoenixName": "廖顯益",
+   "team": "Dally Bar",
+   "seasons": {
+    "15": [
+     {
+      "team": "DallyBar",
+      "rank": 100,
+      "rating": 0.0,
+      "ppd": 0.0,
+      "mpr": 0.0,
+      "sets": 6,
+      "setWin": 2,
+      "setLose": 4,
+      "setRatio": 33,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "16": [
+     {
+      "team": "Dally Bar",
+      "rank": 84,
+      "rating": 7.13,
+      "ppd": 16.7,
+      "mpr": 1.83,
+      "sets": 34,
+      "setWin": 13,
+      "setLose": 21,
+      "setRatio": 38,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 7,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ]
+   }
+  },
+  "Dally Bar|羽翼": {
+   "nick": "羽翼",
+   "realName": "廖柏懿",
+   "phoenixName": "廖柏懿",
+   "team": "Dally Bar",
+   "seasons": {
+    "12": [
+     {
+      "team": "Dally Bar",
+      "rank": 11,
+      "rating": 17.43,
+      "ppd": 30.4,
+      "mpr": 3.36,
+      "sets": 61,
+      "setWin": 39,
+      "setLose": 22,
+      "setRatio": 63,
+      "hat": 9,
+      "bed": 2,
+      "wh": 1,
+      "ton80": 0,
+      "eye": 1,
+      "lowton": 124,
+      "highton": 21,
+      "shop": "中原客棧"
+     }
+    ],
+    "13": [
+     {
+      "team": "Dally Bar",
+      "rank": 7,
+      "rating": 15.54,
+      "ppd": 27.9,
+      "mpr": 3.07,
+      "sets": 87,
+      "setWin": 59,
+      "setLose": 28,
+      "setRatio": 67,
+      "hat": 4,
+      "bed": 5,
+      "wh": 1,
+      "ton80": 2,
+      "eye": 0,
+      "lowton": 87,
+      "highton": 8,
+      "shop": "中原客棧"
+     }
+    ],
+    "14": [
+     {
+      "team": "Dally Bar",
+      "rank": 9,
+      "rating": 14.71,
+      "ppd": 25.59,
+      "mpr": 3.11,
+      "sets": 78,
+      "setWin": 48,
+      "setLose": 30,
+      "setRatio": 61,
+      "hat": 5,
+      "bed": 4,
+      "wh": 0,
+      "ton80": 2,
+      "eye": 0,
+      "lowton": 56,
+      "highton": 2,
+      "shop": "中原客棧"
+     }
+    ],
+    "15": [
+     {
+      "team": "DallyBar",
+      "rank": 6,
+      "rating": 15.04,
+      "ppd": 26.99,
+      "mpr": 3.02,
+      "sets": 63,
+      "setWin": 37,
+      "setLose": 26,
+      "setRatio": 58,
+      "hat": 8,
+      "bed": 2,
+      "wh": 1,
+      "ton80": 1,
+      "eye": 0,
+      "lowton": 41,
+      "highton": 4,
+      "shop": "中原客棧"
+     }
+    ],
+    "16": [
+     {
+      "team": "Dally Bar",
+      "rank": 1,
+      "rating": 17.32,
+      "ppd": 29.23,
+      "mpr": 3.66,
+      "sets": 52,
+      "setWin": 38,
+      "setLose": 14,
+      "setRatio": 73,
+      "hat": 10,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 1,
+      "eye": 1,
+      "lowton": 63,
+      "highton": 8,
+      "shop": "中原客棧"
+     }
+    ]
+   }
+  },
+  "Dally Bar|小杜": {
+   "nick": "小杜",
+   "realName": "杜杲",
+   "phoenixName": "杜杲",
+   "team": "Dally Bar",
+   "seasons": {
+    "12": [
+     {
+      "team": "Dally Bar",
+      "rank": 13,
+      "rating": 16.7,
+      "ppd": 30.2,
+      "mpr": 3.06,
+      "sets": 51,
+      "setWin": 30,
+      "setLose": 21,
+      "setRatio": 58,
+      "hat": 26,
+      "bed": 2,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 90,
+      "highton": 3,
+      "shop": "Dally Bar"
+     }
+    ],
+    "13": [
+     {
+      "team": "Dally Bar",
+      "rank": 8,
+      "rating": 15.5,
+      "ppd": 27.56,
+      "mpr": 3.08,
+      "sets": 54,
+      "setWin": 36,
+      "setLose": 18,
+      "setRatio": 66,
+      "hat": 15,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 46,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "14": [
+     {
+      "team": "Dally Bar",
+      "rank": 11,
+      "rating": 14.16,
+      "ppd": 25.18,
+      "mpr": 3.02,
+      "sets": 49,
+      "setWin": 23,
+      "setLose": 26,
+      "setRatio": 46,
+      "hat": 8,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 48,
+      "highton": 4,
+      "shop": "Dally Bar"
+     }
+    ],
+    "15": [
+     {
+      "team": "DallyBar",
+      "rank": 10,
+      "rating": 14.15,
+      "ppd": 23.72,
+      "mpr": 3.29,
+      "sets": 34,
+      "setWin": 15,
+      "setLose": 19,
+      "setRatio": 44,
+      "hat": 4,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 22,
+      "highton": 1,
+      "shop": "Dally Bar"
+     }
+    ],
+    "16": [
+     {
+      "team": "Dally Bar",
+      "rank": 17,
+      "rating": 13.33,
+      "ppd": 23.18,
+      "mpr": 2.93,
+      "sets": 31,
+      "setWin": 18,
+      "setLose": 13,
+      "setRatio": 58,
+      "hat": 5,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 16,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ]
+   }
+  },
+  "Dally Bar|小黑": {
+   "nick": "小黑",
+   "realName": "李哲安",
+   "phoenixName": "李哲安",
+   "team": "Dally Bar",
+   "seasons": {
+    "12": [
+     {
+      "team": "Dally Bar",
+      "rank": 130,
+      "rating": 0.0,
+      "ppd": 0.0,
+      "mpr": 0.0,
+      "sets": 0,
+      "setWin": 0,
+      "setLose": 0,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "Phoenix Dart 21 北市東區旗艦21店"
+     }
+    ],
+    "13": [
+     {
+      "team": "Dally Bar",
+      "rank": 49,
+      "rating": 10.55,
+      "ppd": 21.91,
+      "mpr": 2.23,
+      "sets": 52,
+      "setWin": 37,
+      "setLose": 15,
+      "setRatio": 71,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 25,
+      "highton": 0,
+      "shop": "Phoenix Dart 21 北市東區旗艦21店"
+     }
+    ],
+    "14": [
+     {
+      "team": "Dally Bar",
+      "rank": 21,
+      "rating": 12.64,
+      "ppd": 23.81,
+      "mpr": 2.67,
+      "sets": 54,
+      "setWin": 28,
+      "setLose": 26,
+      "setRatio": 51,
+      "hat": 4,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 23,
+      "highton": 0,
+      "shop": "Phoenix Dart 21 北市東區旗艦21店"
+     }
+    ],
+    "15": [
+     {
+      "team": "DallyBar",
+      "rank": 12,
+      "rating": 14.07,
+      "ppd": 25.99,
+      "mpr": 2.83,
+      "sets": 37,
+      "setWin": 20,
+      "setLose": 17,
+      "setRatio": 54,
+      "hat": 6,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 21,
+      "highton": 0,
+      "shop": "Phoenix Dart 21 北市東區旗艦21店"
+     }
+    ],
+    "16": [
+     {
+      "team": "Dally Bar",
+      "rank": 11,
+      "rating": 13.95,
+      "ppd": 25.53,
+      "mpr": 2.89,
+      "sets": 45,
+      "setWin": 24,
+      "setLose": 21,
+      "setRatio": 53,
+      "hat": 12,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 29,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ]
+   }
+  },
+  "Dally Bar|貝爾": {
+   "nick": "貝爾",
+   "realName": "林煒閔",
+   "phoenixName": "林煒閔",
+   "team": "Dally Bar",
+   "seasons": {
+    "13": [
+     {
+      "team": "Dally Bar",
+      "rank": 90,
+      "rating": 7.84,
+      "ppd": 17.66,
+      "mpr": 1.94,
+      "sets": 51,
+      "setWin": 30,
+      "setLose": 21,
+      "setRatio": 58,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 17,
+      "highton": 1,
+      "shop": "Dally Bar"
+     }
+    ],
+    "14": [
+     {
+      "team": "Dally Bar",
+      "rank": 67,
+      "rating": 9.49,
+      "ppd": 19.7,
+      "mpr": 2.28,
+      "sets": 53,
+      "setWin": 28,
+      "setLose": 25,
+      "setRatio": 52,
+      "hat": 5,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 17,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "15": [
+     {
+      "team": "DallyBar",
+      "rank": 34,
+      "rating": 11.17,
+      "ppd": 23.63,
+      "mpr": 2.15,
+      "sets": 35,
+      "setWin": 17,
+      "setLose": 18,
+      "setRatio": 48,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 12,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "16": [
+     {
+      "team": "Dally Bar",
+      "rank": 54,
+      "rating": 10.23,
+      "ppd": 22.95,
+      "mpr": 1.78,
+      "sets": 43,
+      "setWin": 24,
+      "setLose": 19,
+      "setRatio": 55,
+      "hat": 7,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 21,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ]
+   }
+  },
+  "Dally Bar|大玟": {
+   "nick": "大玟",
+   "realName": "吳慧娟",
+   "phoenixName": "吳慧娟",
+   "team": "Dally Bar",
+   "seasons": {
+    "13": [
+     {
+      "team": "Dally Bar",
+      "rank": 122,
+      "rating": 5.46,
+      "ppd": 15.02,
+      "mpr": 1.52,
+      "sets": 57,
+      "setWin": 30,
+      "setLose": 27,
+      "setRatio": 52,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 11,
+      "highton": 0,
+      "shop": "中原客棧"
+     }
+    ],
+    "14": [
+     {
+      "team": "Dally Bar",
+      "rank": 115,
+      "rating": 5.85,
+      "ppd": 15.45,
+      "mpr": 1.59,
+      "sets": 63,
+      "setWin": 27,
+      "setLose": 36,
+      "setRatio": 42,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 10,
+      "highton": 0,
+      "shop": "中原客棧"
+     }
+    ],
+    "15": [
+     {
+      "team": "DallyBar",
+      "rank": 97,
+      "rating": 4.52,
+      "ppd": 13.66,
+      "mpr": 1.43,
+      "sets": 34,
+      "setWin": 10,
+      "setLose": 24,
+      "setRatio": 29,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 5,
+      "highton": 0,
+      "shop": "中原客棧"
+     }
+    ],
+    "16": [
+     {
+      "team": "Dally Bar",
+      "rank": 103,
+      "rating": 5.23,
+      "ppd": 15.58,
+      "mpr": 1.3,
+      "sets": 29,
+      "setWin": 19,
+      "setLose": 10,
+      "setRatio": 65,
+      "hat": 0,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 1,
+      "eye": 0,
+      "lowton": 3,
+      "highton": 0,
+      "shop": "中原客棧"
+     }
+    ]
+   }
+  },
+  "Dally Bar|Buzz": {
+   "nick": "Buzz",
+   "realName": "楊士緯",
+   "phoenixName": "楊士緯",
+   "team": "Dally Bar",
+   "seasons": {
+    "16": [
+     {
+      "team": "Dally Bar",
+      "rank": 105,
+      "rating": 4.23,
+      "ppd": 12.89,
+      "mpr": 1.42,
+      "sets": 16,
+      "setWin": 5,
+      "setLose": 11,
+      "setRatio": 31,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ]
+   }
+  },
+  "Dally Bar|毛毛": {
+   "nick": "毛毛",
+   "realName": "陳禎謙",
+   "phoenixName": "陳禎謙",
+   "team": "Dally Bar",
+   "seasons": {
+    "12": [
+     {
+      "team": "Dally Bar",
+      "rank": 145,
+      "rating": 0.0,
+      "ppd": 0.0,
+      "mpr": 0.0,
+      "sets": 0,
+      "setWin": 0,
+      "setLose": 0,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "13": [
+     {
+      "team": "Dally Bar",
+      "rank": 159,
+      "rating": 0.0,
+      "ppd": 0.0,
+      "mpr": 0.0,
+      "sets": 0,
+      "setWin": 0,
+      "setLose": 0,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "14": [
+     {
+      "team": "Dally Bar",
+      "rank": 158,
+      "rating": 0.0,
+      "ppd": 0.0,
+      "mpr": 0.0,
+      "sets": 0,
+      "setWin": 0,
+      "setLose": 0,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "15": [
+     {
+      "team": "DallyBar",
+      "rank": 126,
+      "rating": 0.0,
+      "ppd": 0.0,
+      "mpr": 0.0,
+      "sets": 0,
+      "setWin": 0,
+      "setLose": 0,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ],
+    "16": [
+     {
+      "team": "Dally Bar",
+      "rank": 121,
+      "rating": 0.0,
+      "ppd": 0.0,
+      "mpr": 0.0,
+      "sets": 0,
+      "setWin": 0,
+      "setLose": 0,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "Dally Bar"
+     }
+    ]
+   }
+  },
+  "夜露思哭|馬爺": {
+   "nick": "馬爺",
+   "realName": "董孟涵",
+   "phoenixName": "董孟涵",
+   "team": "夜露思哭",
+   "seasons": {
+    "12": [
+     {
+      "team": "夜露思哭！！",
+      "rank": 27,
+      "rating": 14.4,
+      "ppd": 26.62,
+      "mpr": 2.85,
+      "sets": 56,
+      "setWin": 31,
+      "setLose": 25,
+      "setRatio": 55,
+      "hat": 16,
+      "bed": 2,
+      "wh": 0,
+      "ton80": 1,
+      "eye": 0,
+      "lowton": 71,
+      "highton": 0,
+      "shop": "Phoenix Dart 6 台中北區旗艦6店"
+     }
+    ],
+    "13": [
+     {
+      "team": "夜露思哭！！",
+      "rank": 19,
+      "rating": 13.11,
+      "ppd": 24.97,
+      "mpr": 2.64,
+      "sets": 27,
+      "setWin": 16,
+      "setLose": 11,
+      "setRatio": 59,
+      "hat": 5,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 16,
+      "highton": 0,
+      "shop": "Phoenix Dart 6 台中北區旗艦6店"
+     }
+    ],
+    "14": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 22,
+      "rating": 12.36,
+      "ppd": 22.81,
+      "mpr": 2.74,
+      "sets": 64,
+      "setWin": 38,
+      "setLose": 26,
+      "setRatio": 59,
+      "hat": 7,
+      "bed": 0,
+      "wh": 1,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 34,
+      "highton": 0,
+      "shop": "Phoenix Dart 6 台中北區旗艦6店"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場夜露思哭",
+      "rank": 17,
+      "rating": 12.91,
+      "ppd": 23.74,
+      "mpr": 2.72,
+      "sets": 49,
+      "setWin": 33,
+      "setLose": 16,
+      "setRatio": 67,
+      "hat": 1,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 12,
+      "highton": 0,
+      "shop": "Phoenix Dart 6 台中北區旗艦6店"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 44,
+      "rating": 10.96,
+      "ppd": 23.22,
+      "mpr": 2.25,
+      "sets": 39,
+      "setWin": 26,
+      "setLose": 13,
+      "setRatio": 66,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 12,
+      "highton": 0,
+      "shop": "Phoenix Dart 6 台中北區旗艦6店"
+     }
+    ]
+   }
+  },
+  "夜露思哭|喨場姐夫": {
+   "nick": "喨場姐夫",
+   "realName": "黃柏瑞",
+   "phoenixName": "黃柏瑞",
+   "team": "夜露思哭",
+   "seasons": {
+    "12": [
+     {
+      "team": "蜜蜂家族 嗡嗡嗡",
+      "rank": 80,
+      "rating": 9.55,
+      "ppd": 20.17,
+      "mpr": 0.0,
+      "sets": 5,
+      "setWin": 4,
+      "setLose": 1,
+      "setRatio": 80,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 4,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "13": [
+     {
+      "team": "蜜蜂家族 嗡嗡嗡",
+      "rank": 114,
+      "rating": 6.02,
+      "ppd": 21.71,
+      "mpr": 0.33,
+      "sets": 4,
+      "setWin": 1,
+      "setLose": 3,
+      "setRatio": 25,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 2,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "14": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 93,
+      "rating": 7.67,
+      "ppd": 20.85,
+      "mpr": 1.5,
+      "sets": 4,
+      "setWin": 2,
+      "setLose": 2,
+      "setRatio": 50,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 2,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場夜露思哭",
+      "rank": 129,
+      "rating": 0.0,
+      "ppd": 0.0,
+      "mpr": 0.0,
+      "sets": 0,
+      "setWin": 0,
+      "setLose": 0,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 70,
+      "rating": 8.6,
+      "ppd": 0.0,
+      "mpr": 2.0,
+      "sets": 2,
+      "setWin": 1,
+      "setLose": 1,
+      "setRatio": 50,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 2,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ]
+   }
+  },
+  "夜露思哭|Keven": {
+   "nick": "Keven",
+   "realName": "翁啟文",
+   "phoenixName": "翁啓文",
+   "team": "夜露思哭",
+   "seasons": {
+    "12": [
+     {
+      "team": "蜜蜂家族 嗡嗡嗡",
+      "rank": 21,
+      "rating": 15.59,
+      "ppd": 28.49,
+      "mpr": 2.97,
+      "sets": 60,
+      "setWin": 29,
+      "setLose": 31,
+      "setRatio": 48,
+      "hat": 22,
+      "bed": 3,
+      "wh": 1,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 70,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "13": [
+     {
+      "team": "蜜蜂家族 嗡嗡嗡",
+      "rank": 14,
+      "rating": 13.94,
+      "ppd": 26.16,
+      "mpr": 2.75,
+      "sets": 74,
+      "setWin": 41,
+      "setLose": 33,
+      "setRatio": 55,
+      "hat": 17,
+      "bed": 3,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 55,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "14": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 12,
+      "rating": 13.96,
+      "ppd": 22.94,
+      "mpr": 3.39,
+      "sets": 54,
+      "setWin": 40,
+      "setLose": 14,
+      "setRatio": 74,
+      "hat": 4,
+      "bed": 2,
+      "wh": 1,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 22,
+      "highton": 1,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場夜露思哭",
+      "rank": 39,
+      "rating": 10.49,
+      "ppd": 20.76,
+      "mpr": 2.43,
+      "sets": 21,
+      "setWin": 9,
+      "setLose": 12,
+      "setRatio": 42,
+      "hat": 4,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 1,
+      "eye": 0,
+      "lowton": 4,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 27,
+      "rating": 12.82,
+      "ppd": 22.77,
+      "mpr": 2.73,
+      "sets": 17,
+      "setWin": 9,
+      "setLose": 8,
+      "setRatio": 52,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 3,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ]
+   }
+  },
+  "夜露思哭|灰": {
+   "nick": "灰",
+   "realName": "李承智",
+   "phoenixName": "李承智",
+   "team": "夜露思哭",
+   "seasons": {
+    "12": [
+     {
+      "team": "夜露思哭！！",
+      "rank": 14,
+      "rating": 16.63,
+      "ppd": 28.5,
+      "mpr": 3.53,
+      "sets": 53,
+      "setWin": 38,
+      "setLose": 15,
+      "setRatio": 71,
+      "hat": 19,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 86,
+      "highton": 1,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "13": [
+     {
+      "team": "夜露思哭！！",
+      "rank": 9,
+      "rating": 14.62,
+      "ppd": 25.48,
+      "mpr": 3.03,
+      "sets": 49,
+      "setWin": 27,
+      "setLose": 22,
+      "setRatio": 55,
+      "hat": 8,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 36,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "14": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 5,
+      "rating": 16.08,
+      "ppd": 28.26,
+      "mpr": 3.24,
+      "sets": 74,
+      "setWin": 54,
+      "setLose": 20,
+      "setRatio": 72,
+      "hat": 17,
+      "bed": 3,
+      "wh": 0,
+      "ton80": 3,
+      "eye": 0,
+      "lowton": 75,
+      "highton": 2,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場夜露思哭",
+      "rank": 3,
+      "rating": 16.13,
+      "ppd": 26.8,
+      "mpr": 4.16,
+      "sets": 42,
+      "setWin": 26,
+      "setLose": 16,
+      "setRatio": 61,
+      "hat": 8,
+      "bed": 4,
+      "wh": 0,
+      "ton80": 1,
+      "eye": 0,
+      "lowton": 43,
+      "highton": 2,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 3,
+      "rating": 15.13,
+      "ppd": 28.41,
+      "mpr": 2.73,
+      "sets": 37,
+      "setWin": 20,
+      "setLose": 17,
+      "setRatio": 54,
+      "hat": 7,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 1,
+      "eye": 0,
+      "lowton": 36,
+      "highton": 1,
+      "shop": "喨場炭燒酒饌"
+     }
+    ]
+   }
+  },
+  "夜露思哭|kirin": {
+   "nick": "kirin",
+   "realName": "黃琦玲",
+   "phoenixName": "黃琦玲",
+   "team": "夜露思哭",
+   "seasons": {
+    "14": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 116,
+      "rating": 5.81,
+      "ppd": 15.27,
+      "mpr": 1.71,
+      "sets": 34,
+      "setWin": 16,
+      "setLose": 18,
+      "setRatio": 47,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 9,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場夜露思哭",
+      "rank": 83,
+      "rating": 6.79,
+      "ppd": 16.65,
+      "mpr": 1.72,
+      "sets": 58,
+      "setWin": 37,
+      "setLose": 21,
+      "setRatio": 63,
+      "hat": 3,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 23,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 45,
+      "rating": 10.92,
+      "ppd": 20.22,
+      "mpr": 2.71,
+      "sets": 52,
+      "setWin": 31,
+      "setLose": 21,
+      "setRatio": 59,
+      "hat": 3,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 26,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ]
+   }
+  },
+  "夜露思哭|胤樺": {
+   "nick": "胤樺",
+   "realName": "陳胤樺",
+   "phoenixName": "陳胤樺",
+   "team": "夜露思哭",
+   "seasons": {
+    "16": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 63,
+      "rating": 9.38,
+      "ppd": 19.44,
+      "mpr": 2.35,
+      "sets": 7,
+      "setWin": 4,
+      "setLose": 3,
+      "setRatio": 57,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 5,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ]
+   }
+  },
+  "夜露思哭|凱翔": {
+   "nick": "凱翔",
+   "realName": "許凱翔",
+   "phoenixName": "許凱翔",
+   "team": "夜露思哭",
+   "seasons": {
+    "12": [
+     {
+      "team": "夜露思哭！！",
+      "rank": 25,
+      "rating": 15.02,
+      "ppd": 27.6,
+      "mpr": 2.92,
+      "sets": 10,
+      "setWin": 5,
+      "setLose": 5,
+      "setRatio": 50,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 1,
+      "lowton": 10,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "13": [
+     {
+      "team": "夜露思哭！！",
+      "rank": 153,
+      "rating": 0.0,
+      "ppd": 0.0,
+      "mpr": 0.0,
+      "sets": 0,
+      "setWin": 0,
+      "setLose": 0,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "14": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 3,
+      "rating": 16.93,
+      "ppd": 24.05,
+      "mpr": 3.93,
+      "sets": 48,
+      "setWin": 33,
+      "setLose": 15,
+      "setRatio": 68,
+      "hat": 6,
+      "bed": 2,
+      "wh": 0,
+      "ton80": 1,
+      "eye": 0,
+      "lowton": 25,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場夜露思哭",
+      "rank": 8,
+      "rating": 14.5,
+      "ppd": 24.73,
+      "mpr": 3.09,
+      "sets": 46,
+      "setWin": 30,
+      "setLose": 16,
+      "setRatio": 65,
+      "hat": 3,
+      "bed": 2,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 22,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 6,
+      "rating": 14.69,
+      "ppd": 27.02,
+      "mpr": 2.9,
+      "sets": 41,
+      "setWin": 28,
+      "setLose": 13,
+      "setRatio": 68,
+      "hat": 7,
+      "bed": 1,
+      "wh": 1,
+      "ton80": 1,
+      "eye": 0,
+      "lowton": 23,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ]
+   }
+  },
+  "夜露思哭|小羅": {
+   "nick": "小羅",
+   "realName": "羅威軒",
+   "phoenixName": "羅威軒",
+   "team": "夜露思哭",
+   "seasons": {
+    "12": [
+     {
+      "team": "夜露思哭！！",
+      "rank": 41,
+      "rating": 13.48,
+      "ppd": 25.83,
+      "mpr": 2.6,
+      "sets": 29,
+      "setWin": 17,
+      "setLose": 12,
+      "setRatio": 58,
+      "hat": 4,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 1,
+      "eye": 0,
+      "lowton": 21,
+      "highton": 0,
+      "shop": "板樹體育館"
+     }
+    ],
+    "13": [
+     {
+      "team": "夜露思哭！！",
+      "rank": 34,
+      "rating": 11.69,
+      "ppd": 23.61,
+      "mpr": 2.31,
+      "sets": 19,
+      "setWin": 11,
+      "setLose": 8,
+      "setRatio": 57,
+      "hat": 4,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 14,
+      "highton": 0,
+      "shop": "板樹體育館"
+     }
+    ],
+    "14": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 46,
+      "rating": 10.88,
+      "ppd": 21.52,
+      "mpr": 2.37,
+      "sets": 19,
+      "setWin": 6,
+      "setLose": 13,
+      "setRatio": 31,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 6,
+      "highton": 0,
+      "shop": "板樹體育館"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場夜露思哭",
+      "rank": 54,
+      "rating": 9.27,
+      "ppd": 21.95,
+      "mpr": 1.89,
+      "sets": 15,
+      "setWin": 4,
+      "setLose": 11,
+      "setRatio": 26,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 4,
+      "highton": 1,
+      "shop": "板樹體育館"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 82,
+      "rating": 7.48,
+      "ppd": 16.29,
+      "mpr": 3.0,
+      "sets": 12,
+      "setWin": 4,
+      "setLose": 8,
+      "setRatio": 33,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 2,
+      "highton": 0,
+      "shop": "板樹體育館"
+     }
+    ]
+   }
+  },
+  "夜露思哭|P2": {
+   "nick": "P2",
+   "realName": "陳珀融",
+   "phoenixName": "陳珀融",
+   "team": "夜露思哭",
+   "seasons": {
+    "15": [
+     {
+      "team": "喨場夜露思哭",
+      "rank": 47,
+      "rating": 9.48,
+      "ppd": 17.34,
+      "mpr": 2.45,
+      "sets": 25,
+      "setWin": 16,
+      "setLose": 9,
+      "setRatio": 64,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 7,
+      "highton": 0,
+      "shop": "好窩 Bar"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 41,
+      "rating": 11.2,
+      "ppd": 21.97,
+      "mpr": 2.46,
+      "sets": 34,
+      "setWin": 21,
+      "setLose": 13,
+      "setRatio": 61,
+      "hat": 5,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 21,
+      "highton": 0,
+      "shop": "好窩 Bar"
+     }
+    ]
+   }
+  },
+  "夜露思哭|小碩": {
+   "nick": "小碩",
+   "realName": "徐碩劭",
+   "phoenixName": "徐碩劭",
+   "team": "夜露思哭",
+   "seasons": {
+    "14": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 60,
+      "rating": 9.89,
+      "ppd": 20.23,
+      "mpr": 2.26,
+      "sets": 48,
+      "setWin": 19,
+      "setLose": 29,
+      "setRatio": 39,
+      "hat": 3,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 24,
+      "highton": 0,
+      "shop": "GG Bar"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場夜露思哭",
+      "rank": 81,
+      "rating": 6.95,
+      "ppd": 19.64,
+      "mpr": 1.36,
+      "sets": 29,
+      "setWin": 17,
+      "setLose": 12,
+      "setRatio": 58,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 6,
+      "highton": 0,
+      "shop": "GG Bar"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 64,
+      "rating": 9.3,
+      "ppd": 20.63,
+      "mpr": 1.96,
+      "sets": 53,
+      "setWin": 20,
+      "setLose": 33,
+      "setRatio": 37,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 12,
+      "highton": 0,
+      "shop": "GG Bar"
+     }
+    ]
+   }
+  },
+  "夜露思哭|阿湖": {
+   "nick": "阿湖",
+   "realName": "周書湖",
+   "phoenixName": "周富湖",
+   "team": "夜露思哭",
+   "seasons": {
+    "16": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 13,
+      "rating": 13.57,
+      "ppd": 28.53,
+      "mpr": 2.28,
+      "sets": 8,
+      "setWin": 6,
+      "setLose": 2,
+      "setRatio": 75,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 8,
+      "highton": 0,
+      "shop": "後站咖啡"
+     }
+    ]
+   }
+  },
+  "夜露思哭|One": {
+   "nick": "One",
+   "realName": "胡萬林",
+   "phoenixName": "胡萬林",
+   "team": "夜露思哭",
+   "seasons": {
+    "12": [
+     {
+      "team": "蜜蜂家族 嗡嗡嗡",
+      "rank": 98,
+      "rating": 7.52,
+      "ppd": 17.55,
+      "mpr": 1.84,
+      "sets": 17,
+      "setWin": 7,
+      "setLose": 10,
+      "setRatio": 41,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 8,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "13": [
+     {
+      "team": "蜜蜂家族 嗡嗡嗡",
+      "rank": 85,
+      "rating": 8.16,
+      "ppd": 18.7,
+      "mpr": 1.87,
+      "sets": 54,
+      "setWin": 28,
+      "setLose": 26,
+      "setRatio": 51,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 12,
+      "highton": 1,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "14": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 78,
+      "rating": 8.82,
+      "ppd": 16.89,
+      "mpr": 2.21,
+      "sets": 56,
+      "setWin": 34,
+      "setLose": 22,
+      "setRatio": 60,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 14,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場夜露思哭",
+      "rank": 74,
+      "rating": 7.17,
+      "ppd": 14.73,
+      "mpr": 1.88,
+      "sets": 31,
+      "setWin": 14,
+      "setLose": 17,
+      "setRatio": 45,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 106,
+      "rating": 4.13,
+      "ppd": 0.0,
+      "mpr": 1.33,
+      "sets": 4,
+      "setWin": 2,
+      "setLose": 2,
+      "setRatio": 50,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ]
+   }
+  },
+  "夜露思哭|嶽": {
+   "nick": "嶽",
+   "realName": "呂冠均",
+   "phoenixName": "呂冠均",
+   "team": "夜露思哭",
+   "seasons": {
+    "16": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 74,
+      "rating": 8.25,
+      "ppd": 19.13,
+      "mpr": 1.8,
+      "sets": 40,
+      "setWin": 19,
+      "setLose": 21,
+      "setRatio": 47,
+      "hat": 4,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 22,
+      "highton": 0,
+      "shop": "酒寨"
+     }
+    ]
+   }
+  },
+  "蜜蜂讚讚讚|喨場姐姐": {
+   "nick": "喨場姐姐",
+   "realName": "林明麗",
+   "phoenixName": "林明麗",
+   "team": "蜜蜂讚讚讚",
+   "seasons": {
+    "12": [
+     {
+      "team": "夜露思哭！！",
+      "rank": 45,
+      "rating": 12.83,
+      "ppd": 24.51,
+      "mpr": 2.6,
+      "sets": 31,
+      "setWin": 24,
+      "setLose": 7,
+      "setRatio": 77,
+      "hat": 6,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 32,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "13": [
+     {
+      "team": "夜露思哭！！",
+      "rank": 54,
+      "rating": 10.05,
+      "ppd": 21.38,
+      "mpr": 2.17,
+      "sets": 15,
+      "setWin": 10,
+      "setLose": 5,
+      "setRatio": 66,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 9,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "14": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 73,
+      "rating": 9.28,
+      "ppd": 23.19,
+      "mpr": 1.66,
+      "sets": 15,
+      "setWin": 7,
+      "setLose": 8,
+      "setRatio": 46,
+      "hat": 3,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 9,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場蜜蜂圍著你嗡嗡嗡",
+      "rank": 62,
+      "rating": 8.47,
+      "ppd": 20.09,
+      "mpr": 1.89,
+      "sets": 10,
+      "setWin": 4,
+      "setLose": 6,
+      "setRatio": 40,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 2,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 28,
+      "rating": 12.57,
+      "ppd": 24.03,
+      "mpr": 2.6,
+      "sets": 25,
+      "setWin": 14,
+      "setLose": 11,
+      "setRatio": 56,
+      "hat": 3,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 9,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ]
+   }
+  },
+  "蜜蜂讚讚讚|J麵": {
+   "nick": "J麵",
+   "realName": "劉紹翔",
+   "phoenixName": "劉紹祥",
+   "team": "蜜蜂讚讚讚",
+   "seasons": {
+    "14": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 58,
+      "rating": 10.03,
+      "ppd": 19.05,
+      "mpr": 2.5,
+      "sets": 45,
+      "setWin": 18,
+      "setLose": 27,
+      "setRatio": 40,
+      "hat": 3,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 18,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場蜜蜂圍著你嗡嗡嗡",
+      "rank": 33,
+      "rating": 11.17,
+      "ppd": 22.07,
+      "mpr": 2.44,
+      "sets": 42,
+      "setWin": 20,
+      "setLose": 22,
+      "setRatio": 47,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 24,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 29,
+      "rating": 12.4,
+      "ppd": 22.77,
+      "mpr": 2.79,
+      "sets": 54,
+      "setWin": 30,
+      "setLose": 24,
+      "setRatio": 55,
+      "hat": 7,
+      "bed": 3,
+      "wh": 1,
+      "ton80": 2,
+      "eye": 0,
+      "lowton": 21,
+      "highton": 0,
+      "shop": "Liquor Lounge"
+     }
+    ]
+   }
+  },
+  "蜜蜂讚讚讚|Nancy": {
+   "nick": "Nancy",
+   "realName": "黃子玲",
+   "phoenixName": "黃子玲",
+   "team": "蜜蜂讚讚讚",
+   "seasons": {
+    "12": [
+     {
+      "team": "蜜蜂家族 嗡嗡嗡",
+      "rank": 73,
+      "rating": 10.62,
+      "ppd": 20.82,
+      "mpr": 2.48,
+      "sets": 47,
+      "setWin": 19,
+      "setLose": 28,
+      "setRatio": 40,
+      "hat": 4,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 29,
+      "highton": 0,
+      "shop": "Phoenix Dart 21 北市東區旗艦21店"
+     }
+    ],
+    "13": [
+     {
+      "team": "夜露思哭！！",
+      "rank": 55,
+      "rating": 9.99,
+      "ppd": 21.24,
+      "mpr": 2.14,
+      "sets": 47,
+      "setWin": 22,
+      "setLose": 25,
+      "setRatio": 46,
+      "hat": 3,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 29,
+      "highton": 0,
+      "shop": "Phoenix Dart 21 北市東區旗艦21店"
+     }
+    ],
+    "14": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 82,
+      "rating": 8.69,
+      "ppd": 20.13,
+      "mpr": 1.88,
+      "sets": 36,
+      "setWin": 16,
+      "setLose": 20,
+      "setRatio": 44,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 8,
+      "highton": 0,
+      "shop": "Phoenix Dart 21 北市東區旗艦21店"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場蜜蜂圍著你嗡嗡嗡",
+      "rank": 75,
+      "rating": 7.16,
+      "ppd": 15.29,
+      "mpr": 2.1,
+      "sets": 30,
+      "setWin": 12,
+      "setLose": 18,
+      "setRatio": 40,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 4,
+      "highton": 0,
+      "shop": "Phoenix Dart 21 北市東區旗艦21店"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 60,
+      "rating": 9.76,
+      "ppd": 23.0,
+      "mpr": 1.0,
+      "sets": 6,
+      "setWin": 2,
+      "setLose": 4,
+      "setRatio": 33,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 6,
+      "highton": 0,
+      "shop": "Phoenix Dart 21 北市東區旗艦21店"
+     }
+    ]
+   }
+  },
+  "蜜蜂讚讚讚|胖胖": {
+   "nick": "胖胖",
+   "realName": "施維忠",
+   "phoenixName": "施維忠",
+   "team": "蜜蜂讚讚讚",
+   "seasons": {
+    "12": [
+     {
+      "team": "SUNAO",
+      "rank": 70,
+      "rating": 10.8,
+      "ppd": 22.13,
+      "mpr": 2.2,
+      "sets": 37,
+      "setWin": 16,
+      "setLose": 21,
+      "setRatio": 43,
+      "hat": 9,
+      "bed": 2,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 1,
+      "lowton": 64,
+      "highton": 0,
+      "shop": "真性情 Bar"
+     }
+    ],
+    "13": [
+     {
+      "team": "SUNAO",
+      "rank": 38,
+      "rating": 11.4,
+      "ppd": 22.91,
+      "mpr": 2.32,
+      "sets": 50,
+      "setWin": 20,
+      "setLose": 30,
+      "setRatio": 40,
+      "hat": 6,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 43,
+      "highton": 0,
+      "shop": "真性情 Bar"
+     }
+    ],
+    "14": [
+     {
+      "team": "真心打自己人",
+      "rank": 55,
+      "rating": 10.26,
+      "ppd": 20.72,
+      "mpr": 2.38,
+      "sets": 38,
+      "setWin": 18,
+      "setLose": 20,
+      "setRatio": 47,
+      "hat": 4,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 25,
+      "highton": 0,
+      "shop": "真性情 Bar"
+     }
+    ],
+    "15": [
+     {
+      "team": "真心打自己人",
+      "rank": 63,
+      "rating": 8.46,
+      "ppd": 17.82,
+      "mpr": 2.2,
+      "sets": 12,
+      "setWin": 5,
+      "setLose": 7,
+      "setRatio": 41,
+      "hat": 2,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 4,
+      "highton": 0,
+      "shop": "真性情 Bar"
+     }
+    ]
+   }
+  },
+  "蜜蜂讚讚讚|丰": {
+   "nick": "丰",
+   "realName": "施翔丰",
+   "phoenixName": "施翔丰",
+   "team": "蜜蜂讚讚讚",
+   "seasons": {
+    "12": [
+     {
+      "team": "蜜蜂家族 嗡嗡嗡",
+      "rank": 63,
+      "rating": 11.56,
+      "ppd": 22.86,
+      "mpr": 2.42,
+      "sets": 15,
+      "setWin": 7,
+      "setLose": 8,
+      "setRatio": 46,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 12,
+      "highton": 0,
+      "shop": "MIRAGE  Bar"
+     }
+    ],
+    "13": [
+     {
+      "team": "蜜蜂家族 嗡嗡嗡",
+      "rank": 69,
+      "rating": 9.03,
+      "ppd": 18.49,
+      "mpr": 2.25,
+      "sets": 15,
+      "setWin": 3,
+      "setLose": 12,
+      "setRatio": 20,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 6,
+      "highton": 0,
+      "shop": "MIRAGE  Bar"
+     }
+    ],
+    "14": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 109,
+      "rating": 6.51,
+      "ppd": 16.81,
+      "mpr": 1.6,
+      "sets": 26,
+      "setWin": 7,
+      "setLose": 19,
+      "setRatio": 26,
+      "hat": 1,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 1,
+      "eye": 0,
+      "lowton": 3,
+      "highton": 0,
+      "shop": "MIRAGE  Bar"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場蜜蜂圍著你嗡嗡嗡",
+      "rank": 49,
+      "rating": 9.36,
+      "ppd": 18.81,
+      "mpr": 2.21,
+      "sets": 15,
+      "setWin": 5,
+      "setLose": 10,
+      "setRatio": 33,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 4,
+      "highton": 0,
+      "shop": "MIRAGE  Bar"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 48,
+      "rating": 10.65,
+      "ppd": 20.21,
+      "mpr": 2.49,
+      "sets": 22,
+      "setWin": 12,
+      "setLose": 10,
+      "setRatio": 54,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 12,
+      "highton": 0,
+      "shop": "MIRAGE  Bar"
+     }
+    ]
+   }
+  },
+  "蜜蜂讚讚讚|老馬": {
+   "nick": "老馬",
+   "realName": "連治戩",
+   "phoenixName": "連治戩",
+   "team": "蜜蜂讚讚讚",
+   "seasons": {
+    "12": [
+     {
+      "team": "饗入飛飛 ლ(╹◡╹ლ)",
+      "rank": 120,
+      "rating": 4.83,
+      "ppd": 14.22,
+      "mpr": 1.42,
+      "sets": 23,
+      "setWin": 5,
+      "setLose": 18,
+      "setRatio": 21,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 3,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     },
+     {
+      "team": "饗入飛飛 ლ(╹◡╹ლ)",
+      "rank": 123,
+      "rating": 4.13,
+      "ppd": 12.39,
+      "mpr": 1.52,
+      "sets": 9,
+      "setWin": 1,
+      "setLose": 8,
+      "setRatio": 11,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 1,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "13": [
+     {
+      "team": "饗贏又饗飛",
+      "rank": 134,
+      "rating": 4.66,
+      "ppd": 13.87,
+      "mpr": 1.43,
+      "sets": 38,
+      "setWin": 10,
+      "setLose": 28,
+      "setRatio": 26,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 6,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "14": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 134,
+      "rating": 4.3,
+      "ppd": 13.78,
+      "mpr": 0.57,
+      "sets": 22,
+      "setWin": 6,
+      "setLose": 16,
+      "setRatio": 27,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 3,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場蜜蜂圍著你嗡嗡嗡",
+      "rank": 59,
+      "rating": 8.8,
+      "ppd": 18.31,
+      "mpr": 2.54,
+      "sets": 22,
+      "setWin": 8,
+      "setLose": 14,
+      "setRatio": 36,
+      "hat": 0,
+      "bed": 0,
+      "wh": 1,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 4,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 96,
+      "rating": 5.71,
+      "ppd": 15.71,
+      "mpr": 1.37,
+      "sets": 32,
+      "setWin": 15,
+      "setLose": 17,
+      "setRatio": 46,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 5,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ]
+   }
+  },
+  "蜜蜂讚讚讚|白": {
+   "nick": "白",
+   "realName": "林真宇",
+   "phoenixName": "林珍宇",
+   "team": "蜜蜂讚讚讚",
+   "seasons": {
+    "12": [
+     {
+      "team": "瓊道稅宮源",
+      "rank": 112,
+      "rating": 6.3,
+      "ppd": 17.18,
+      "mpr": 1.15,
+      "sets": 19,
+      "setWin": 9,
+      "setLose": 10,
+      "setRatio": 47,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 10,
+      "highton": 1,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "13": [
+     {
+      "team": "夜露思哭！！",
+      "rank": 109,
+      "rating": 6.38,
+      "ppd": 16.22,
+      "mpr": 1.62,
+      "sets": 41,
+      "setWin": 17,
+      "setLose": 24,
+      "setRatio": 41,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 10,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "14": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 128,
+      "rating": 4.62,
+      "ppd": 14.01,
+      "mpr": 1.36,
+      "sets": 14,
+      "setWin": 6,
+      "setLose": 8,
+      "setRatio": 42,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場蜜蜂圍著你嗡嗡嗡",
+      "rank": 94,
+      "rating": 5.07,
+      "ppd": 14.67,
+      "mpr": 1.28,
+      "sets": 32,
+      "setWin": 14,
+      "setLose": 18,
+      "setRatio": 43,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 7,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 85,
+      "rating": 7.11,
+      "ppd": 16.9,
+      "mpr": 2.28,
+      "sets": 35,
+      "setWin": 16,
+      "setLose": 19,
+      "setRatio": 45,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 10,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ]
+   }
+  },
+  "蜜蜂讚讚讚|吉米": {
+   "nick": "吉米",
+   "realName": "林杰霖",
+   "phoenixName": "林杰霖",
+   "team": "蜜蜂讚讚讚",
+   "seasons": {
+    "12": [
+     {
+      "team": "饗你的YA",
+      "rank": 43,
+      "rating": 13.03,
+      "ppd": 24.35,
+      "mpr": 2.75,
+      "sets": 34,
+      "setWin": 24,
+      "setLose": 10,
+      "setRatio": 70,
+      "hat": 7,
+      "bed": 2,
+      "wh": 1,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 38,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "13": [
+     {
+      "team": "饗贏又饗飛",
+      "rank": 25,
+      "rating": 12.35,
+      "ppd": 22.65,
+      "mpr": 2.92,
+      "sets": 58,
+      "setWin": 36,
+      "setLose": 22,
+      "setRatio": 62,
+      "hat": 8,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 50,
+      "highton": 1,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "14": [
+     {
+      "team": "饗不到怎麼輸",
+      "rank": 24,
+      "rating": 12.24,
+      "ppd": 22.22,
+      "mpr": 2.84,
+      "sets": 31,
+      "setWin": 17,
+      "setLose": 14,
+      "setRatio": 54,
+      "hat": 2,
+      "bed": 1,
+      "wh": 1,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 22,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場蜜蜂圍著你嗡嗡嗡",
+      "rank": 9,
+      "rating": 14.44,
+      "ppd": 25.45,
+      "mpr": 3.25,
+      "sets": 12,
+      "setWin": 12,
+      "setLose": 0,
+      "setRatio": 100,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 10,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 22,
+      "rating": 13.09,
+      "ppd": 23.93,
+      "mpr": 2.79,
+      "sets": 21,
+      "setWin": 12,
+      "setLose": 9,
+      "setRatio": 57,
+      "hat": 4,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 11,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ]
+   }
+  },
+  "蜜蜂讚讚讚|姆哥": {
+   "nick": "姆哥",
+   "realName": "陳俊孝",
+   "phoenixName": "陳俊孝",
+   "team": "蜜蜂讚讚讚",
+   "seasons": {
+    "14": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 44,
+      "rating": 11.03,
+      "ppd": 22.71,
+      "mpr": 2.13,
+      "sets": 23,
+      "setWin": 11,
+      "setLose": 12,
+      "setRatio": 47,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 10,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場蜜蜂圍著你嗡嗡嗡",
+      "rank": 45,
+      "rating": 9.76,
+      "ppd": 17.39,
+      "mpr": 2.65,
+      "sets": 25,
+      "setWin": 9,
+      "setLose": 16,
+      "setRatio": 36,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 9,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 37,
+      "rating": 11.56,
+      "ppd": 21.08,
+      "mpr": 2.74,
+      "sets": 23,
+      "setWin": 15,
+      "setLose": 8,
+      "setRatio": 65,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 5,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ]
+   }
+  },
+  "蜜蜂讚讚讚|詹": {
+   "nick": "詹",
+   "realName": "詹士逸",
+   "phoenixName": "詹士逸",
+   "team": "蜜蜂讚讚讚",
+   "seasons": {
+    "14": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 111,
+      "rating": 6.41,
+      "ppd": 15.89,
+      "mpr": 2.28,
+      "sets": 22,
+      "setWin": 9,
+      "setLose": 13,
+      "setRatio": 40,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 6,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場蜜蜂圍著你嗡嗡嗡",
+      "rank": 96,
+      "rating": 4.62,
+      "ppd": 14.75,
+      "mpr": 0.33,
+      "sets": 14,
+      "setWin": 4,
+      "setLose": 10,
+      "setRatio": 28,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 2,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 87,
+      "rating": 6.88,
+      "ppd": 17.15,
+      "mpr": 1.5,
+      "sets": 12,
+      "setWin": 6,
+      "setLose": 6,
+      "setRatio": 50,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 4,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ]
+   }
+  },
+  "蜜蜂讚讚讚|鍋鍋": {
+   "nick": "鍋鍋",
+   "realName": "李宗諺",
+   "phoenixName": "李宗諺",
+   "team": "蜜蜂讚讚讚",
+   "seasons": {
+    "12": [
+     {
+      "team": "夜露思哭！！",
+      "rank": 10,
+      "rating": 17.46,
+      "ppd": 30.95,
+      "mpr": 3.24,
+      "sets": 55,
+      "setWin": 36,
+      "setLose": 19,
+      "setRatio": 65,
+      "hat": 31,
+      "bed": 5,
+      "wh": 0,
+      "ton80": 2,
+      "eye": 0,
+      "lowton": 99,
+      "highton": 5,
+      "shop": "POISON燒烤吧"
+     }
+    ],
+    "13": [
+     {
+      "team": "夜露思哭！！",
+      "rank": 13,
+      "rating": 14.2,
+      "ppd": 25.28,
+      "mpr": 3.27,
+      "sets": 8,
+      "setWin": 4,
+      "setLose": 4,
+      "setRatio": 50,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 13,
+      "highton": 0,
+      "shop": "POISON燒烤吧"
+     }
+    ],
+    "14": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 30,
+      "rating": 11.97,
+      "ppd": 22.99,
+      "mpr": 2.55,
+      "sets": 27,
+      "setWin": 18,
+      "setLose": 9,
+      "setRatio": 66,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 19,
+      "highton": 0,
+      "shop": "POISON燒烤吧"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場夜露思哭",
+      "rank": 111,
+      "rating": 0.0,
+      "ppd": 0.0,
+      "mpr": 0.0,
+      "sets": 0,
+      "setWin": 0,
+      "setLose": 0,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "POISON燒烤吧"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 夜露思哭",
+      "rank": 111,
+      "rating": 0.0,
+      "ppd": 0.0,
+      "mpr": 0.0,
+      "sets": 0,
+      "setWin": 0,
+      "setLose": 0,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "POISON燒烤吧"
+     }
+    ]
+   }
+  },
+  "蜜蜂讚讚讚|Grey": {
+   "nick": "Grey",
+   "realName": "張立雋",
+   "phoenixName": "張立雋",
+   "team": "蜜蜂讚讚讚",
+   "seasons": {
+    "13": [
+     {
+      "team": "蜜蜂家族 嗡嗡嗡",
+      "rank": 12,
+      "rating": 14.26,
+      "ppd": 26.92,
+      "mpr": 2.78,
+      "sets": 10,
+      "setWin": 7,
+      "setLose": 3,
+      "setRatio": 70,
+      "hat": 5,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 5,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "14": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 49,
+      "rating": 10.68,
+      "ppd": 20.99,
+      "mpr": 2.44,
+      "sets": 20,
+      "setWin": 6,
+      "setLose": 14,
+      "setRatio": 30,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 14,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場蜜蜂圍著你嗡嗡嗡",
+      "rank": 53,
+      "rating": 9.27,
+      "ppd": 19.3,
+      "mpr": 2.16,
+      "sets": 15,
+      "setWin": 9,
+      "setLose": 6,
+      "setRatio": 60,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 4,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 9,
+      "rating": 14.31,
+      "ppd": 23.69,
+      "mpr": 3.42,
+      "sets": 24,
+      "setWin": 16,
+      "setLose": 8,
+      "setRatio": 66,
+      "hat": 4,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 1,
+      "eye": 0,
+      "lowton": 18,
+      "highton": 2,
+      "shop": "喨場炭燒酒饌"
+     }
+    ]
+   }
+  },
+  "蜜蜂讚讚讚|小柯": {
+   "nick": "小柯",
+   "realName": "柯宗佑",
+   "phoenixName": "柯宗佑",
+   "team": "蜜蜂讚讚讚",
+   "seasons": {
+    "12": [
+     {
+      "team": "SUNAO",
+      "rank": 87,
+      "rating": 8.77,
+      "ppd": 19.15,
+      "mpr": 2.03,
+      "sets": 57,
+      "setWin": 15,
+      "setLose": 42,
+      "setRatio": 26,
+      "hat": 3,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 25,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "13": [
+     {
+      "team": "SUNAO",
+      "rank": 68,
+      "rating": 9.09,
+      "ppd": 19.23,
+      "mpr": 2.15,
+      "sets": 64,
+      "setWin": 37,
+      "setLose": 27,
+      "setRatio": 57,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 22,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "14": [
+     {
+      "team": "真心打自己人",
+      "rank": 71,
+      "rating": 9.32,
+      "ppd": 18.78,
+      "mpr": 2.32,
+      "sets": 58,
+      "setWin": 28,
+      "setLose": 30,
+      "setRatio": 48,
+      "hat": 3,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 19,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ]
+   }
+  },
+  "蜜蜂讚讚讚|查理": {
+   "nick": "查理",
+   "realName": "葉重佑",
+   "phoenixName": "葉重佑",
+   "team": "蜜蜂讚讚讚",
+   "seasons": {
+    "12": [
+     {
+      "team": "蜜蜂家族 嗡嗡嗡",
+      "rank": 60,
+      "rating": 11.74,
+      "ppd": 23.08,
+      "mpr": 2.45,
+      "sets": 52,
+      "setWin": 22,
+      "setLose": 30,
+      "setRatio": 42,
+      "hat": 11,
+      "bed": 2,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 109,
+      "highton": 0,
+      "shop": "酌燒 串燒酒食"
+     }
+    ],
+    "13": [
+     {
+      "team": "蜜蜂家族 嗡嗡嗡",
+      "rank": 93,
+      "rating": 7.68,
+      "ppd": 17.76,
+      "mpr": 0.0,
+      "sets": 2,
+      "setWin": 0,
+      "setLose": 2,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 78,
+      "rating": 7.85,
+      "ppd": 19.16,
+      "mpr": 1.75,
+      "sets": 2,
+      "setWin": 0,
+      "setLose": 2,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 1,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ]
+   }
+  },
+  "蜜蜂讚讚讚|寶哥": {
+   "nick": "寶哥",
+   "realName": "李嘉偉",
+   "phoenixName": "李嘉偉",
+   "team": "蜜蜂讚讚讚",
+   "seasons": {
+    "12": [
+     {
+      "team": "蜜蜂家族 嗡嗡嗡",
+      "rank": 76,
+      "rating": 9.92,
+      "ppd": 21.24,
+      "mpr": 2.08,
+      "sets": 16,
+      "setWin": 2,
+      "setLose": 14,
+      "setRatio": 12,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 10,
+      "highton": 0,
+      "shop": "Woosa Music Lounge"
+     }
+    ],
+    "13": [
+     {
+      "team": "蜜蜂家族 嗡嗡嗡",
+      "rank": 78,
+      "rating": 8.46,
+      "ppd": 19.12,
+      "mpr": 1.93,
+      "sets": 14,
+      "setWin": 8,
+      "setLose": 6,
+      "setRatio": 57,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 5,
+      "highton": 0,
+      "shop": "Woosa Music Lounge"
+     }
+    ],
+    "14": [
+     {
+      "team": "真心打自己人",
+      "rank": 98,
+      "rating": 7.47,
+      "ppd": 17.82,
+      "mpr": 1.78,
+      "sets": 23,
+      "setWin": 9,
+      "setLose": 14,
+      "setRatio": 39,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 3,
+      "highton": 1,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "15": [
+     {
+      "team": "喨場蜜蜂圍著你嗡嗡嗡",
+      "rank": 65,
+      "rating": 8.08,
+      "ppd": 19.69,
+      "mpr": 1.78,
+      "sets": 29,
+      "setWin": 13,
+      "setLose": 16,
+      "setRatio": 44,
+      "hat": 3,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 8,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ],
+    "16": [
+     {
+      "team": "喨場 蜜蜂圍著你 嗡嗡嗡",
+      "rank": 47,
+      "rating": 10.67,
+      "ppd": 24.12,
+      "mpr": 1.82,
+      "sets": 34,
+      "setWin": 22,
+      "setLose": 12,
+      "setRatio": 64,
+      "hat": 8,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 17,
+      "highton": 0,
+      "shop": "喨場炭燒酒饌"
+     }
+    ]
+   }
+  },
+  "One9夭夭隊|Sean": {
+   "nick": "Sean",
+   "realName": "蔡詠程",
+   "phoenixName": "蔡詠程",
+   "team": "One9夭夭隊",
+   "seasons": {
+    "16": [
+     {
+      "team": "ONE9",
+      "rank": 92,
+      "rating": 6.33,
+      "ppd": 19.64,
+      "mpr": 1.38,
+      "sets": 14,
+      "setWin": 9,
+      "setLose": 5,
+      "setRatio": 64,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 1,
+      "highton": 0,
+      "shop": "ONE 9 BAR"
+     }
+    ]
+   }
+  },
+  "One9夭夭隊|Will": {
+   "nick": "Will",
+   "realName": "陳韋縉",
+   "phoenixName": "陳韋縉",
+   "team": "One9夭夭隊",
+   "seasons": {
+    "16": [
+     {
+      "team": "ONE9",
+      "rank": 43,
+      "rating": 11.01,
+      "ppd": 21.23,
+      "mpr": 2.53,
+      "sets": 63,
+      "setWin": 31,
+      "setLose": 32,
+      "setRatio": 49,
+      "hat": 10,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 1,
+      "eye": 0,
+      "lowton": 35,
+      "highton": 0,
+      "shop": "ONE 9 BAR"
+     }
+    ]
+   }
+  },
+  "One9夭夭隊|Steve": {
+   "nick": "Steve",
+   "realName": "祈凌大西",
+   "phoenixName": "祈凌大西",
+   "team": "One9夭夭隊",
+   "seasons": {
+    "16": [
+     {
+      "team": "ONE9",
+      "rank": 94,
+      "rating": 5.83,
+      "ppd": 15.59,
+      "mpr": 1.56,
+      "sets": 34,
+      "setWin": 18,
+      "setLose": 16,
+      "setRatio": 52,
+      "hat": 4,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 13,
+      "highton": 1,
+      "shop": "ONE 9 BAR"
+     }
+    ]
+   }
+  },
+  "One9夭夭隊|Kevin": {
+   "nick": "Kevin",
+   "realName": "莊子儁",
+   "phoenixName": "莊子儁",
+   "team": "One9夭夭隊",
+   "seasons": {
+    "16": [
+     {
+      "team": "ONE9",
+      "rank": 66,
+      "rating": 9.15,
+      "ppd": 21.52,
+      "mpr": 1.82,
+      "sets": 30,
+      "setWin": 15,
+      "setLose": 15,
+      "setRatio": 50,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 6,
+      "highton": 0,
+      "shop": "ONE 9 BAR"
+     }
+    ]
+   }
+  },
+  "One9夭夭隊|Eric": {
+   "nick": "Eric",
+   "realName": "陳頤安",
+   "phoenixName": "陳頤安",
+   "team": "One9夭夭隊",
+   "seasons": {
+    "16": [
+     {
+      "team": "ONE9",
+      "rank": 58,
+      "rating": 9.87,
+      "ppd": 19.23,
+      "mpr": 2.29,
+      "sets": 22,
+      "setWin": 12,
+      "setLose": 10,
+      "setRatio": 54,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 5,
+      "highton": 0,
+      "shop": "Sense Bar-Phoenix Dart 18新北板城旗艦18店"
+     }
+    ]
+   }
+  },
+  "One9夭夭隊|Money": {
+   "nick": "Money",
+   "realName": "錢宥勳",
+   "phoenixName": "錢宥勳",
+   "team": "One9夭夭隊",
+   "seasons": {
+    "15": [
+     {
+      "team": "sixth",
+      "rank": 32,
+      "rating": 11.57,
+      "ppd": 21.42,
+      "mpr": 2.69,
+      "sets": 60,
+      "setWin": 36,
+      "setLose": 24,
+      "setRatio": 60,
+      "hat": 2,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 32,
+      "highton": 0,
+      "shop": "ONE 9 BAR"
+     }
+    ],
+    "16": [
+     {
+      "team": "sixth",
+      "rank": 24,
+      "rating": 12.9,
+      "ppd": 22.95,
+      "mpr": 2.96,
+      "sets": 73,
+      "setWin": 44,
+      "setLose": 29,
+      "setRatio": 60,
+      "hat": 4,
+      "bed": 2,
+      "wh": 1,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 41,
+      "highton": 1,
+      "shop": "ONE 9 BAR"
+     }
+    ]
+   }
+  },
+  "One9夭夭隊|Luna": {
+   "nick": "Luna",
+   "realName": "朱研",
+   "phoenixName": "朱妍",
+   "team": "One9夭夭隊",
+   "seasons": {
+    "15": [
+     {
+      "team": "sixth",
+      "rank": 68,
+      "rating": 7.91,
+      "ppd": 18.04,
+      "mpr": 0.0,
+      "sets": 17,
+      "setWin": 9,
+      "setLose": 8,
+      "setRatio": 52,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 2,
+      "highton": 0,
+      "shop": "Sixth Bar"
+     }
+    ],
+    "16": [
+     {
+      "team": "sixth",
+      "rank": 98,
+      "rating": 5.66,
+      "ppd": 15.08,
+      "mpr": 1.76,
+      "sets": 40,
+      "setWin": 14,
+      "setLose": 26,
+      "setRatio": 35,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 8,
+      "highton": 0,
+      "shop": "Sixth Bar"
+     }
+    ]
+   }
+  },
+  "One9夭夭隊|Andy": {
+   "nick": "Andy",
+   "realName": "彭子軒",
+   "phoenixName": "彭子軒",
+   "team": "One9夭夭隊",
+   "seasons": {
+    "16": [
+     {
+      "team": "ONE9",
+      "rank": 31,
+      "rating": 12.25,
+      "ppd": 22.24,
+      "mpr": 2.88,
+      "sets": 46,
+      "setWin": 20,
+      "setLose": 26,
+      "setRatio": 43,
+      "hat": 3,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 29,
+      "highton": 1,
+      "shop": "ONE 9 BAR"
+     }
+    ]
+   }
+  },
+  "BAR ACE夜間飛行|tiger": {
+   "nick": "tiger",
+   "realName": "夏晨堯",
+   "phoenixName": "夏晨堯",
+   "team": "BAR ACE夜間飛行",
+   "seasons": {
+    "14": [
+     {
+      "team": "普龍共舞",
+      "rank": 68,
+      "rating": 9.47,
+      "ppd": 19.63,
+      "mpr": 2.21,
+      "sets": 68,
+      "setWin": 32,
+      "setLose": 36,
+      "setRatio": 47,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 23,
+      "highton": 0,
+      "shop": "酌燒 串燒酒食"
+     }
+    ],
+    "15": [
+     {
+      "team": "普龍共舞",
+      "rank": 51,
+      "rating": 9.28,
+      "ppd": 20.06,
+      "mpr": 2.05,
+      "sets": 36,
+      "setWin": 22,
+      "setLose": 14,
+      "setRatio": 61,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 20,
+      "highton": 0,
+      "shop": "酌燒 串燒酒食"
+     }
+    ]
+   }
+  },
+  "BAR ACE夜間飛行|韶宏": {
+   "nick": "韶宏",
+   "realName": "高韶宏",
+   "phoenixName": "高韶宏",
+   "team": "BAR ACE夜間飛行",
+   "seasons": {
+    "15": [
+     {
+      "team": "sixth",
+      "rank": 86,
+      "rating": 6.44,
+      "ppd": 16.61,
+      "mpr": 1.55,
+      "sets": 21,
+      "setWin": 12,
+      "setLose": 9,
+      "setRatio": 57,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "Sixth Bar"
+     }
+    ],
+    "16": [
+     {
+      "team": "sixth",
+      "rank": 79,
+      "rating": 7.81,
+      "ppd": 18.27,
+      "mpr": 1.84,
+      "sets": 28,
+      "setWin": 12,
+      "setLose": 16,
+      "setRatio": 42,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 5,
+      "highton": 0,
+      "shop": "Sixth Bar"
+     }
+    ]
+   }
+  },
+  "One9奈奈隊|Joker": {
+   "nick": "Joker",
+   "realName": "陳芃瑜",
+   "phoenixName": "陳芃瑜",
+   "team": "One9奈奈隊",
+   "seasons": {
+    "13": [
+     {
+      "team": "玖伊戰隊",
+      "rank": 33,
+      "rating": 11.91,
+      "ppd": 23.64,
+      "mpr": 2.4,
+      "sets": 63,
+      "setWin": 35,
+      "setLose": 28,
+      "setRatio": 55,
+      "hat": 11,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 55,
+      "highton": 0,
+      "shop": "Sixth Bar"
+     }
+    ],
+    "14": [
+     {
+      "team": "sixth",
+      "rank": 16,
+      "rating": 13.03,
+      "ppd": 23.93,
+      "mpr": 2.84,
+      "sets": 111,
+      "setWin": 61,
+      "setLose": 50,
+      "setRatio": 54,
+      "hat": 17,
+      "bed": 4,
+      "wh": 0,
+      "ton80": 2,
+      "eye": 0,
+      "lowton": 82,
+      "highton": 0,
+      "shop": "Sixth Bar"
+     }
+    ],
+    "15": [
+     {
+      "team": "sixth",
+      "rank": 27,
+      "rating": 11.91,
+      "ppd": 23.22,
+      "mpr": 2.5,
+      "sets": 80,
+      "setWin": 46,
+      "setLose": 34,
+      "setRatio": 57,
+      "hat": 12,
+      "bed": 2,
+      "wh": 0,
+      "ton80": 1,
+      "eye": 0,
+      "lowton": 49,
+      "highton": 0,
+      "shop": "Sixth Bar"
+     }
+    ],
+    "16": [
+     {
+      "team": "ONE9",
+      "rank": 30,
+      "rating": 12.25,
+      "ppd": 22.57,
+      "mpr": 2.95,
+      "sets": 81,
+      "setWin": 47,
+      "setLose": 34,
+      "setRatio": 58,
+      "hat": 11,
+      "bed": 1,
+      "wh": 1,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 56,
+      "highton": 0,
+      "shop": "Sixth Bar"
+     }
+    ]
+   }
+  },
+  "One9奈奈隊|Jim": {
+   "nick": "Jim",
+   "realName": "劉思",
+   "phoenixName": "劉思",
+   "team": "One9奈奈隊",
+   "seasons": {
+    "14": [
+     {
+      "team": "宇宙無敵李宇翔",
+      "rank": 88,
+      "rating": 8.12,
+      "ppd": 16.62,
+      "mpr": 2.05,
+      "sets": 23,
+      "setWin": 11,
+      "setLose": 12,
+      "setRatio": 47,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 1,
+      "highton": 0,
+      "shop": "Drunken Moon"
+     }
+    ],
+    "16": [
+     {
+      "team": "ONE9",
+      "rank": 57,
+      "rating": 9.87,
+      "ppd": 18.83,
+      "mpr": 2.27,
+      "sets": 30,
+      "setWin": 13,
+      "setLose": 17,
+      "setRatio": 43,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 4,
+      "highton": 0,
+      "shop": "Drunken Moon"
+     }
+    ]
+   }
+  },
+  "One9奈奈隊|睡豬": {
+   "nick": "睡豬",
+   "realName": "鄭富凱",
+   "phoenixName": "鄭富凱",
+   "team": "One9奈奈隊",
+   "seasons": {
+    "15": [
+     {
+      "team": "sixth",
+      "rank": 70,
+      "rating": 7.6,
+      "ppd": 15.0,
+      "mpr": 1.93,
+      "sets": 12,
+      "setWin": 8,
+      "setLose": 4,
+      "setRatio": 66,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 5,
+      "highton": 0,
+      "shop": "AI Darts"
+     }
+    ],
+    "16": [
+     {
+      "team": "sixth",
+      "rank": 75,
+      "rating": 8.2,
+      "ppd": 18.22,
+      "mpr": 1.97,
+      "sets": 56,
+      "setWin": 26,
+      "setLose": 30,
+      "setRatio": 46,
+      "hat": 4,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 15,
+      "highton": 0,
+      "shop": "Sixth Bar"
+     }
+    ]
+   }
+  },
+  "One9奈奈隊|Gabriel": {
+   "nick": "Gabriel",
+   "realName": "陳柏宇",
+   "phoenixName": "陳柏宇",
+   "team": "One9奈奈隊",
+   "seasons": {
+    "13": [
+     {
+      "team": "玖伊戰隊",
+      "rank": 98,
+      "rating": 7.52,
+      "ppd": 15.84,
+      "mpr": 2.66,
+      "sets": 19,
+      "setWin": 9,
+      "setLose": 10,
+      "setRatio": 47,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 1,
+      "highton": 0,
+      "shop": "酌燒 串燒酒食"
+     }
+    ],
+    "14": [
+     {
+      "team": "sixth",
+      "rank": 47,
+      "rating": 10.83,
+      "ppd": 20.01,
+      "mpr": 2.52,
+      "sets": 48,
+      "setWin": 27,
+      "setLose": 21,
+      "setRatio": 56,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 6,
+      "highton": 0,
+      "shop": "Sixth Bar"
+     }
+    ],
+    "15": [
+     {
+      "team": "sixth",
+      "rank": 37,
+      "rating": 10.8,
+      "ppd": 24.62,
+      "mpr": 2.06,
+      "sets": 17,
+      "setWin": 10,
+      "setLose": 7,
+      "setRatio": 58,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 5,
+      "highton": 0,
+      "shop": "Sixth Bar"
+     }
+    ],
+    "16": [
+     {
+      "team": "ONE9",
+      "rank": 21,
+      "rating": 13.11,
+      "ppd": 25.94,
+      "mpr": 2.31,
+      "sets": 28,
+      "setWin": 16,
+      "setLose": 12,
+      "setRatio": 57,
+      "hat": 7,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 20,
+      "highton": 0,
+      "shop": "Sixth Bar"
+     }
+    ]
+   }
+  },
+  "One9奈奈隊|Yoyo": {
+   "nick": "Yoyo",
+   "realName": "李宥欣",
+   "phoenixName": "李宥欣",
+   "team": "One9奈奈隊",
+   "seasons": {
+    "16": [
+     {
+      "team": "ONE9",
+      "rank": 97,
+      "rating": 5.67,
+      "ppd": 15.24,
+      "mpr": 0.0,
+      "sets": 21,
+      "setWin": 6,
+      "setLose": 15,
+      "setRatio": 28,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 4,
+      "highton": 0,
+      "shop": "ONE 9 BAR"
+     }
+    ]
+   }
+  },
+  "One9奈奈隊|Chloe": {
+   "nick": "Chloe",
+   "realName": "林秀宣",
+   "phoenixName": "林秀宣",
+   "team": "One9奈奈隊",
+   "seasons": {
+    "14": [
+     {
+      "team": "sixth",
+      "rank": 130,
+      "rating": 4.49,
+      "ppd": 14.59,
+      "mpr": 1.21,
+      "sets": 29,
+      "setWin": 15,
+      "setLose": 14,
+      "setRatio": 51,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 4,
+      "highton": 0,
+      "shop": "微醺"
+     }
+    ],
+    "15": [
+     {
+      "team": "sixth",
+      "rank": 85,
+      "rating": 6.68,
+      "ppd": 16.89,
+      "mpr": 1.6,
+      "sets": 39,
+      "setWin": 27,
+      "setLose": 12,
+      "setRatio": 69,
+      "hat": 2,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 15,
+      "highton": 1,
+      "shop": "微醺"
+     }
+    ],
+    "16": [
+     {
+      "team": "sixth",
+      "rank": 104,
+      "rating": 4.73,
+      "ppd": 14.56,
+      "mpr": 1.35,
+      "sets": 30,
+      "setWin": 15,
+      "setLose": 15,
+      "setRatio": 50,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 8,
+      "highton": 0,
+      "shop": "微醺"
+     }
+    ]
+   }
+  },
+  "One9奈奈隊|潾": {
+   "nick": "潾",
+   "realName": "李宥潾",
+   "phoenixName": "李宥潾",
+   "team": "One9奈奈隊",
+   "seasons": {
+    "13": [
+     {
+      "team": "玖伊戰隊",
+      "rank": 59,
+      "rating": 9.47,
+      "ppd": 20.5,
+      "mpr": 2.06,
+      "sets": 24,
+      "setWin": 11,
+      "setLose": 13,
+      "setRatio": 45,
+      "hat": 1,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 8,
+      "highton": 0,
+      "shop": "Sixth Bar"
+     }
+    ],
+    "14": [
+     {
+      "team": "sixth",
+      "rank": 35,
+      "rating": 11.43,
+      "ppd": 18.94,
+      "mpr": 2.87,
+      "sets": 59,
+      "setWin": 32,
+      "setLose": 27,
+      "setRatio": 54,
+      "hat": 3,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 26,
+      "highton": 0,
+      "shop": "Sixth Bar"
+     }
+    ],
+    "15": [
+     {
+      "team": "sixth",
+      "rank": 43,
+      "rating": 10.06,
+      "ppd": 21.64,
+      "mpr": 2.09,
+      "sets": 63,
+      "setWin": 36,
+      "setLose": 27,
+      "setRatio": 57,
+      "hat": 7,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 37,
+      "highton": 0,
+      "shop": "Sixth Bar"
+     }
+    ],
+    "16": [
+     {
+      "team": "sixth",
+      "rank": 32,
+      "rating": 12.17,
+      "ppd": 22.8,
+      "mpr": 2.74,
+      "sets": 66,
+      "setWin": 36,
+      "setLose": 30,
+      "setRatio": 54,
+      "hat": 11,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 39,
+      "highton": 1,
+      "shop": "Sixth Bar"
+     }
+    ]
+   }
+  },
+  "One9奈奈隊|大羊": {
+   "nick": "大羊",
+   "realName": "楊尚憲",
+   "phoenixName": "楊尚憲",
+   "team": "One9奈奈隊",
+   "seasons": {
+    "16": [
+     {
+      "team": "ONE9",
+      "rank": 113,
+      "rating": 0.0,
+      "ppd": 0.0,
+      "mpr": 0.0,
+      "sets": 0,
+      "setWin": 0,
+      "setLose": 0,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "Arno Bar"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -174,6 +174,31 @@
         </div>
     </div>
 
+    <div class="section" id="phxSection" hidden>
+        <div class="section-title">鳳凰條通聯盟 歷屆紀錄</div>
+        <div class="table-wrap">
+            <div class="scroll-hint">行動裝置請用手指觸控滑動表格 ← →</div>
+            <table class="stat-table">
+                <thead>
+                    <tr>
+                        <th>屆別／隊伍</th>
+                        <th>Rating</th>
+                        <th>PPD</th>
+                        <th>MPR</th>
+                        <th>出賽</th>
+                        <th>勝</th>
+                        <th>勝率</th>
+                        <th>HAT</th>
+                        <th>床</th>
+                        <th>白馬</th>
+                    </tr>
+                </thead>
+                <tbody id="phxBody"></tbody>
+            </table>
+        </div>
+        <div style="font-size:12px;color:#888;padding:6px 2px;">資料來源：鳳凰官網條通聯盟個人排名，以選手本名比對</div>
+    </div>
+
     <script>
         // 這個頁面被 showMatchDetails() 用 <iframe src="player.html?name=華華">
         // 的方式嵌入彈窗開啟，跟 game_result 那些比賽詳情頁是同一套機制。
@@ -434,6 +459,38 @@
             }
             wrapEl.style.display = 'block';
         }
+
+        // 鳳凰條通聯盟第 12～16 屆的個人成績（data/phoenix_history.json，以本名比對）
+        async function renderPhoenixHistory() {
+            try {
+                const res = await fetch('../data/phoenix_history.json');
+                if (!res.ok) return;
+                const h = await res.json();
+                let rec = h.players[`${clickedTeam}|${clickedName}`];
+                if (!rec) {
+                    const hits = Object.values(h.players).filter(p => p.nick === clickedName);
+                    if (hits.length === 1) rec = hits[0];
+                }
+                if (!rec) return;
+                const body = document.getElementById('phxBody');
+                const nums = Object.keys(rec.seasons).map(Number).sort((a, b) => b - a);
+                const f2 = v => (v ? Number(v).toFixed(2) : '—');
+                for (const n of nums) {
+                    for (const e of rec.seasons[n]) {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `<td class="season-cell"><div>第${n}屆</div><div style="font-size:12px;color:#888;">${e.team}</div></td>`
+                            + `<td>${f2(e.rating)}</td><td>${f2(e.ppd)}</td><td>${f2(e.mpr)}</td>`
+                            + `<td>${e.sets}</td><td>${e.setWin}</td><td>${e.sets ? e.setRatio + '%' : '—'}</td>`
+                            + `<td>${e.hat}</td><td>${e.bed}</td><td>${e.wh}</td>`;
+                        body.appendChild(tr);
+                    }
+                }
+                document.getElementById('phxSection').hidden = false;
+            } catch (e) {
+                console.error('讀取鳳凰歷屆紀錄失敗:', e);
+            }
+        }
+        renderPhoenixHistory();
 
         init();
     </script>

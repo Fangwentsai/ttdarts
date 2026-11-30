@@ -1249,6 +1249,7 @@ async function loadNewsRankings() {
         const t = ranked(teams.filter(r => r[1]).map(r => ({ team: r[1], total: Number(r[7]) || 0 }))
             .sort((a, b) => b.total - a.total), 'total');
         fill(tables[0], t.map(x => [x.rank, x.team, x.total]), 3);
+        tables[0].querySelectorAll('tr:not(:first-child) td:nth-child(2)').forEach(td => teamLinkify(td));
         [9, 10, 11].forEach((col, k) => {
             const list = ranked(people.filter(r => r[1] && Number(r[col]) > 0)
                 .map(r => ({ team: r[0], name: r[1], n: Number(r[col]) }))
@@ -1571,7 +1572,7 @@ function updateTeamRankings(data, isS5OrS6 = false) {
     tableBody.innerHTML = rankings.map((row, index) => `
         <tr>
             <td>${index + 1}</td>
-            <td>${row.team}</td>
+            <td>${teamLinkHtml(row.team)}</td>
             <td>${row.wins}</td>
             <td>${row.losses}</td>
             <td>${row.draws}</td>
@@ -3209,3 +3210,28 @@ document.addEventListener('click', e => {
     if (!li) return;
     showMatchDetails(`pages/player.html?name=${encodeURIComponent(li.dataset.name)}&team=${encodeURIComponent(li.dataset.team || '')}`);
 });
+
+// 隊名 → 參賽隊伍頁的錨點；排名表的隊名點了會開該隊的卡片
+const TEAM_ANCHORS = {
+    'BAR ACE夜間飛行': 'bar-ace', 'Dally Bar': 'dally-bar', 'One9夭夭隊': 'one9-yaoyao',
+    'One9奈奈隊': 'one9-nainai', '夜露思哭': 'yelu', '蜜蜂讚讚讚': 'mifeng'
+};
+function teamLinkHtml(team) {
+    const t = String(team || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    return TEAM_ANCHORS[team] ? `<span class="team-link" data-team="${t}">${t}</span>` : t;
+}
+function teamLinkify(td) {
+    const team = td.textContent.trim();
+    if (TEAM_ANCHORS[team]) td.innerHTML = teamLinkHtml(team);
+}
+document.addEventListener('click', e => {
+    const el = e.target.closest && e.target.closest('.team-link[data-team]');
+    if (!el) return;
+    const anchor = TEAM_ANCHORS[el.dataset.team];
+    if (anchor) loadContent('shops', anchor, true);
+});
+(function () {
+    const st = document.createElement('style');
+    st.textContent = '.team-link{cursor:pointer;text-decoration:underline;text-decoration-color:#D4A845;text-underline-offset:3px}.team-link:hover{color:#B8892E}';
+    document.head.appendChild(st);
+})();

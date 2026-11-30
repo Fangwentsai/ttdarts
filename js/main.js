@@ -3214,7 +3214,8 @@ document.addEventListener('click', e => {
 // 隊名 → 參賽隊伍頁的錨點；排名表的隊名點了會開該隊的卡片
 const TEAM_ANCHORS = {
     'BAR ACE夜間飛行': 'bar-ace', 'Dally Bar': 'dally-bar', 'One9夭夭隊': 'one9-yaoyao',
-    'One9奈奈隊': 'one9-nainai', '夜露思哭': 'yelu', '蜜蜂讚讚讚': 'mifeng'
+    'One9奈奈隊': 'one9-nainai', '夜露思哭': 'yelu', '蜜蜂讚讚讚': 'mifeng',
+    '普力獅': 'pulishi', '普拉斯狼': 'pluswolf'
 };
 function teamLinkHtml(team) {
     const t = String(team || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

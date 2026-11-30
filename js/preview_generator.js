@@ -280,6 +280,8 @@ renderMatchResult(${gameCodeLower}Matches, matchMeta, drinkingBonus, awayPlayers
             'Dally Bar': 'Dally Bar',
             'One9夭夭隊': 'One 9 Bar',
             'One9奈奈隊': 'One 9 Bar',
+            '普力獅': '酌燒',
+            '普拉斯狼': '酌燒',
             '夜露思哭': '喨場',
             '蜜蜂讚讚讚': '喨場'
         };

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base href="/">
+<title>隊伍 | TTDarts</title>
+<style>
+body{margin:0;background:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif}
+#root .teams-container{padding:0}
+#root .teams-title{display:none}
+#root .team-card{margin:0;border-radius:0;border:none;box-shadow:none}
+#root .team-card summary{cursor:default}
+#root .team-arrow{display:none}
+.tp-label{display:block;text-align:center;background:#101A2C;color:#D4A845;font-size:.75rem;letter-spacing:.3em;padding:8px 0 0}
+.tp-msg{padding:40px;text-align:center;color:#999}
+</style>
+</head>
+<body>
+<span class="tp-label">TEAM</span>
+<div id="root"><div class="tp-msg">載入中...</div></div>
+<script>
+(async () => {
+    const root = document.getElementById('root');
+    const id = new URLSearchParams(location.search).get('id') || '';
+    try {
+        const html = await (await fetch('/pages/shops.html', { cache: 'no-cache' })).text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const card = id && doc.getElementById(id);
+        if (!card) throw new Error('找不到隊伍');
+        const wrap = doc.querySelector('.teams-container');
+        wrap.querySelectorAll('.team-card').forEach(c => { if (c !== card) c.remove(); });
+        card.setAttribute('open', '');
+        root.innerHTML = '';
+        root.appendChild(document.adoptNode(wrap));
+        document.title = card.querySelector('.team-name').textContent + ' | TTDarts';
+        // 卡片固定展開
+        card.querySelector('summary').addEventListener('click', e => e.preventDefault());
+        // 點選手：在同一個視窗切到個人頁
+        root.addEventListener('click', e => {
+            const li = e.target.closest('.player-list li[data-name]');
+            if (li) location.href = 'pages/player.html?name=' + encodeURIComponent(li.dataset.name) + '&team=' + encodeURIComponent(li.dataset.team);
+        });
+    } catch (err) {
+        root.innerHTML = '<div class="tp-msg">' + err.message + '</div>';
+    }
+})();
+</script>
+</body>
+</html>

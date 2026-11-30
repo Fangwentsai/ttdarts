@@ -3228,7 +3228,7 @@ document.addEventListener('click', e => {
     const el = e.target.closest && e.target.closest('.team-link[data-team]');
     if (!el) return;
     const anchor = TEAM_ANCHORS[el.dataset.team];
-    if (anchor) loadContent('shops', anchor, true);
+    if (anchor) showMatchDetails('pages/team.html?id=' + anchor);
 });
 (function () {
     const st = document.createElement('style');

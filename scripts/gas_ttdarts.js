@@ -5,7 +5,7 @@
  * 「部署 → 新增部署作業 → 網頁應用程式」，執行身分選「我」、存取權選「所有人」。
  * 拿到的 /exec 網址填到網站 js/admin-sheets-api.js 的 SCRIPT_URL。
  *
- * 只處理條通的 15 局制，不沿用難找的聯賽的 GAS（那支寫死舊聯盟的試算表）。
+ * 只處理條通的 15 局制。
  *
  * POST body（JSON 字串，Content-Type 用 text/plain 避免 CORS 預檢）：
  * {
@@ -119,7 +119,7 @@ function saveGame(d) {
   deleteRowsOfGame(dataSheet, 10, d.gameId);
   appendRows(dataSheet, Object.keys(stats).map(function (k) {
     var p = stats[k];
-    // 選手, 01出賽, 01勝場, CR出賽, CR勝場, 合計出賽, 合計勝場, 先攻數, 日期, 遊戲編號, 隊伍
+    // 選手, 01出賽, 01勝場, CR出賽, CR勝場, 合計出賽, 合計勝場, 先攻數(條通不用，固定 0), 日期, 遊戲編號, 隊伍
     return [p.name, p.p01, p.w01, p.pcr, p.wcr, p.pall, p.wall, 0, d.gameDate, d.gameId, p.team];
   }));
 

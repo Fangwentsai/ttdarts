@@ -92,7 +92,7 @@ renderMatchResult(${gameCodeLower}Matches, matchMeta, drinkingBonus, awayPlayers
     <div style="display:flex;align-items:center;justify-content:space-between;">
         <div class="shopee-game-header" style="display:flex; align-items:center; gap: 4px;">
             <img src="../../images/aadarts.webp" alt="AA Darts">
-            <div>【AA飛鏢專賣店】難找的補貨專區<br>官方蝦皮滿199店到店免運，聯賽感恩您</div>
+            <div>【AA飛鏢專賣店】補貨專區<br>官方蝦皮滿199店到店免運，聯賽感恩您</div>
         </div>
     </div>
     <div class="shopee-game-track-wrapper">
@@ -260,30 +260,13 @@ renderMatchResult(${gameCodeLower}Matches, matchMeta, drinkingBonus, awayPlayers
         if (!homeTeam) return '比賽場地';
 
         const venues = {
-            // 第一屆隊伍與主場對照（完全對齊 Google Sheet 登記名稱）
-            '匪類里民一直喝': 'R8串燒 Metro Bar',
-            '有點傻': 'No.5 飛鏢Bar',
-            '酒空組': '逃生入口Bar',
-            '軟飯揪團中': '樂源 a.k.a 兩杯',
-            '逃生Zoo口': '逃生入口Bar',
-            '傑克黑桃': 'JACK BAR',
-            '傑克紅心': 'JACK BAR',
-            'Tonight29發財隊': 'Tonight29',
-            'Tonight29恭喜隊': 'Tonight29',
-            '嘻嘻隊': 'Vivi Bar',
-            '哈哈隊': 'Vivi Bar',
-            '人生揪難亮': 'No.5 飛鏢Bar',
-
-            // 舊屆別相容
-            '人生揪難': 'No.5 飛鏢Bar',
-            '人生揪亮': 'No.5 飛鏢Bar',
-            'Vivi嘻嘻隊': 'Vivi Bar',
-            'Vivi哈哈隊': 'Vivi Bar',
-            'Tonight29大四喜': 'Tonight29',
-            'Tonight29大三元': 'Tonight29',
-            'Tonight29十三么': 'Tonight29',
-            '逃生入口': '逃生入口 Bar',
-            '軟飯硬吃': '樂源A.K.A兩杯'
+            // 第一屆隊伍與主場對照（對齊 Google Sheet 登記名稱）
+            'BAR ACE夜間飛行': 'BAR ACE',
+            'Dally Bar': 'Dally Bar',
+            'One9夭夭隊': 'One 9 Bar',
+            'One9奈奈隊': 'One 9 Bar',
+            '夜露思哭': '喨場',
+            '蜜蜂讚讚讚': '喨場'
         };
 
         // 模糊匹配，以防隊名有微小差異

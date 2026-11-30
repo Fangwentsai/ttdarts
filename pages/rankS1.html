@@ -164,10 +164,10 @@
          *
          * rank.js 會把 12 隊一次填進 #rankTableBody（試算表 O:V 就是一份總表），
          * 這裡只負責隱藏不屬於當前組別的列，並把「排名」欄重新編號——
-         * 否則 掉鏢組 會顯示 1、3、4、7… 這種跳號，看起來像資料壞掉。
+         * 否則第一組會顯示 1、3、4、7… 這種跳號，看起來像資料壞掉。
          */
         (function () {
-            const ORDER = ['掉鏢組', '靶外組'];
+            const ORDER = Object.keys((typeof SEASONS !== 'undefined' && SEASONS[1] && SEASONS[1].groups) || {}); // 組名取自 config 的 season.groups
             let current = ORDER[0];
 
             function groups() {

@@ -115,7 +115,7 @@
          * 隊伍屬於哪一組是固定的，從隊名反查即可，多開一欄反而有不同步的風險。
          */
         (function () {
-            const ORDER = ['掉鏢組', '靶外組'];
+            const ORDER = Object.keys((typeof SEASONS !== 'undefined' && SEASONS[1] && SEASONS[1].groups) || {}); // 組名取自 config 的 season.groups
             // config.js 用 const 宣告 SEASONS，在瀏覽器裡不會掛到 window 上
             function groups() {
                 try { return (SEASONS && SEASONS[1] && SEASONS[1].groups) || {}; } catch (e) { return {}; }

@@ -528,11 +528,6 @@ async function loadContent(page, anchor = null, pushState = true) {
             else if (page === 'awards') {
                 dataLoadPromise = initializeAwardsPage();
             }
-            else if (page === 'live') {
-                if (typeof checkLiveStream !== 'undefined') {
-                    checkLiveStream();
-                }
-            }
 
             // 等待數據載入完成後再處理錨點
             dataLoadPromise.then(() => {
@@ -1137,7 +1132,7 @@ function displayMatches(matches) {
     const upcomingContent = document.getElementById('upcomingMatchesContent');
     if (upcomingContent) {
         if (upcomingMatches.length > 0) {
-            // 只顯示最近一個比賽日的所有比賽（第六屆每週有6場比賽）
+            // 只顯示最近一個比賽日的所有比賽
             const firstMatchDate = upcomingMatches[0].date;
             const sameDateMatches = upcomingMatches.filter(match => match.date === firstMatchDate);
             upcomingContent.innerHTML = generateMatchesHTML(sameDateMatches);
@@ -1324,7 +1319,7 @@ async function loadRankData(page) {
 
         // 【修改這裡】把 isS5OrS6 傳遞下去，讓 updateTeamRankings 知道如何解析
         updateTeamRankings(rankData.values.slice(1), isNewRankLayout);
-        // 有分組的賽季（目前只有第一屆）要把 12 隊拆成掉鏢組/靶外組分頁顯示，
+        // 有分組的賽季（season.groups 有設定時）要把隊伍拆成分組分頁顯示，
         // 這段邏輯原本只寫在 pages/rankS1.html 自己的內嵌 <script> 裡，
         // 但那段 script 是透過 innerHTML 注入到 SPA 的，瀏覽器不會執行，
         // 所以首頁 #rankS1 這個多數人在用的入口一直是看到 12 隊平舖一列、沒有分頁籤。
@@ -1539,7 +1534,7 @@ function updateTeamRankings(data, isS5OrS6 = false) {
     const rankings = data.map(row => {
         // S5/S6 判斷
         if (isS5OrS6) {
-            // S5/S6: O:V (O排名, P隊名, Q勝, R敗, S和, T積分, U飲酒, V總分)
+            // O:V (O排名, P隊名, Q勝, R敗, S和, T勝局數, U勝隊加分, V總積分)
             const team = row[1] || ''; // P 隊名
             const total = parseFloat(row[7] || 0); // V 總分
             return {
@@ -1548,12 +1543,12 @@ function updateTeamRankings(data, isS5OrS6 = false) {
                 losses: row[3] || '', // R 敗
                 draws: row[4] || '',  // S 和
                 points: row[5] || '', // T 積分
-                bonus: row[6] || '',  // U 飲酒
+                bonus: row[6] || '',  // U 勝隊加分
                 total: isNaN(total) ? 0 : total
             };
         }
 
-        // S3/S4: K:Q (K隊名, L勝, M敗, N和, O積分, P飲酒, Q總分)
+        // 舊版 K:Q 版面（條通不使用，保留相容）
         return {
             team: row[0] || '',
             wins: row[1] || '',
@@ -1564,7 +1559,7 @@ function updateTeamRankings(data, isS5OrS6 = false) {
             total: parseFloat(row[6] || 0)
         };
     })
-        // 過濾空行，並濾掉 O:V 範圍裡混在掉鏢組/靶外組資料中間的表頭列
+        // 過濾空行，並濾掉 O:V 範圍裡分組之間的表頭列
         // （那個表頭列 team="隊伍名稱"、total 因 parseFloat 失敗被當成 0，
         // 會通過 !isNaN(total) 檢查混進榜單——用「勝場欄位必須是數字」濾掉它）
         .filter(item => item.team && !isNaN(item.total) && /^\d+$/.test(String(item.wins).trim()))
@@ -1590,7 +1585,7 @@ function updateTeamRankings(data, isS5OrS6 = false) {
 
 // 隊伍排名分組頁籤（適用於 S7 及未來分組賽季）
 // 移植自 pages/rankS1.html 自己的內嵌 <script>：把 updateTeamRankings 畫出來的
-// 12 隊平舖列表，依 season.groups 拆成掉鏢組/靶外組分頁顯示、組內重新編號。
+// 隊伍平舖列表，依 season.groups 拆成分組分頁顯示、組內重新編號。
 // 沒有分組設定的舊賽季呼叫這個函式會直接跳過，維持原本的平舖排名。
 function applyTeamGroupTabs(season) {
     const groups = (season && season.groups) || {};

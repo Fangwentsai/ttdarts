@@ -345,15 +345,15 @@ function loadGameDetails(gameId) {
     }
     
     // 解析選項文字以獲取隊伍名稱
-    // 格式: "G51 (7/1) - Vivi朝酒晚舞 vs 一鏢開天門"
+    // 格式: "G01 (12/1) - Dally Bar vs 夜露思哭"
     const optionText = selectedOption.textContent;
     console.log('📝 [DEBUG] 選項文字:', optionText);
     
-    // 嘗試新格式: "G51 (7/1) - Vivi朝酒晚舞 vs 一鏢開天門"
+    // 嘗試新格式: "G01 (12/1) - Dally Bar vs 夜露思哭"
     let match = optionText.match(/^(.+?)\s\((.+?)\)\s-\s(.+?)\svs\s(.+)$/);
     
     if (!match) {
-        // 嘗試舊格式: "G51 - Vivi朝酒晚舞 vs 一鏢開天門"
+        // 嘗試舊格式: "G01 - Dally Bar vs 夜露思哭"
         match = optionText.match(/^.+?\s-\s(.+?)\svs\s(.+)$/);
         if (match) {
             currentGame = {
@@ -868,8 +868,6 @@ function autoFillTestData() {
     
     // 隊伍名稱正規化映射
     const teamNameMapping = {
-        "VIVI朝酒晚舞": "Vivi朝酒晚舞",
-        "Vivi朝酒晚舞": "Vivi朝酒晚舞"
     };
     
     // 正規化隊伍名稱

@@ -18,8 +18,7 @@
     const NAME_CONFIDENCE_MIN = 85;
 
     const TEAM_NAME_MAP = {
-        'VIVI朝酒晚舞': 'Vivi朝酒晚舞',
-        'Vivi朝酒晚舞': 'Vivi朝酒晚舞',
+        // 照片上隊名寫法不同時在這裡對照，例如 'one9奈奈隊': 'One9奈奈隊',
     };
     const normalizeTeam = (n) => TEAM_NAME_MAP[n] || n;
 

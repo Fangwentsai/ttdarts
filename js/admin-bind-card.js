@@ -109,9 +109,8 @@ function boundCSeqs() {
 }
 
 /**
- * 排序：中永和 > 其他新北 > 台北 > 其他（areaRank 已在索引裡算好），
+ * 排序：先看 areaRank（索引產生時算好的地區優先順序），
  * 同一區再看「是不是從開頭就吻合」與等級高低。
- * 自家聯賽在永和，隊員的卡片幾乎都出自中永和的店，排前面才不用捲。
  */
 function searchCards(keyword) {
     const q = keyword.trim().toLowerCase();

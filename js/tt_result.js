@@ -1,7 +1,7 @@
 /**
  * 條通 15 局制的賽果頁。
  *
- * 難找聯賽的 game_result.js 是 16 局、先攻、飲酒加成的算法，條通不適用，
+ * 舊的 game_result.js 是 16 局、先攻、加成的算法，條通不適用，
  * 所以另外寫一支；版型沿用 styles/common/match-result.css 的 class。
  *
  * 計分：每局 1 分，勝局數較多的一隊再 +2（MATCH_WIN_BONUS）。
@@ -19,7 +19,7 @@ function ttEsc(t) {
     return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-// 跟難找聯賽一樣：四人賽兩行、每行兩人；雙人賽一行用逗號隔開
+// 四人賽兩行、每行兩人；雙人賽一行用逗號隔開
 function ttNames(list) {
     if (list.length >= 4) {
         return '<div class="nm n4">' + ttEsc(list.slice(0, 2).join(', ')) + '<br>' + ttEsc(list.slice(2).join(', ')) + '</div>';

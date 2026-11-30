@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('頁面加載完成');
     
     // 根據頁面 URL 自動確定當前賽季
-    let currentSeason = 'SEASON3'; // 默認為第三屆
+    let currentSeason = 'SEASON1'; // 預設第一屆
     
     // 獲取當前頁面的文件名
     const currentPath = window.location.pathname;

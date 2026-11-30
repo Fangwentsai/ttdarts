@@ -228,8 +228,6 @@ function calculateFinalScore(matches, drinkingBonus = { away: 0, home: 0 }) {
 // 更新分數顯示
 function updateScoreDisplay(scores) {
     // 更新總分顯示
-    //document.querySelector('.team.away .team-name').textContent = '逃生入口A';
-    //document.querySelector('.team.home .team-name').textContent = '逃生入口C';
     document.querySelector('.team.away .team-score').textContent = scores.away;
     document.querySelector('.team.home .team-score').textContent = scores.home;
 

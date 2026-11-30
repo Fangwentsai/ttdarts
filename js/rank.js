@@ -108,7 +108,7 @@ if (!CONFIG[currentSeason]) {
                             losses: row[3] || '',     // R 欄: 敗
                             draws: row[4] || '',      // S 欄: 和
                             points: row[5] || '',     // T 欄: 積分
-                            bonus: row[6] || '',      // U 欄: 飲酒加成
+                            bonus: row[6] || '',      // U 欄: 勝隊加分
                             total: isNaN(total) ? 0 : total // V 欄: 總分
                         };
                     }
@@ -119,7 +119,7 @@ if (!CONFIG[currentSeason]) {
                         losses: row[2] || '',      // M 欄: 敗
                         draws: row[3] || '',       // N 欄: 和
                         points: row[4] || '',      // O 欄: 積分
-                        bonus: row[5] || '',       // P 欄: 飲酒加成
+                        bonus: row[5] || '',       // P 欄: 舊版版面（條通不使用）
                         total: parseFloat(row[6] || 0) // Q 欄: 總分
                     };
                 })
@@ -134,7 +134,7 @@ if (!CONFIG[currentSeason]) {
                         return false;
                     }
 
-                    // O:V 範圍中間夾了掉鏢組/靶外組各自的表頭列（同一份試算表兩組疊在一起），
+                    // O:V 範圍有分組時，中間會夾各組自己的表頭列，
                     // slice(1) 只能砍掉最前面那一個。真正的隊伍列勝場一定是數字，表頭列的
                     // 「勝」欄位是文字，用這個特徵把混進來的表頭列也濾掉。
                     if (!/^\d+$/.test(String(item.wins).trim())) {

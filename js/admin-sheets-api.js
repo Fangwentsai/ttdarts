@@ -311,31 +311,7 @@ function parseGameDate(dateString) {
 function getStaticGames(targetDates) {
     console.log('📋 使用備用靜態比賽資料');
     
-    const allGames = [
-        // 當前週的比賽（8/26-9/1）
-        { id: 'g61', date: '8/26', away: '逃生入口A', home: 'VIVI朝酒晚舞' },
-        { id: 'g62', date: '8/26', away: '酒空組', home: 'Jack' },
-        { id: 'g63', date: '8/27', away: '一鏢開天門', home: '逃生入口C' },
-        { id: 'g64', date: '8/27', away: '海盜揪硬', home: '人生揪難' },
-        { id: 'g65', date: '8/28', away: '海盜揪硬', home: '逃生入口A' },
-        { id: 'g66', date: '8/29', away: '逃生入口C', home: '酒空組' },
-        { id: 'g67', date: '8/30', away: 'VIVI朝酒晚舞', home: 'Jack' },
-        { id: 'g68', date: '8/31', away: '一鏢開天門', home: '人生揪難' },
-        { id: 'g69', date: '9/1', away: '逃生入口A', home: 'Jack' },
-        { id: 'g70', date: '9/1', away: '人生揪難', home: '酒空組' },
-        
-        // 已經開始的比賽（g01-g10）
-        { id: 'g01', date: '2025/4/8', away: '逃生入口A', home: 'VIVI朝酒晚舞' },
-        { id: 'g02', date: '2025/4/8', away: '酒空組', home: 'Jack' },
-        { id: 'g03', date: '2025/4/8', away: '一鏢開天門', home: '逃生入口C' },
-        { id: 'g04', date: '2025/4/8', away: '海盜揪硬', home: '人生揪難' },
-        { id: 'g05', date: '2025/4/15', away: '海盜揪硬', home: '逃生入口A' },
-        { id: 'g06', date: '2025/4/15', away: '逃生入口C', home: '酒空組' },
-        { id: 'g07', date: '2025/4/15', away: 'VIVI朝酒晚舞', home: 'Jack' },
-        { id: 'g08', date: '2025/4/15', away: '一鏢開天門', home: '人生揪難' },
-        { id: 'g09', date: '2025/4/22', away: '逃生入口A', home: 'Jack' },
-        { id: 'g10', date: '2025/4/22', away: '人生揪難', home: '酒空組' },
-    ];
+    const allGames = []; // 條通聯賽不放備用賽程，讀不到試算表就顯示空白
     
     // targetDates 現在已經是字串陣列格式 ["8/26", "8/27", ...]
     const targetDateStrings = targetDates;

@@ -1,5 +1,5 @@
 /**
- * news 頁的分組相關行為（第一屆起兩組並行）
+ * news 頁的分組相關行為（config 的 season.groups 有設定時才會啟用）
  *
  * 為什麼獨立成一個檔案而不是寫在 news.html 裡：index.html 是用 fetch + innerHTML
  * 把頁面注入 #contentArea，而 innerHTML **不會執行 <script>**。寫在 news.html
@@ -17,9 +17,9 @@
 (function () {
     'use strict';
 
-    const ORDER = ['掉鏢組', '靶外組'];
+    const ORDER = Object.keys((typeof SEASONS !== 'undefined' && SEASONS[1] && SEASONS[1].groups) || {}); // 組名取自 config 的 season.groups
     // 個人榜的標籤要短，跟隊名擠在同一格
-    const BADGE = { 掉鏢組: '掉鏢', 靶外組: '靶外' };
+    const BADGE = {}; // 組名太長時可在這裡設短版，例如 { 甲組: '甲' }
 
     function groups() {
         try {
@@ -49,7 +49,7 @@
 
     // ===== 2. 上週戰況／近期比賽：在卡片上標出組別 =====
     // 不做頁籤過濾——一週只有 6 場，兩組並列看得完，切換反而多一道手續。
-    // 靶外組的卡片底色深一階（見 styles/news.css），一眼就能分辨。
+    // 第二組的卡片底色深一階（見 styles/news.css），一眼就能分辨。
     // 隊名對不上分組時不標，寧可沒有也不要標錯。
 
     function tagMatchCards() {
@@ -64,6 +64,7 @@
             }
             if (!g) return;
             card.dataset.group = g;
+            card.dataset.groupIdx = ORDER.indexOf(g);
             const label = document.createElement('span');
             label.className = 'match-group';
             label.textContent = g;

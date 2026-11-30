@@ -4,7 +4,7 @@
 1. 從 TTDarts 第一屆（已清空舊聯盟資料的範本）複製 data / schedule / streaming /
    ocr_log / personal 五個分頁過來（先複製被參照的分頁，公式才不會 #REF!）
 2. 新增 results（逐局結果）與 awards（獎勵紀錄）兩個分頁
-3. schedule 的 O:V 排名公式改成條通算法：每局 1 分、勝隊 +2，沒有飲酒加成
+3. schedule 的 O:V 排名公式改成條通算法：每局 1 分、勝隊 +2
 4. 刪掉預設的空白「工作表1」
 
 用法：python3 setup_tt_sheet.py [--dry-run]

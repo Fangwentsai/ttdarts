@@ -11,8 +11,7 @@
 //   startDate — 開打日 YYYY/M/D。Sheets 只填 "M/D" 時用來推算年份，
 //               null 代表該屆不補年份（試算表本身已有完整日期）
 //   rankRange — 排行榜在 schedule 工作表的欄位範圍
-//               舊制 K:Q（K 隊名、L 勝、M 敗、N 和、O 積分、P 飲酒加成、Q 總分）
-//               新制 O:V（O 排名、P 隊名、Q 勝、R 敗、S 和、T 積分、U 飲酒加成、V 總分）
+//               O:V（O 排名、P 隊名、Q 勝、R 敗、S 和、T 勝局數、U 勝隊加分、V 總積分）
 
 const DEFAULT_API_KEY = 'AIzaSyDvrSO2DQKL1gWc1cLqTJO_7pdk67LFGKs';
 
@@ -77,7 +76,7 @@ function resolveSeasonNumber({ page, override, path } = {}) {
 }
 
 // 推算某個月份在該屆屬於哪一年。
-// 賽季可能跨年（第三屆 2024/11→2025/2），
+// 賽季可能跨年（例如 2026/11→2027/2），
 // 所以月份小於開打月份的一律算成下一年。
 // startDate 為 null 時回傳 null，代表該屆不補年份。
 function resolveSeasonYear(season, month) {

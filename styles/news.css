@@ -455,10 +455,10 @@ body {
  *
  * 欄寬不能讓瀏覽器均分。四欄裡只有隊名是長的：
  *
- *   組別    掉鏢／靶外                2 個全形字（腳本寫入時已截短，見下）
+ *   組別    2 個全形字
  *   隊名    Tonight29恭喜隊          12 字（9 半形 + 3 全形）
  *   姓名    Lucas／kelvin刺           最多 4 全形或 6 半形
- *   勝場數  112　先攻機率 21.43%      3 位數或 6 個半形字
+ *   勝場數  112                     3 位數
  *
  * 均分時每欄各拿 25%，隊名要 117px 卻只分到約 65px，其他三欄則多出一倍空間。
  * 這些格子又都是 white-space:nowrap，擠不下不會換行而是把整個表格撐寬——
@@ -472,15 +472,14 @@ body {
     table-layout: fixed;
 }
 
-/* 個人榜（組別／隊名／姓名／勝場數或先攻機率）
+/* 個人榜（組別／隊名／姓名／勝場數）
  *
  * 這組百分比是量出來的，不是估的。以最窄的 320px 手機（表格 256px、
  * 每格左右內距各 2px）為基準，四欄最長內容分別需要 26 / 103 / 46 / 44px，
  * 下面的配比讓每欄都剩下 4~6px 餘裕——餘裕要平均分配，才不會有哪一欄
  * 先被換了字型或多一個字就爆掉。
  *
- * 組別欄裡的「掉鏢」是腳本寫入時就截好的兩字版（見 scripts/weekly_update.js
- * 的 groupLabelOf）。若改回寫完整組名「掉鏢組」，這裡要加到 18%，
+ * 組別欄預設放兩個字的短組名；若改放三個字以上的組名，這裡要加到 18%，
  * 而且 320px 上只剩 3px 餘裕。
  */
 .ranking-table:not([data-league]) th:nth-child(1),
@@ -507,7 +506,7 @@ body {
     word-break: break-word;
 }
 
-/* 表頭字比內容小，但「先攻機率」四個字仍可能比欄寬長，允許折成兩行 */
+/* 表頭字比內容小，但較長的表頭字仍可能比欄寬長，允許折成兩行 */
 .ranking-table th {
     white-space: normal;
 }
@@ -530,7 +529,7 @@ body {
  *
  * 門檻從 480px 提高到 900px：.rankings 底下是三個 ranking-section，並排後
  * 每欄只有內容區的三分之一。480px 的螢幕分下來一欄僅 138px，四欄表格連
- * 「掉鏢」兩個字都放不下，實測整排格子都溢出。900px 以下維持單欄、
+ * 兩個字的組名都放不下，實測整排格子都溢出。900px 以下維持單欄、
  * 用整個內容寬度放表格，讀起來也比擠成三欄清楚。
  */
 @media screen and (min-width: 900px) {
@@ -1057,7 +1056,7 @@ body.news-page {
     margin-bottom: 6px;
 }
 
-/* 分組標示：靶外組底色深一階，一眼看得出兩組 */
+/* 分組標示：第二組底色深一階，一眼看得出兩組 */
 .match-item .match-group {
     display: block;
     text-align: center;
@@ -1068,11 +1067,11 @@ body.news-page {
     margin-bottom: 2px;
 }
 
-.match-item[data-group="靶外組"] {
+.match-item[data-group-idx="1"] {
     background-color: #ececec;
 }
 
-.match-item[data-group="靶外組"] .match-group {
+.match-item[data-group-idx="1"] .match-group {
     color: #8a6d00;
 }
 

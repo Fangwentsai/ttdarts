@@ -280,7 +280,7 @@ async function loadMatches() {
         let fetchError = null;
 
         try {
-            // 使用第六屆的 Google Sheet API取得數據
+            // 使用當季的 Google Sheet API 取得數據
             const sheetId = CONFIG[`SEASON${CURRENT_SEASON}`].SHEET_ID; // 當季的 Sheet ID
             const apiKey = CONFIG[`SEASON${CURRENT_SEASON}`].API_KEY;
             const gsheetUrl = `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/schedule!A:H?key=${apiKey}`;
@@ -485,25 +485,8 @@ async function loadMatches() {
         console.log('使用備用靜態數據...');
         try {
             // 使用靜態匹配數據作為備用
-            const lastMatchData = {
-                date: "2025/5/13",
-                games: [
-                    { game_number: "g21", team1: "逃生入口A 11", team2: "25 酒空組" },
-                    { game_number: "g22", team1: "人生揪難 26", team2: "10 逃生入口C" },
-                    { game_number: "g23", team1: "一鏢開天門 12", team2: "24 VIVI朝酒晚舞" },
-                    { game_number: "g24", team1: "Jack 25", team2: "11 海盜揪硬" }
-                ]
-            };
-
-            const nextMatchData = {
-                date: "2025/5/20",
-                games: [
-                    { game_number: "g25", team1: "人生揪難", team2: "逃生入口A" },
-                    { game_number: "g26", team1: "酒空組", team2: "VIVI朝酒晚舞" },
-                    { game_number: "g27", team1: "一鏢開天門", team2: "Jack" },
-                    { game_number: "g28", team1: "逃生入口C", team2: "海盜揪硬" }
-                ]
-            };
+            const lastMatchData = { date: '', games: [] };
+            const nextMatchData = { date: '', games: [] };
 
             document.getElementById('lastWeekMatchesContent').innerHTML = createMatchesHTML(lastMatchData);
             document.getElementById('upcomingMatchesContent').innerHTML = createMatchesHTML(nextMatchData);
@@ -542,11 +525,11 @@ function createMatchesHTML(matchDay) {
 
                 // 檢查第一個部分是否為數字（分數）
                 if (!isNaN(parseInt(parts[0]))) {
-                    // 格式: "25 VIVI朝酒晚舞"
+                    // 格式: "25 隊名"
                     score = parts[0];
                     name = parts.slice(1).join(' ');
                 } else if (!isNaN(parseInt(parts[parts.length - 1]))) {
-                    // 格式: "逃生入口A 11"
+                    // 格式: "隊名 11"
                     score = parts[parts.length - 1];
                     name = parts.slice(0, parts.length - 1).join(' ');
                 } else {

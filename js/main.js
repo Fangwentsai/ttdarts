@@ -3203,3 +3203,9 @@ function stopCarouselOnPageChange() {
     isCarouselAnimating = false; // 重置動畫狀態
     currentMainImageId = 'carousel-image'; // 重置主圖片引用
 }
+// 參賽隊伍頁：點選手開個人生涯頁（含鳳凰歷屆紀錄）
+document.addEventListener('click', e => {
+    const li = e.target.closest && e.target.closest('.player-list li[data-name]');
+    if (!li) return;
+    showMatchDetails(`pages/player.html?name=${encodeURIComponent(li.dataset.name)}&team=${encodeURIComponent(li.dataset.team || '')}`);
+});

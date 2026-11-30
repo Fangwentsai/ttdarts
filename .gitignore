@@ -29,3 +29,6 @@ service-account*.json
 # Google OAuth token（本機授權用，絕對不要進版控）
 .google_token.json
 *.pdf
+
+# 完整報名資料（本名、電話），只留本機，不上 GitHub、不上網站
+data/private/

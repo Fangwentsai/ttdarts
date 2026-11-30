@@ -5,380 +5,477 @@
     "Dally Bar": {
       "阿泰": {
         "card": "Dally.泰-Tamama衝擊波",
-        "webrate": "13.81",
+        "webrate": 13.41,
         "level": 13,
         "icon": "images/rating30/13.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "劉振銘",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "Vicky一姐": {
         "card": "VICKY FANG",
-        "webrate": "10.91",
+        "webrate": 11.39,
         "level": 10,
         "icon": "images/rating30/10.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "房曉鈴",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "小楊哥": {
         "card": "Dally. Yuting",
         "webrate": "11.14",
         "level": 11,
         "icon": "images/rating30/11.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "楊宇亭"
       },
       "小J": {
         "card": "J",
-        "webrate": "5.4",
+        "webrate": 5.23,
         "level": 5,
         "icon": "images/rating30/5.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "詹明潔",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "阿德": {
         "card": "阿卡BEN亞",
-        "webrate": "12.23",
+        "webrate": 11.93,
         "level": 12,
         "icon": "images/rating30/12.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "江昱德",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "咚咚": {
         "card": "咚咚",
-        "webrate": "7.92",
+        "webrate": 7.13,
         "level": 7,
         "icon": "images/rating30/7.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "廖顯益",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "羽翼": {
         "card": "廖柏懿_羽翼",
-        "webrate": "19.27",
+        "webrate": 17.32,
         "level": 19,
         "icon": "images/rating30/19.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "廖柏懿",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "小杜": {
         "card": "G.T",
-        "webrate": "14.77",
+        "webrate": 13.33,
         "level": 14,
         "icon": "images/rating30/14.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "杜杲",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "小黑": {
         "card": "Blacky",
-        "webrate": "15.6",
+        "webrate": 13.95,
         "level": 15,
         "icon": "images/rating30/15.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "李哲安",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "貝爾": {
         "card": "蘇格蘭Bear.E",
-        "webrate": "12.05",
+        "webrate": 10.23,
         "level": 12,
         "icon": "images/rating30/12.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "林煒閔",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "大玟": {
         "card": "Ye Min",
-        "webrate": "5.61",
+        "webrate": 5.23,
         "level": 5,
         "icon": "images/rating30/5.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "吳慧娟",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "Buzz": {
         "card": "Buzz_Yang",
-        "webrate": "4.62",
+        "webrate": 4.23,
         "level": 4,
         "icon": "images/rating30/4.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "楊士緯",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "毛毛": {
         "card": "毛多人不怪@DallyBar.com",
         "webrate": "9.79",
         "level": 9,
         "icon": "images/rating30/9.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "陳禎謙"
       },
       "彤彤": {
         "card": "鏢頭乞丐",
         "webrate": "12.24",
         "level": 12,
         "icon": "images/rating30/12.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "許靖彤"
       }
     },
     "夜露思哭": {
       "馬爺": {
         "card": "喨場 皇阿瑪",
-        "webrate": "13.04",
+        "webrate": 10.96,
         "level": 13,
         "icon": "images/rating30/13.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "董孟涵",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "喨場姐夫": {
         "card": "神毓逍遙",
-        "webrate": "",
+        "webrate": 8.6,
         "level": 9,
         "icon": "images/rating30/9.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "黃柏瑞",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "Keven": {
         "card": "喨場-Keven",
-        "webrate": "14.66",
+        "webrate": 12.82,
         "level": 14,
         "icon": "images/rating30/14.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "翁啟文",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "灰": {
         "card": "Gray",
-        "webrate": "16.58",
+        "webrate": 15.13,
         "level": 16,
         "icon": "images/rating30/16.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "李承智",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "kirin": {
         "card": "kirin",
-        "webrate": "",
+        "webrate": 10.92,
         "level": 10,
         "icon": "images/rating30/10.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "黃琦玲",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "胤樺": {
         "card": "Yin Hua",
-        "webrate": "8.96",
+        "webrate": 9.38,
         "level": 8,
         "icon": "images/rating30/8.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "陳胤樺",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "凱翔": {
         "card": "老屁股-凱翔",
-        "webrate": "17.57",
+        "webrate": 14.69,
         "level": 17,
         "icon": "images/rating30/17.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "許凱翔",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "小羅": {
         "card": "小羅",
-        "webrate": "11.95",
+        "webrate": 7.48,
         "level": 11,
         "icon": "images/rating30/11.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "羅威軒",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "P2": {
         "card": "Part2",
-        "webrate": "12.89",
+        "webrate": 11.2,
         "level": 12,
         "icon": "images/rating30/12.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "陳珀融",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "小碩": {
         "card": "SHUO",
-        "webrate": "10.12",
+        "webrate": 9.3,
         "level": 10,
         "icon": "images/rating30/10.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "徐碩劭",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "阿湖": {
         "card": "ROC NAVY-斯文湖",
-        "webrate": "12.96",
+        "webrate": 13.57,
         "level": 12,
         "icon": "images/rating30/12.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "周書湖",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "One": {
         "card": "大澳周小龍",
-        "webrate": "",
+        "webrate": 4.13,
         "level": 9,
         "icon": "images/rating30/9.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "胡萬林",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "嶽": {
         "card": "我是小處男",
-        "webrate": "",
+        "webrate": 8.25,
         "level": 9,
         "icon": "images/rating30/9.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "呂冠均",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       }
     },
     "蜜蜂讚讚讚": {
       "喨場姐姐": {
         "card": "Cindy",
-        "webrate": "",
+        "webrate": 12.57,
         "level": 10,
         "icon": "images/rating30/10.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "林明麗",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "J麵": {
         "card": "James.L",
-        "webrate": "",
+        "webrate": 12.4,
         "level": 11,
         "icon": "images/rating30/11.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "劉紹翔",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "Nancy": {
         "card": "Nancy",
-        "webrate": "",
+        "webrate": 9.76,
         "level": 7,
         "icon": "images/rating30/7.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "黃子玲",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "胖胖": {
         "card": "胖胖",
         "webrate": "",
         "level": 10,
         "icon": "images/rating30/10.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "施維忠"
       },
       "丰": {
         "card": "丰",
-        "webrate": "",
+        "webrate": 10.65,
         "level": 12,
         "icon": "images/rating30/12.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "施翔丰",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "老馬": {
         "card": "口亮場老馬不會喝",
-        "webrate": "",
+        "webrate": 5.71,
         "level": 6,
         "icon": "images/rating30/6.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "連治戩",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "白": {
         "card": "林白白Annie",
-        "webrate": "",
+        "webrate": 7.11,
         "level": 7,
         "icon": "images/rating30/7.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "林真宇",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "吉米": {
         "card": "雞米花生米",
-        "webrate": "",
+        "webrate": 13.09,
         "level": 13,
         "icon": "images/rating30/13.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "林杰霖",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "姆哥": {
         "card": "Sam",
-        "webrate": "",
+        "webrate": 11.56,
         "level": 10,
         "icon": "images/rating30/10.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "陳俊孝",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "詹": {
         "card": "梁山伯住陰廟",
-        "webrate": "",
+        "webrate": 6.88,
         "level": 7,
         "icon": "images/rating30/7.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "詹士逸",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "鍋鍋": {
         "card": "鍋鍋",
         "webrate": "",
         "level": 15,
         "icon": "images/rating30/15.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "李宗諺"
       },
       "妮可": {
         "card": "Nicole",
         "webrate": "",
         "level": 10,
         "icon": "images/rating30/10.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "林婉真"
       },
       "凱凱": {
         "card": "凱凱",
         "webrate": "",
         "level": 12,
         "icon": "images/rating30/12.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "林元凱"
       },
       "Grey": {
         "card": "Grey",
-        "webrate": "",
+        "webrate": 14.31,
         "level": 12,
         "icon": "images/rating30/12.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "張立雋",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "小柯": {
         "card": "sousuke.",
         "webrate": "8.85",
         "level": 8,
         "icon": "images/rating30/8.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "柯宗佑"
       },
       "查理": {
         "card": "Charlie Yen",
-        "webrate": "",
+        "webrate": 7.85,
         "level": 11,
         "icon": "images/rating30/11.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "葉重佑",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "寶哥": {
         "card": "爵色",
-        "webrate": "",
+        "webrate": 10.67,
         "level": 9,
         "icon": "images/rating30/9.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "李嘉偉",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       }
     },
     "One9夭夭隊": {
       "Sean": {
         "card": "One9夭夭隊_Sean",
-        "webrate": "",
+        "webrate": 6.33,
         "level": 7,
         "icon": "images/rating30/7.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "蔡詠程",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "Will": {
         "card": "One9夭夭隊_MJWilL",
-        "webrate": "",
+        "webrate": 11.01,
         "level": 11,
         "icon": "images/rating30/11.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "陳韋縉",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "Heart": {
         "card": "One9夭夭隊_Heart",
         "webrate": "",
         "level": 9,
         "icon": "images/rating30/9.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "陳韋諺"
       },
       "Steve": {
         "card": "One9夭夭隊_Steave",
-        "webrate": "",
+        "webrate": 5.83,
         "level": 9,
         "icon": "images/rating30/9.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "祈凌大西",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "Kevin": {
         "card": "One9夭夭隊_Kevin",
-        "webrate": "",
+        "webrate": 9.15,
         "level": 9,
         "icon": "images/rating30/9.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "莊子儁",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "Eric": {
         "card": "One9夭夭隊_Eric",
-        "webrate": "",
+        "webrate": 9.87,
         "level": 10,
         "icon": "images/rating30/10.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "陳頤安",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "Money": {
         "card": "One9夭夭隊_Money",
-        "webrate": "",
+        "webrate": 12.9,
         "level": 14,
         "icon": "images/rating30/14.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "錢宥勳",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "Luna": {
         "card": "One9夭夭隊_Luna",
-        "webrate": "",
+        "webrate": 5.66,
         "level": 6,
         "icon": "images/rating30/6.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "朱研",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "Andy": {
         "card": "One9夭夭隊_Andy",
-        "webrate": "",
+        "webrate": 12.25,
         "level": 11,
         "icon": "images/rating30/11.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "彭子軒",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       }
     },
     "BAR ACE夜間飛行": {
@@ -387,156 +484,186 @@
         "webrate": "",
         "level": 7,
         "icon": "images/rating30/7.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "曾柏堯"
       },
       "Will": {
         "card": "Will",
         "webrate": "",
         "level": 9,
         "icon": "images/rating30/9.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "侯威"
       },
       "tiger": {
         "card": "tiger",
         "webrate": "",
         "level": 9,
         "icon": "images/rating30/9.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "夏晨堯"
       },
       "背刺": {
         "card": "DartsArena背刺",
         "webrate": "",
         "level": 19,
         "icon": "images/rating30/19.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "許粢盛"
       },
       "瑄奕": {
         "card": "老花眼鏡蛇維尼",
         "webrate": "",
         "level": 13,
         "icon": "images/rating30/13.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "卓瑄奕"
       },
       "碩": {
         "card": "shou",
         "webrate": "",
         "level": 9,
         "icon": "images/rating30/9.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "沈元碩"
       },
       "小玲": {
         "card": "謝小玲",
         "webrate": "",
         "level": 9,
         "icon": "images/rating30/9.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "謝小玲"
       },
       "浩然": {
         "card": "只用左腳",
         "webrate": "",
         "level": 8,
         "icon": "images/rating30/8.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "徐浩然"
       },
       "小魚": {
         "card": "王翠花椰菜",
         "webrate": "",
         "level": 6,
         "icon": "images/rating30/6.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "劉佳瑀"
       },
       "阿邦": {
         "card": "郎類抖",
         "webrate": "",
         "level": 6,
         "icon": "images/rating30/6.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "黎邦宇"
       },
       "韶宏": {
         "card": "DKSai",
-        "webrate": "",
+        "webrate": 7.81,
         "level": 6,
         "icon": "images/rating30/6.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "高韶宏",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "亭君": {
         "card": "ting",
         "webrate": "",
         "level": 5,
         "icon": "images/rating30/5.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "郭亭君"
       }
     },
     "One9奈奈隊": {
       "Joker": {
         "card": "One9奈奈隊_Joker",
-        "webrate": "",
+        "webrate": 12.25,
         "level": 13,
         "icon": "images/rating30/13.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "陳芃瑜",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "Jim": {
         "card": "One9奈奈隊_Jim",
-        "webrate": "",
+        "webrate": 9.87,
         "level": 12,
         "icon": "images/rating30/12.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "劉思",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "睡豬": {
         "card": "One9奈奈隊_睡豬",
-        "webrate": "",
+        "webrate": 8.2,
         "level": 7,
         "icon": "images/rating30/7.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "鄭富凱",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "Gabriel": {
         "card": "One9奈奈隊_Gabriel",
-        "webrate": "",
+        "webrate": 13.11,
         "level": 13,
         "icon": "images/rating30/13.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "陳柏宇",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "阿翰": {
         "card": "One9奈奈隊_你會仰式嗎？",
         "webrate": "",
         "level": 10,
         "icon": "images/rating30/10.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "謝承翰"
       },
       "Yoyo": {
         "card": "One9奈奈隊_Yoyo",
-        "webrate": "",
+        "webrate": 5.67,
         "level": 5,
         "icon": "images/rating30/5.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "李宥欣",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "Chloe": {
         "card": "One9奈奈隊_Chloe",
-        "webrate": "",
+        "webrate": 4.73,
         "level": 6,
         "icon": "images/rating30/6.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "林秀宣",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "曉怡": {
         "card": "One9奈奈隊_Kumu",
         "webrate": "",
         "level": 5,
         "icon": "images/rating30/5.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "潘佳怡"
       },
       "潾": {
         "card": "0211_5330",
-        "webrate": "",
+        "webrate": 12.17,
         "level": 10,
         "icon": "images/rating30/10.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "李宥潾",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       },
       "大羊": {
         "card": "One9奈奈隊_大羊",
         "webrate": "",
         "level": 6,
         "icon": "images/rating30/6.webp",
-        "source": "registration"
+        "source": "registration",
+        "realName": "楊尚憲"
       }
     }
   }

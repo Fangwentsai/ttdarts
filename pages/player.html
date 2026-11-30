@@ -167,7 +167,6 @@
                         <th>CR勝率</th>
                         <th>總勝場</th>
                         <th>總勝率</th>
-                        <th>先攻率</th>
                     </tr>
                 </thead>
                 <tbody id="statBody"></tbody>
@@ -191,8 +190,8 @@
         const clickedName = params.get('name') || '';
         const clickedTeam = params.get('team') || '';
 
-        const SEASON_LABELS = { 4: '第四屆', 5: '第五屆', 6: '第六屆', 7: '第一屆' };
-        const LIVE_SEASON_NUM = 7;
+        const SEASON_LABELS = { 1: '第一屆' };
+        const LIVE_SEASON_NUM = 1;
 
         // 有些選手跨屆改過暱稱／換過隊伍（例如孟瑄→小孟、Jesse→傑西），
         // 見 config/player_aliases.js。用點擊當下的「姓名＋隊伍」去查，
@@ -250,9 +249,10 @@
                         wins01: numOrNull(r[2]), rate01: pctOrNull(r[3]),
                         winsCR: numOrNull(r[4]), rateCR: pctOrNull(r[5]),
                         totalWins: numOrNull(r[6]), totalRate: pctOrNull(r[7]),
-                        firstRate: pctOrNull(r[8]),
-                        games01: numOrNull(r[9]), gamesCR: numOrNull(r[10]),
-                        firstCount: numOrNull(r[11]), totalGames: numOrNull(r[12]),
+                        // 條通 personal：I 出賽局數；01／CR 出賽數由勝場÷勝率反推
+                        totalGames: numOrNull(r[8]),
+                        games01: (numOrNull(r[2]) && pctOrNull(r[3])) ? Math.round(numOrNull(r[2]) / pctOrNull(r[3]) * 100) : 0,
+                        gamesCR: (numOrNull(r[4]) && pctOrNull(r[5])) ? Math.round(numOrNull(r[4]) / pctOrNull(r[5]) * 100) : 0,
                     }));
             } catch (e) {
                 console.error('讀取第一屆即時資料失敗:', e);
@@ -279,7 +279,6 @@
                 <td>${fmtPct(entry.rateCR)}</td>
                 <td>${fmtNum(entry.totalWins)}</td>
                 <td>${fmtPct(entry.totalRate)}</td>
-                <td>${fmtPct(entry.firstRate)}</td>
             `;
             return tr;
         }
@@ -292,7 +291,6 @@
             const wins01 = sum('wins01');
             const gamesCR = sum('gamesCR');
             const winsCR = sum('winsCR');
-            const firstCount = sum('firstCount');
 
             const tr = document.createElement('tr');
             tr.className = 'career-row';
@@ -305,7 +303,6 @@
                 <td>${gamesCR ? fmtPct(winsCR / gamesCR * 100) : '—'}</td>
                 <td>${totalWins}</td>
                 <td>${totalGames ? fmtPct(totalWins / totalGames * 100) : '—'}</td>
-                <td>${totalGames ? fmtPct(firstCount / totalGames * 100) : '—'}</td>
             `;
             return tr;
         }

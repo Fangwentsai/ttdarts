@@ -238,9 +238,24 @@ renderMatchResult(${gameCodeLower}Matches, matchMeta, drinkingBonus, awayPlayers
     // 模板裡的 ../../ 是以 game_result/seasonN/ 為基準寫的，而預覽是在
     // /pages/admin.html 用 srcdoc iframe 開，相對路徑會被 clamp 到網站根目錄，
     // 算出來同樣是 /js/ 與 /styles/，所以不需要改寫路徑。
-    generatePreviewHTML(adminData) {
-        return this.generateFullHTML(adminData)
-            .replace(/\n*<!-- Shopee 商品推廣 -->[\s\S]*?<script src="\.\.\/\.\.\/js\/shopee-carousel-game\.js"><\/script>/, '');
+    // 條通版預覽：用跟「保存比賽」同一份 payload（admin-main.js 的 buildTTPayload），
+    // 以 js/tt_result.js 渲染，畫面就是存檔後賽果頁的樣子。
+    // srcdoc 的 iframe 沒有網址基準，資源一律用絕對網址。
+    generatePreviewHTML() {
+        const p = buildTTPayload();
+        const base = location.origin;
+        const esc = o => JSON.stringify(o).replace(/</g, '\\u003c');
+        const meta = { date: p.gameDate, venue: ttVenue(p.homeTeam), home: p.homeTeam, away: p.awayTeam, types: TT_SET_TYPES };
+        return `<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="${base}/styles/common/game_result.css">
+<link rel="stylesheet" href="${base}/styles/common/match-result.css?v=20261129">
+<style>.tt-stat td.aw{color:#B8892E;font-weight:bold}.tt-stat td,.tt-stat th{text-align:center}.tt-stat td:first-child,.tt-stat th:first-child{text-align:left}
+.pv-note{max-width:760px;margin:0 auto;background:#fff8e6;color:#7a5a00;font-size:12px;padding:8px 16px}</style>
+</head><body><div class="pv-note">預覽：${p.gameId}，尚未保存</div><div class="container" id="matchResult"></div>
+<script src="${base}/js/tt_result.js?v=20261130"><\/script>
+<script>renderTTResult(${esc(meta)}, ${esc(p.sets)}, ${esc(p.awards)});<\/script>
+</body></html>`;
     }
 
     // 📊 提取比賽基本資訊

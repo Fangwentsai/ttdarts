@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>賽果 | TTDarts 條通飛鏢聯賽</title>
+    <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/styles/common/game_result.css">
+    <link rel="stylesheet" href="/styles/common/match-result.css?v=20261129">
+    <style>.tt-stat td.aw { color:#B8892E; font-weight:bold; } .tt-stat td, .tt-stat th { text-align:center; } .tt-stat td:first-child, .tt-stat th:first-child { text-align:left; }
+    .tt-msg { max-width:760px; margin:40px auto; text-align:center; color:#666; font-size:15px; }</style>
+</head>
+<body>
+    <!--
+      條通賽果頁：所有場次共用這一頁。vercel.json 把 /game_result/seasonN/gNN.html
+      改寫到這裡（網址列不變），頁面從網址取出 G 編號，讀試算表的 results／awards
+      分頁畫出來。後台按「保存比賽」寫進試算表後，這一頁就自動有資料，不用另外產生檔案。
+    -->
+    <div class="container" id="matchResult"><div class="tt-msg">載入中…</div></div>
+<script src="/config/config.js?v=20261130"></script>
+<script src="/js/tt_result.js?v=20261130"></script>
+<script>
+(async function () {
+    const root = document.getElementById('matchResult');
+    const msg = t => { root.innerHTML = '<div class="tt-msg">' + t + '</div>'; };
+    const m = location.pathname.match(/\/(season\d+)\/(g\d+)\.html$/i) || [];
+    const qs = new URLSearchParams(location.search);
+    const gameId = (qs.get('g') || m[2] || '').toUpperCase();
+    const seasonNum = Number((qs.get('s') || m[1] || 'season' + CURRENT_SEASON).replace(/\D/g, '')) || CURRENT_SEASON;
+    const season = SEASONS[seasonNum];
+    if (!gameId || !season) return msg('找不到這場比賽');
+    document.title = gameId + ' 賽果 | TTDarts 條通飛鏢聯賽';
+
+    const read = async range => {
+        const r = await fetch('https://sheets.googleapis.com/v4/spreadsheets/' + season.sheetId + '/values/' + encodeURIComponent(range) + '?key=' + season.apiKey);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return ((await r.json()).values || []).slice(1);
+    };
+    try {
+        const [results, awards] = await Promise.all([read('results!A:I'), read('awards!A:H')]);
+        // results：日期, 遊戲編號, SET, 項目, 主隊, 主隊選手, 客隊, 客隊選手, 勝方
+        const rows = results.filter(r => String(r[1] || '').trim().toUpperCase() === gameId);
+        if (!rows.length) return msg(gameId + ' 的賽果還沒登錄');
+        const split = v => String(v || '').split('、').map(x => x.trim()).filter(Boolean);
+        const home = rows[0][4], away = rows[0][6];
+        const sets = rows.map(r => ({ set: Number(r[2]), home: split(r[5]), away: split(r[7]), winner: r[8] === home ? 'home' : 'away' }))
+            .sort((a, b) => a.set - b.set);
+        const types = {};
+        rows.forEach(r => { types[Number(r[2])] = r[3] || TT_SET_TYPES[Number(r[2])] || ''; });
+        // awards：日期, 遊戲編號, 隊伍, 選手, HAT, 白馬, 床, 三黑
+        const aw = { home: [], away: [] };
+        awards.filter(r => String(r[1] || '').trim().toUpperCase() === gameId).forEach(r => {
+            const side = r[2] === home ? 'home' : (r[2] === away ? 'away' : null);
+            if (side) aw[side].push({ name: r[3], hat: +r[4] || 0, wh: +r[5] || 0, bed: +r[6] || 0, tb: +r[7] || 0 });
+        });
+        document.title = gameId + ' 賽果：' + home + ' vs. ' + away + ' | TTDarts';
+        renderTTResult({ date: rows[0][0], venue: ttVenue(home), home, away, types }, sets, aw);
+    } catch (e) {
+        console.error(e);
+        msg('賽果讀取失敗，請稍後再試');
+    }
+})();
+</script>
+</body>
+</html>

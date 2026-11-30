@@ -1488,41 +1488,10 @@ async function showGamePreview() {
         return;
     }
 
-    // 收集當前的比賽數據
-    const adminData = collectAdminData();
-    
-    // Console檢查模式：輸出詳細的資料和HTML
-    console.group('🎮 比賽預覽檢查');
-    console.log('📊 收集到的管理資料:', adminData);
-    
     try {
-        // 生成HTML預覽
-        const previewGenerator = new GameResultPreviewGenerator();
-        const htmlContent = previewGenerator.generatePreviewHTML(adminData);
-        
-        console.log('📄 生成的HTML內容:');
-        console.log(htmlContent);
-        
-        // 檢查選手資料
-        console.log('👥 選手資料檢查:');
-        console.log('主場選手:', previewGenerator.extractPlayers(adminData, 'home'));
-        console.log('客場選手:', previewGenerator.extractPlayers(adminData, 'away'));
-        
-        // 檢查比賽資料轉換
-        const matchData = previewGenerator.convertToMatchData(adminData);
-        console.log('🎯 轉換後的比賽資料:', matchData);
-        
-        // 檢查分數計算
-        const finalScores = previewGenerator.calculateFinalScores(matchData, adminData.drinkingBonus || {});
-        console.log('📊 最終分數:', finalScores);
-        
-        console.groupEnd();
-        
-        // 顯示預覽模態框
-        showPreviewModal(adminData);
+        showPreviewModal();
     } catch (error) {
         console.error('❌ 預覽生成失敗:', error);
-        console.groupEnd();
         await showCustomAlert('❌ 預覽生成失敗，請檢查資料填寫是否正確', 'error');
     }
 }

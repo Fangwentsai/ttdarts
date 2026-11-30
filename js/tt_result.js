@@ -10,10 +10,28 @@
  * 頁面要提供：
  *   ttMeta   = { date, venue, home, away, types: {1:'單人 Count Up', ...} }
  *   ttSets   = [{ set, home:[...], away:[...], winner:'home'|'away' }, ...]
- *   ttAwards = { home:[{name,hat,wh,bed}], away:[...] }
+ *   ttAwards = { home:[{name,tb,hat,wh,bed}], away:[...] }
  */
 
 const TT_MATCH_WIN_BONUS = 2;
+
+// 主隊 → 比賽場地（後台預覽與賽果頁共用）
+const TT_VENUES = {
+    'BAR ACE夜間飛行': 'BAR ACE',
+    'Dally Bar': 'Dally Bar',
+    'One9夭夭隊': 'One 9 Bar',
+    'One9奈奈隊': 'One 9 Bar',
+    '夜露思哭': '喨場',
+    '蜜蜂讚讚讚': '喨場'
+};
+function ttVenue(home) { return TT_VENUES[home] || ''; }
+
+const TT_SET_TYPES = {
+    1: '單人 Count Up', 2: '單人 501 DI/DO', 3: '雙人 Half It', 4: '單人 501 OI/OO 女子賽',
+    5: '單人 Cricket', 6: '雙人 VS ARCHERY', 7: '四人 901 OI/OO', 8: '單人 701 OI/MO',
+    9: '雙人 Cricket', 10: '雙人 HIDDEN CR', 11: '單人 HYPER JUMP', 12: '單人 501 硬式 OI/DO',
+    13: '雙人 701 TEAM FREEZE', 14: '雙人 701 OI/OO', 15: '四人 Cricket'
+};
 
 function ttEsc(t) {
     return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -78,7 +96,7 @@ function renderTTResult(meta, sets, awards) {
 
     root.innerHTML =
         '<div class="head">'
-        + '<div class="meta"><b>' + ttEsc(meta.date) + '</b> ・ ' + ttEsc(meta.venue) + '</div>'
+        + '<div class="meta"><b>' + ttEsc(meta.date) + '</b>' + (meta.venue ? ' ・ ' + ttEsc(meta.venue) : '') + '</div>'
         + '<div class="scoreline">'
         + '<div class="side"><span class="tag">主場</span><span class="tname">' + ttEsc(meta.home) + '</span>'
         + '<span class="tscore ' + (homeWin ? 'win' : 'lose') + '">' + total.home + '</span></div>'

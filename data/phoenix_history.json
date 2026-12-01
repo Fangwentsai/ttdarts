@@ -7500,6 +7500,98 @@
      }
     ]
    }
+  },
+  "蜜蜂讚讚讚|妮可": {
+   "nick": "妮可",
+   "realName": "林婉真",
+   "phoenixName": "林婉榛",
+   "team": "蜜蜂讚讚讚",
+   "seasons": {
+    "12": [
+     {
+      "team": "普龍宮3.0",
+      "rank": 118,
+      "rating": 5.49,
+      "ppd": 11.95,
+      "mpr": 1.9,
+      "sets": 3,
+      "setWin": 0,
+      "setLose": 3,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "熊燒酒肉"
+     }
+    ],
+    "13": [
+     {
+      "team": "普龍宮3.1415926",
+      "rank": 112,
+      "rating": 6.2,
+      "ppd": 17.74,
+      "mpr": 1.23,
+      "sets": 9,
+      "setWin": 3,
+      "setLose": 6,
+      "setRatio": 33,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 7,
+      "highton": 0,
+      "shop": "熊燒酒肉"
+     }
+    ],
+    "14": [
+     {
+      "team": "普龍宮Pro Max",
+      "rank": 127,
+      "rating": 5.23,
+      "ppd": 13.25,
+      "mpr": 1.58,
+      "sets": 4,
+      "setWin": 2,
+      "setLose": 2,
+      "setRatio": 50,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 1,
+      "highton": 0,
+      "shop": "熊燒酒肉"
+     }
+    ],
+    "15": [
+     {
+      "team": "普龍宮深秋",
+      "rank": 112,
+      "rating": 0.0,
+      "ppd": 0.0,
+      "mpr": 0.0,
+      "sets": 0,
+      "setWin": 0,
+      "setLose": 0,
+      "setRatio": 0,
+      "hat": 0,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 0,
+      "highton": 0,
+      "shop": "熊燒酒肉"
+     }
+    ]
+   }
   }
  }
 }

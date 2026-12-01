@@ -3215,7 +3215,7 @@ document.addEventListener('click', e => {
 const TEAM_ANCHORS = {
     'BAR ACE夜間飛行': 'bar-ace', 'Dally Bar': 'dally-bar', 'One9夭夭隊': 'one9-yaoyao',
     'One9奈奈隊': 'one9-nainai', '夜露思哭': 'yelu', '蜜蜂讚讚讚': 'mifeng',
-    '普力獅': 'pulishi', '普拉斯狼': 'pluswolf'
+    '普力獅': 'pulishi', '普拉斯狼': 'pluswolf', '老地方棒棒': 'laodifang'
 };
 function teamLinkHtml(team) {
     const t = String(team || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

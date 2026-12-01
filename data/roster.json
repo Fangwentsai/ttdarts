@@ -7315,6 +7315,234 @@
           }
         }
       ]
+    },
+    "老地方棒棒": {
+      "info": {
+        "隊名": "老地方棒棒",
+        "主場店家名稱": "老地方 OLD PLACE BAR",
+        "主場地址": "台北市中山區林森北路119巷79",
+        "登記人數": "9 人"
+      },
+      "players": [
+        {
+          "nick_raw": "石頭",
+          "nick": "石頭",
+          "realName": "黃顯堯",
+          "card": "老地方體育老師",
+          "rating": 10.34,
+          "role": "隊長"
+        },
+        {
+          "nick_raw": "阿原",
+          "nick": "阿原",
+          "realName": "張翔㪫",
+          "card": "私立女校工友",
+          "rating": 7.3,
+          "phoenixName": "張翔㪫",
+          "phoenix": {
+            "s16": {
+              "team": "老地方",
+              "rank": 99,
+              "rating": 5.66,
+              "ppd": 17.88,
+              "mpr": 1.2,
+              "sets": 14,
+              "setWin": 5,
+              "setLose": 9,
+              "setRatio": 35,
+              "hat": 0,
+              "bed": 0,
+              "wh": 0,
+              "ton80": 0,
+              "eye": 0,
+              "lowton": 2,
+              "highton": 0,
+              "shop": "酒寨"
+            }
+          }
+        },
+        {
+          "nick_raw": "凱迪",
+          "nick": "凱迪",
+          "realName": "詹凱迪",
+          "card": "櫻丘高校先生",
+          "rating": 8.9,
+          "phoenixName": "詹凱迪",
+          "phoenix": {
+            "s16": {
+              "team": "老地方",
+              "rank": 67,
+              "rating": 8.8,
+              "ppd": 18.51,
+              "mpr": 2.13,
+              "sets": 67,
+              "setWin": 33,
+              "setLose": 34,
+              "setRatio": 49,
+              "hat": 1,
+              "bed": 2,
+              "wh": 0,
+              "ton80": 2,
+              "eye": 0,
+              "lowton": 19,
+              "highton": 1,
+              "shop": "酒寨"
+            }
+          }
+        },
+        {
+          "nick_raw": "Cash",
+          "nick": "Cash",
+          "realName": "潘信諺",
+          "card": "社會大學教獸",
+          "rating": 8.6,
+          "phoenixName": "潘信諺",
+          "phoenix": {
+            "s16": {
+              "team": "老地方",
+              "rank": 62,
+              "rating": 9.49,
+              "ppd": 20.72,
+              "mpr": 2.05,
+              "sets": 40,
+              "setWin": 14,
+              "setLose": 26,
+              "setRatio": 35,
+              "hat": 4,
+              "bed": 0,
+              "wh": 0,
+              "ton80": 0,
+              "eye": 0,
+              "lowton": 13,
+              "highton": 0,
+              "shop": "老地方Old Place Bar"
+            }
+          }
+        },
+        {
+          "nick_raw": "Abby",
+          "nick": "Abby",
+          "realName": "吳卉慈",
+          "card": "伸叫組長",
+          "rating": 5.9,
+          "phoenixName": "吳卉慈",
+          "phoenix": {
+            "s16": {
+              "team": "老地方",
+              "rank": 93,
+              "rating": 5.91,
+              "ppd": 13.68,
+              "mpr": 2.08,
+              "sets": 34,
+              "setWin": 9,
+              "setLose": 25,
+              "setRatio": 26,
+              "hat": 0,
+              "bed": 0,
+              "wh": 0,
+              "ton80": 0,
+              "eye": 0,
+              "lowton": 2,
+              "highton": 0,
+              "shop": "老地方Old Place Bar"
+            }
+          }
+        },
+        {
+          "nick_raw": "小范",
+          "nick": "小范",
+          "realName": "范嘉和",
+          "card": "訓導主任",
+          "rating": 9.4,
+          "phoenixName": "范嘉和",
+          "phoenix": {
+            "s16": {
+              "team": "老地方",
+              "rank": 76,
+              "rating": 7.87,
+              "ppd": 18.47,
+              "mpr": 1.76,
+              "sets": 26,
+              "setWin": 11,
+              "setLose": 15,
+              "setRatio": 42,
+              "hat": 1,
+              "bed": 1,
+              "wh": 0,
+              "ton80": 1,
+              "eye": 0,
+              "lowton": 19,
+              "highton": 0,
+              "shop": "老地方Old Place Bar"
+            }
+          }
+        },
+        {
+          "nick_raw": "小黑",
+          "nick": "小黑",
+          "realName": "李俊雄",
+          "card": "板酒～大老～鷹",
+          "rating": 13.03,
+          "phoenixName": "李俊雄",
+          "phoenix": {
+            "s16": {
+              "team": "老地方",
+              "rank": 18,
+              "rating": 13.29,
+              "ppd": 24.34,
+              "mpr": 3.02,
+              "sets": 46,
+              "setWin": 21,
+              "setLose": 25,
+              "setRatio": 45,
+              "hat": 9,
+              "bed": 0,
+              "wh": 0,
+              "ton80": 0,
+              "eye": 0,
+              "lowton": 32,
+              "highton": 0,
+              "shop": "中原客棧 主題餐廳"
+            }
+          }
+        },
+        {
+          "nick_raw": "阮弟",
+          "nick": "阮弟",
+          "realName": "阮韋銘",
+          "card": "Juan",
+          "rating": 7.4,
+          "phoenixName": "阮韋銘",
+          "phoenix": {
+            "s16": {
+              "team": "老地方",
+              "rank": 71,
+              "rating": 8.56,
+              "ppd": 16.77,
+              "mpr": 3.0,
+              "sets": 7,
+              "setWin": 4,
+              "setLose": 3,
+              "setRatio": 57,
+              "hat": 0,
+              "bed": 0,
+              "wh": 0,
+              "ton80": 0,
+              "eye": 0,
+              "lowton": 0,
+              "highton": 0,
+              "shop": "Black House"
+            }
+          }
+        },
+        {
+          "nick_raw": "KC",
+          "nick": "KC",
+          "realName": "張育銘",
+          "card": "Kcmingz",
+          "rating": 9.3
+        }
+      ]
     }
   },
   "phoenixSeasons": {

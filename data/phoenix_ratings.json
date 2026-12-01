@@ -953,6 +953,87 @@
         "realName": "陳璐",
         "webrateSource": "鳳凰第16屆條通聯盟"
       }
+    },
+    "老地方棒棒": {
+      "石頭": {
+        "card": "老地方體育老師",
+        "webrate": "",
+        "level": 10,
+        "icon": "images/rating30/10.webp",
+        "source": "registration",
+        "realName": "黃顯堯"
+      },
+      "阿原": {
+        "card": "私立女校工友",
+        "webrate": 5.66,
+        "level": 7,
+        "icon": "images/rating30/7.webp",
+        "source": "registration",
+        "realName": "張翔㪫",
+        "webrateSource": "鳳凰第16屆條通聯盟"
+      },
+      "凱迪": {
+        "card": "櫻丘高校先生",
+        "webrate": 8.8,
+        "level": 8,
+        "icon": "images/rating30/8.webp",
+        "source": "registration",
+        "realName": "詹凱迪",
+        "webrateSource": "鳳凰第16屆條通聯盟"
+      },
+      "Cash": {
+        "card": "社會大學教獸",
+        "webrate": 9.49,
+        "level": 8,
+        "icon": "images/rating30/8.webp",
+        "source": "registration",
+        "realName": "潘信諺",
+        "webrateSource": "鳳凰第16屆條通聯盟"
+      },
+      "Abby": {
+        "card": "伸叫組長",
+        "webrate": 5.91,
+        "level": 5,
+        "icon": "images/rating30/5.webp",
+        "source": "registration",
+        "realName": "吳卉慈",
+        "webrateSource": "鳳凰第16屆條通聯盟"
+      },
+      "小范": {
+        "card": "訓導主任",
+        "webrate": 7.87,
+        "level": 9,
+        "icon": "images/rating30/9.webp",
+        "source": "registration",
+        "realName": "范嘉和",
+        "webrateSource": "鳳凰第16屆條通聯盟"
+      },
+      "小黑": {
+        "card": "板酒～大老～鷹",
+        "webrate": 13.29,
+        "level": 13,
+        "icon": "images/rating30/13.webp",
+        "source": "registration",
+        "realName": "李俊雄",
+        "webrateSource": "鳳凰第16屆條通聯盟"
+      },
+      "阮弟": {
+        "card": "Juan",
+        "webrate": 8.56,
+        "level": 7,
+        "icon": "images/rating30/7.webp",
+        "source": "registration",
+        "realName": "阮韋銘",
+        "webrateSource": "鳳凰第16屆條通聯盟"
+      },
+      "KC": {
+        "card": "Kcmingz",
+        "webrate": "",
+        "level": 9,
+        "icon": "images/rating30/9.webp",
+        "source": "registration",
+        "realName": "張育銘"
+      }
     }
   }
 }

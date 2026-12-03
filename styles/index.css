@@ -358,7 +358,7 @@ body::-webkit-scrollbar {
 }
 
 .sidebar-submenu.active {
-    max-height: 300px;
+    max-height: 800px; /* 子選單高度上限，隊伍多了要夠放 */
     padding: 8px 0;
 }
 

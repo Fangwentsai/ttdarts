@@ -103,14 +103,16 @@ document.addEventListener('DOMContentLoaded', function() {
 function initializeLogin() {
     const loginForm = document.getElementById('loginForm');
     
-    loginForm.addEventListener('submit', function(e) {
+    loginForm.addEventListener('submit', async function(e) {
         e.preventDefault();
         
-        const username = document.getElementById('username').value;
+        const username = document.getElementById('username').value.trim();
         const password = document.getElementById('password').value;
         
-        // 簡單的驗證邏輯
-        if (username === 'root' && password === 'root666') {
+        // 只存雜湊值，原始碼裡不放明碼
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(username + ':' + password));
+        const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        if (hex === '1dd1b1717a79522ee360c8802f03b1f3063f1c35064a553eb04ef334c5494f18') {
             showAdminDashboard();
         } else {
             showLoginError('帳號或密碼錯誤！');

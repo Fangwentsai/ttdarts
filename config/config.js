@@ -24,6 +24,12 @@ const SEASONS = {
         label: '第一屆', startDate: null, endDate: null, rankRange: 'O:V',
         schedulePage: 'scheduleS1', rankPage: 'rankS1', resultDir: 'season1',
         groups: {},
+        // 賽程頁不分組，改成上下半季兩個頁籤（各 36 場）
+        scheduleTabs: (function () {
+            const t = ['BAR ACE夜間飛行', 'Dally Bar', 'One9夭夭隊', 'One9奈奈隊', '普力獅', '夜露思哭', '普拉斯狼', '老地方棒棒', '蜜蜂讚讚讚'];
+            return { '上半季': t, '下半季': t };
+        })(),
+        halfGames: 36,
         frozenPlayers: {}
     }
 };

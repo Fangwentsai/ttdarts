@@ -1631,9 +1631,10 @@ function applyTeamGroupTabs(season) {
 function distributeScheduleGroups(seasonNum) {
     try {
         const season = getSeason(seasonNum);
-        if (!season || !season.groups) return;
-
-        const groups = season.groups;
+        if (!season) return;
+        // scheduleTabs：不分組、改用上下半季頁籤的賽季（條通），依場次順序切，每 halfGames 場一個頁籤
+        const groups = season.scheduleTabs || season.groups;
+        if (!groups || !Object.keys(groups).length) return;
         const ORDER = Object.keys(groups);
 
         function groupOf(team) {
@@ -1664,12 +1665,7 @@ function distributeScheduleGroups(seasonNum) {
                     <div class="search-section">
                         <div class="search-title">篩選隊伍</div>
                         <div class="team-filters">
-                            <div class="filter-row">
-                                ${groups[k].slice(0, 3).map(t => `<button class="team-btn" data-team="${t}">${t}</button>`).join('')}
-                            </div>
-                            <div class="filter-row">
-                                ${groups[k].slice(3).map(t => `<button class="team-btn" data-team="${t}">${t}</button>`).join('')}
-                            </div>
+                            ${Array.from({ length: Math.ceil(groups[k].length / 3) }, (_, r) => `<div class="filter-row">${groups[k].slice(r * 3, r * 3 + 3).map(t => `<button class="team-btn" data-team="${t}">${t}</button>`).join('')}</div>`).join('')}
                         </div>
                     </div>
                     <div class="content-wrapper">
@@ -1728,9 +1724,10 @@ function distributeScheduleGroups(seasonNum) {
         const rows = Array.from(sourceTbody.querySelectorAll('tr'));
         console.log(`📡 [distributeScheduleGroups] 來源共 ${rows.length} 列，開始分配至 ${ORDER.join(', ')}`);
 
-        for (const tr of rows) {
-            const homeTeam = homeTeamOf(tr);
-            const grp = groupOf(homeTeam);
+        for (const [i, tr] of rows.entries()) {
+            const grp = season.scheduleTabs
+                ? ORDER[Math.min(Math.floor(i / season.halfGames), ORDER.length - 1)]
+                : groupOf(homeTeamOf(tr));
             if (!grp) continue;
             const targetBody = host.querySelector(`.group-block[data-group="${grp}"] tbody`);
             if (targetBody) targetBody.appendChild(tr);

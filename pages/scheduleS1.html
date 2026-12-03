@@ -115,15 +115,11 @@
          * 隊伍屬於哪一組是固定的，從隊名反查即可，多開一欄反而有不同步的風險。
          */
         (function () {
-            const ORDER = Object.keys((typeof SEASONS !== 'undefined' && SEASONS[1] && SEASONS[1].groups) || {}); // 組名取自 config 的 season.groups
-            // config.js 用 const 宣告 SEASONS，在瀏覽器裡不會掛到 window 上
-            function groups() {
-                try { return (SEASONS && SEASONS[1] && SEASONS[1].groups) || {}; } catch (e) { return {}; }
-            }
-            function groupOf(team) {
-                for (const [g, ts] of Object.entries(groups())) if (ts.includes(team)) return g;
-                return null;
-            }
+            // 條通不分組，改成上下半季兩個頁籤：每半季 36 場（G01～G36 上半季、G37～G72 下半季）
+            const TEAMS = ['BAR ACE夜間飛行', 'Dally Bar', 'One9夭夭隊', 'One9奈奈隊', '普力獅', '夜露思哭', '普拉斯狼', '老地方棒棒', '蜜蜂讚讚讚'];
+            const HALF_GAMES = 36;
+            const ORDER = ['上半季', '下半季'];
+            function groups() { return { '上半季': TEAMS, '下半季': TEAMS }; }
             // 一列的欄位順序是 日期／客隊／比分／主隊
             function homeTeamOf(tr) {
                 const c = tr.querySelectorAll('td.team-cell');
@@ -144,12 +140,7 @@
                         <div class="search-section">
                             <div class="search-title">篩選隊伍</div>
                             <div class="team-filters">
-                                <div class="filter-row">
-                                    ${g[k].slice(0, 3).map(t => `<button class="team-btn" data-team="${t}">${t}</button>`).join('')}
-                                </div>
-                                <div class="filter-row">
-                                    ${g[k].slice(3).map(t => `<button class="team-btn" data-team="${t}">${t}</button>`).join('')}
-                                </div>
+                                ${[0, 3, 6].map(i => `<div class="filter-row">${g[k].slice(i, i + 3).map(t => `<button class="team-btn" data-team="${t}">${t}</button>`).join('')}</div>`).join('')}
                             </div>
                         </div>
                         <div class="content-wrapper">
@@ -202,8 +193,8 @@
                 if (!rows.length || !rows.some(r => r.querySelector('td.team-cell'))) return;
                 if (!build()) return;
 
-                for (const tr of rows) {
-                    const grp = groupOf(homeTeamOf(tr));
+                for (const [i, tr] of rows.entries()) {
+                    const grp = i < HALF_GAMES ? '上半季' : '下半季';
                     // 查不到分組就留在來源表，不要硬塞到某一組造成誤導
                     if (!grp) continue;
                     const body = document.querySelector(`.group-block[data-group="${grp}"] tbody`);

@@ -21,7 +21,8 @@ const SEASONS = {
     1: {
         sheetId: '1gXWx_QRm_MZkLvrnecBi0x5QpL2XmsoXZXPGYbUD_nc',
         apiKey: DEFAULT_API_KEY,
-        label: '第一屆', startDate: null, endDate: null, rankRange: 'O:V',
+        label: '第一屆', startDate: '2026/12/08', endDate: '2027/04/20', // 每週二，2/9 農曆年、4/6 清明休賽
+        rankRange: 'O:V',
         schedulePage: 'scheduleS1', rankPage: 'rankS1', resultDir: 'season1',
         groups: {},
         // 賽程頁不分組，改成上下半季兩個頁籤（各 36 場）

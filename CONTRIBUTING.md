@@ -1,7 +1,7 @@
 # TTDarts 網站協作指南
 
 這份文件給協助維護 **ttdarts.com（條通飛鏢聯賽）** 的夥伴閱讀。
-你可以透過 GitHub 修改內容、commit、push；網站的基本架構與系統設定由管理者負責，請不要動。
+你可以透過 GitHub 修改內容、commit、push 並送出審核；網站的基本架構與系統設定由管理者負責，請不要動。
 
 ---
 
@@ -65,28 +65,42 @@
 
 ---
 
-## 4. 修改流程
+## 4. 修改流程（一律送審，不直接改 main）
+
+所有修改都要先開 **Pull Request（PR）**，管理者審核通過後才會合併並上線。
+**請不要直接 push 到 `main` 分支。**
 
 ### 方法 A：直接在 GitHub 網頁上改（最簡單）
 
 1. 打開 https://github.com/Fangwentsai/ttdarts
 2. 找到要改的檔案，點右上角鉛筆圖示 ✏️
 3. 修改內容
-4. 按 **Commit changes**，在說明欄寫清楚改了什麼，例如「第3週戰報」或「普力獅新增隊員 阿凱」
-5. 上傳圖片：進到資料夾，點 **Add file → Upload files**
+4. 按 **Commit changes**，在彈出視窗：
+   - 說明欄寫清楚改了什麼，例如「第3週戰報」或「普力獅新增隊員 阿凱」
+   - 選 **Create a new branch for this commit and start a pull request**
+5. 按 **Propose changes** → **Create pull request**
+6. 上傳圖片：進到資料夾，點 **Add file → Upload files**，同樣選「建立新分支並開 PR」
 
 ### 方法 B：在自己電腦上改
+
+第一次先下載：
 
 ```bash
 git clone https://github.com/Fangwentsai/ttdarts.git
 ```
 
+每次修改前，先切回 main 拿最新版，再開一個新分支（名稱自己取，例如 `news-week3`）：
+
 ```bash
-cd ttdarts
+git checkout main
 ```
 
 ```bash
 git pull
+```
+
+```bash
+git checkout -b news-week3
 ```
 
 修改完成後：
@@ -100,20 +114,24 @@ git commit -m "第3週戰報"
 ```
 
 ```bash
-git push
+git push -u origin news-week3
 ```
 
-- 每次開始修改前，先 `git pull` 拿到最新版本。
+push 完，終端機會出現一個連結，打開它按 **Create pull request** 就送審了。
+
 - `git add` 只加你改過的檔案，不要用 `git add .` 一次全加。
 - commit 說明請用中文，簡短寫清楚改了什麼。
+- 一個 PR 只做一件事（例如一篇戰報），方便審核。
 
 ---
 
 ## 5. 修改後多久會上線
 
-push 到 GitHub 之後，由管理者發佈到網站上。
-如果比較急，請在群組通知管理者。
+1. 你開 PR
+2. 管理者審核；有問題會在 PR 底下留言，照留言修改後再 commit 到同一個分支即可
+3. 審核通過、合併後，由管理者發佈到網站
 
+如果比較急，請在群組通知管理者。
 上線後如果看不到更新，請用無痕視窗打開，或按 Ctrl+Shift+R（Mac 為 Cmd+Shift+R）強制重新整理。
 
 ---

@@ -16,5 +16,18 @@
       "source": "/game_result/:season(season\\d+)/:game([gG]\\d+).html",
       "destination": "/game_result/:season/match.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.ttdarts.com"
+        }
+      ],
+      "destination": "https://ttdarts.com/:path*",
+      "permanent": true
+    }
   ]
 }

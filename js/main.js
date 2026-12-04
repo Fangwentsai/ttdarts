@@ -1304,8 +1304,11 @@ function renderAwardBoard(people, classOf, ranked, esc) {
 
     panels.innerHTML = AWARD_GROUPS.map((g, i) => {
         const pool = g.key === 'S' ? people : people.filter(r => classOf[r[0] + '|' + r[1]] === g.key);
-        const blocks = g.awards.map(a => `<div class="award-block"><div class="award-title">${esc(a.name)}${a.note ? `<small>${esc(a.note)}</small>` : ''}</div>${tableHtml(a, pool)}</div>`).join('');
-        return `<div class="award-panel" data-group="${g.key}"${i ? ' hidden' : ''}>${blocks}</div>`;
+        // 第二層：一次只顯示一個獎
+        const subtabs = g.awards.map((a, j) =>
+            `<button type="button" class="award-subtab${j ? '' : ' active'}" data-idx="${j}">${esc(a.name)}</button>`).join('');
+        const blocks = g.awards.map((a, j) => `<div class="award-block" data-idx="${j}"${j ? ' hidden' : ''}>${a.note ? `<div class="award-title"><small>${esc(a.note)}</small></div>` : ''}${tableHtml(a, pool)}</div>`).join('');
+        return `<div class="award-panel" data-group="${g.key}"${i ? ' hidden' : ''}><div class="award-subtabs">${subtabs}</div>${blocks}</div>`;
     }).join('') + '<p class="award-note">分組依報名等級：A 組 14 以上、B 組 8～13、C 組 7 以下。季末須出賽 40 局以上才列入得獎。</p>';
 
     tabs.innerHTML = AWARD_GROUPS.map((g, i) =>
@@ -1314,6 +1317,13 @@ function renderAwardBoard(people, classOf, ranked, esc) {
         tabs.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
         panels.querySelectorAll('.award-panel').forEach(p => { p.hidden = p.dataset.group !== btn.dataset.group; });
     }));
+    panels.querySelectorAll('.award-panel').forEach(panel => {
+        const subs = panel.querySelectorAll('.award-subtab');
+        subs.forEach(btn => btn.addEventListener('click', () => {
+            subs.forEach(b => b.classList.toggle('active', b === btn));
+            panel.querySelectorAll('.award-block').forEach(b => { b.hidden = b.dataset.idx !== btn.dataset.idx; });
+        }));
+    });
 }
 
 // 載入rule頁面數據

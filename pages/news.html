@@ -65,10 +65,10 @@
     </script>
 
     <!-- 預載入關鍵 CSS 以改善 LCP -->
-    <link rel="preload" href="styles/news.css?v=20261204" as="style"
+    <link rel="preload" href="styles/news.css?v=20261204b" as="style"
         onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
-        <link rel="stylesheet" href="styles/news.css?v=20261204">
+        <link rel="stylesheet" href="styles/news.css?v=20261204b">
     </noscript>
 
     <!-- CSS 載入 polyfill -->
@@ -241,6 +241,10 @@
         .award-board .award-block { margin-bottom: 12px; }
         .award-board .award-title { font-size: 14px; font-weight: 700; margin: 8px 0 4px; }
         .award-board .award-title small { font-weight: 400; color: #888; margin-left: 4px; }
+        .award-board .award-block[hidden] { display: none; }
+        .award-board .award-subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+        .award-board .award-subtab { font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid #149e96; background: #fff; color: #149e96; cursor: pointer; }
+        .award-board .award-subtab.active { background: #e6f6f5; font-weight: 700; }
         .award-board .award-note { font-size: 12px; color: #888; margin: 6px 0 0; }
 
         /* 個人榜不分組，但標出該隊屬於哪一組，方便對照 */

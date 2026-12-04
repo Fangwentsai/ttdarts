@@ -1482,8 +1482,10 @@ function initializePersonalRankings(rankings) {
         if (!table || !tableBody) return;
         tableBody.innerHTML = rankings.map((r, i) => rowHtml(r, i)).join('');
         const ths = [...table.querySelectorAll('thead th')];
-        const widths = ths.map(th => Math.ceil(th.getBoundingClientRect().width));
-        ths.forEach((th, k) => { const w = widths[k] + 'px'; th.style.width = w; th.style.minWidth = w; th.style.maxWidth = w; });
+        // 前三欄（排名／隊伍／組別）寬度由 CSS 固定，凍結位置靠它對齊，不量
+        const fixed = [38, 78, 40];
+        const widths = ths.map((th, k) => k < 3 ? fixed[k] : Math.ceil(th.getBoundingClientRect().width));
+        ths.forEach((th, k) => { if (k < 3) return; const w = widths[k] + 'px'; th.style.width = w; th.style.minWidth = w; th.style.maxWidth = w; });
         table.style.tableLayout = 'fixed';
         table.style.width = widths.reduce((x, y) => x + y, 0) + 'px';
     }

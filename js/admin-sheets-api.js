@@ -114,14 +114,14 @@ async function loadGames() {
  * 避免隊長誤選到不會送出成績的假場次。要重新開放把下面的旗標改成 true 即可，
  * 相關的隊伍選擇器與送出攔截都還留著。
  */
-const WARMUP_TEST_ENABLED = false;
+const WARMUP_TEST_ENABLED = true;
 const WARMUP_TEST_GAME_ID = 'warmup-test';
 
 function appendWarmupTestOption(select) {
     if (!WARMUP_TEST_ENABLED) return;
     const option = document.createElement('option');
     option.value = WARMUP_TEST_GAME_ID;
-    option.textContent = '🔧 熱身賽測試（自選隊伍，不會送出成績）';
+    option.textContent = '🔧 測試比賽（自選兩隊，試拍照辨識，不會送出成績）';
     select.appendChild(option);
 }
 

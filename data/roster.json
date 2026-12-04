@@ -222,7 +222,8 @@
             }
           },
           "level": 10,
-          "class": "B"
+          "class": "B",
+          "gender": "F"
         },
         {
           "nick_raw": "小楊哥",
@@ -341,7 +342,8 @@
             }
           },
           "level": 5,
-          "class": "C"
+          "class": "C",
+          "gender": "F"
         },
         {
           "nick_raw": "阿德",
@@ -995,7 +997,8 @@
             }
           },
           "level": 5,
-          "class": "C"
+          "class": "C",
+          "gender": "F"
         },
         {
           "nick_raw": "Buzz",
@@ -1144,7 +1147,8 @@
           "phoenixName": "許靖彤",
           "phoenix": {},
           "level": 12,
-          "class": "B"
+          "class": "B",
+          "gender": "F"
         }
       ]
     },
@@ -1655,7 +1659,8 @@
             }
           },
           "level": 10,
-          "class": "B"
+          "class": "B",
+          "gender": "F"
         },
         {
           "nick_raw": "胤樺",
@@ -2306,7 +2311,8 @@
             }
           },
           "level": 10,
-          "class": "B"
+          "class": "B",
+          "gender": "F"
         },
         {
           "nick_raw": "副隊長 J麵",
@@ -2484,7 +2490,8 @@
             }
           },
           "level": 7,
-          "class": "C"
+          "class": "C",
+          "gender": "F"
         },
         {
           "nick_raw": "胖胖",
@@ -2893,7 +2900,8 @@
             }
           },
           "level": 7,
-          "class": "C"
+          "class": "C",
+          "gender": "F"
         },
         {
           "nick_raw": "吉米",
@@ -3333,7 +3341,8 @@
             }
           },
           "level": 10,
-          "class": "B"
+          "class": "B",
+          "gender": "F"
         },
         {
           "nick_raw": "凱凱",
@@ -3953,7 +3962,8 @@
             }
           },
           "level": 6,
-          "class": "C"
+          "class": "C",
+          "gender": "F"
         },
         {
           "nick_raw": "Andy",
@@ -4015,7 +4025,8 @@
             }
           },
           "level": 11,
-          "class": "B"
+          "class": "B",
+          "gender": "F"
         }
       ]
     },
@@ -4141,7 +4152,8 @@
           "phoenixName": "謝小玲",
           "phoenix": {},
           "level": 9,
-          "class": "B"
+          "class": "B",
+          "gender": "F"
         },
         {
           "nick_raw": "浩然",
@@ -4163,7 +4175,8 @@
           "phoenixName": "劉佳瑀",
           "phoenix": {},
           "level": 6,
-          "class": "C"
+          "class": "C",
+          "gender": "F"
         },
         {
           "nick_raw": "阿邦",
@@ -4235,7 +4248,8 @@
           "phoenixName": "郭亭君",
           "phoenix": {},
           "level": 5,
-          "class": "C"
+          "class": "C",
+          "gender": "F"
         }
       ]
     },
@@ -4565,7 +4579,8 @@
             }
           },
           "level": 5,
-          "class": "C"
+          "class": "C",
+          "gender": "F"
         },
         {
           "nick_raw": "Chloe",
@@ -4634,7 +4649,8 @@
             }
           },
           "level": 6,
-          "class": "C"
+          "class": "C",
+          "gender": "F"
         },
         {
           "nick_raw": "曉怡",
@@ -4645,7 +4661,8 @@
           "phoenixName": "潘佳怡",
           "phoenix": {},
           "level": 5,
-          "class": "C"
+          "class": "C",
+          "gender": "F"
         },
         {
           "nick_raw": "潾",
@@ -5165,7 +5182,8 @@
             }
           },
           "level": 7,
-          "class": "C"
+          "class": "C",
+          "gender": "F"
         },
         {
           "nick_raw": "貝兒",
@@ -5272,7 +5290,8 @@
             }
           },
           "level": 5,
-          "class": "C"
+          "class": "C",
+          "gender": "F"
         },
         {
           "nick_raw": "阿賢",
@@ -5593,7 +5612,8 @@
             }
           },
           "level": 9,
-          "class": "B"
+          "class": "B",
+          "gender": "F"
         },
         {
           "nick_raw": "JAMIE",
@@ -6061,7 +6081,8 @@
           "card": "SKY",
           "rating": 9.99,
           "level": 9,
-          "class": "B"
+          "class": "B",
+          "gender": "F"
         },
         {
           "nick_raw": "海綿",
@@ -6756,7 +6777,8 @@
             }
           },
           "level": 6,
-          "class": "C"
+          "class": "C",
+          "gender": "F"
         },
         {
           "nick_raw": "小白",
@@ -6970,7 +6992,8 @@
             }
           },
           "level": 8,
-          "class": "B"
+          "class": "B",
+          "gender": "F"
         },
         {
           "nick_raw": "老孫",
@@ -7438,7 +7461,8 @@
           "card": "ni塔麻麻ㄉ",
           "rating": 5.24,
           "level": 5,
-          "class": "C"
+          "class": "C",
+          "gender": "F"
         },
         {
           "nick_raw": "浩",
@@ -7701,7 +7725,8 @@
             }
           },
           "level": 5,
-          "class": "C"
+          "class": "C",
+          "gender": "F"
         },
         {
           "nick_raw": "小范",

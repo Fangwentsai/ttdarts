@@ -1251,7 +1251,7 @@ const AWARD_GROUPS = [
         { name: '總勝場王', col: 6, unit: '勝' }] },
     { key: 'S', label: '特殊獎', awards: [
         { name: '三黑獎', col: 12, unit: '次' },
-        { name: 'TOP LADY 獎', pending: '女生選手名單整理中' }] }
+        { name: 'TOP LADY 獎', lady: true, minPlayed: 40 }] }
 ];
 const AWARD_TOP_N = 5;
 
@@ -1288,7 +1288,7 @@ async function loadNewsRankings() {
         // 隊伍|暱稱 → A/B/C
         const classOf = {};
         Object.entries(roster.teams || {}).forEach(([team, v]) =>
-            (v.players || []).forEach(p => { classOf[team + '|' + p.nick] = p.class; }));
+            (v.players || []).forEach(p => { classOf[team + '|' + p.nick] = p.class; if (p.gender === 'F') classOf[team + '|' + p.nick + '|F'] = true; }));
 
         renderAwardBoard(people.filter(r => r[1]), classOf, ranked, esc);
         if (typeof linkifyRankingTables === 'function') linkifyRankingTables();
@@ -1304,6 +1304,16 @@ function renderAwardBoard(people, classOf, ranked, esc) {
 
     const tableHtml = (award, pool) => {
         if (award.pending) return `<p class="award-note">${esc(award.pending)}</p>`;
+        if (award.lady) {
+            // 勝率 ＝ 總勝場 ÷ 出賽局數，女生選手且出賽達門檻
+            const list = ranked(pool.filter(r => classOf[r[0] + '|' + r[1] + '|F'] && Number(r[8]) >= award.minPlayed)
+                .map(r => ({ team: r[0], name: r[1], n: Math.round(Number(r[6]) / Number(r[8]) * 1000) / 10 }))
+                .sort((a, b) => b.n - a.n), 'n').filter(x => x.rank <= AWARD_TOP_N);
+            const rows = list.length
+                ? list.map(x => `<tr><td>${x.rank}</td><td>${esc(x.team)}</td><td>${esc(x.name)}</td><td>${x.n}%</td></tr>`).join('')
+                : '<tr><td colspan="4">尚無紀錄</td></tr>';
+            return `<table class="ranking-table"><tr><th>排名</th><th>隊名</th><th>姓名</th><th>勝率</th></tr>${rows}</table>`;
+        }
         const list = ranked(pool.filter(r => Number(r[award.col]) > 0)
             .map(r => ({ team: r[0], name: r[1], n: Number(r[award.col]) }))
             .sort((a, b) => b.n - a.n), 'n').filter(x => x.rank <= AWARD_TOP_N);

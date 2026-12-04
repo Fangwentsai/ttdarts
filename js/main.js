@@ -1240,7 +1240,7 @@ const AWARD_GROUPS = [
         { name: '總勝場王', col: 6, unit: '勝' }] },
     { key: 'S', label: '特殊獎', awards: [
         { name: '三黑獎', note: '全體選手', col: 12, unit: '次' },
-        { name: 'TOP LADY 獎', note: '女生選手勝率，需出賽 40 局', pending: '女生選手名單整理中' }] }
+        { name: 'TOP LADY 獎', pending: '女生選手名單整理中' }] }
 ];
 const AWARD_TOP_N = 5;
 

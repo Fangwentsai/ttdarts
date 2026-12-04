@@ -1416,6 +1416,15 @@ async function loadRankData(page) {
             bed: parseFloat(row[11]) || 0
         }));
 
+        // 依 roster.json 標上 A/B/C 組別
+        try {
+            const roster = await fetch('/data/roster.json').then(r => r.json());
+            const classOf = {};
+            Object.entries(roster.teams || {}).forEach(([team, v]) =>
+                (v.players || []).forEach(p => { classOf[team + '|' + p.nick] = p.class; }));
+            personalRankings.forEach(r => { r.group = classOf[r.team + '|' + r.name] || ''; });
+        } catch (e) { personalRankings.forEach(r => { r.group = ''; }); }
+
         // 初始化個人排名相關功能
         initializePersonalRankings(personalRankings);
 
@@ -1450,6 +1459,7 @@ function initializePersonalRankings(rankings) {
             <tr>
                 <td>${start + index + 1}</td>
                 <td>${row.team}</td>
+                <td>${row.group || ''}</td>
                 <td>${playerLinkHtml(row.name, row.team)}</td>
                 <td>${row.wins01}</td>
                 <td>${row.winsCR}</td>
@@ -1531,6 +1541,20 @@ function initializePersonalRankings(rankings) {
         teamFilter.innerHTML = '<option value="">所有隊伍</option>' +
             uniqueTeams.map(team => `<option value="${team}">${team}</option>`).join('');
 
+        let groupValue = '';
+        const groupBar = document.getElementById('groupFilter');
+        if (groupBar) {
+            groupBar.innerHTML = [['', '全部'], ['A', 'Group A'], ['B', 'Group B'], ['C', 'Group C']]
+                .map(([v, t]) => `<button type="button" data-group="${v}"${v ? '' : ' class="active"'}>${t}</button>`).join('');
+            groupBar.addEventListener('click', e => {
+                const b = e.target.closest('button[data-group]');
+                if (!b) return;
+                groupValue = b.dataset.group;
+                groupBar.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+                filterData();
+            });
+        }
+
         function filterData() {
             const teamValue = teamFilter.value;
             const nameValue = nameSearch.value.toLowerCase();
@@ -1538,7 +1562,8 @@ function initializePersonalRankings(rankings) {
             currentData = rankings.filter(row => {
                 const teamMatch = !teamValue || row.team === teamValue;
                 const nameMatch = !nameValue || row.name.toLowerCase().includes(nameValue);
-                return teamMatch && nameMatch;
+                const groupMatch = !groupValue || row.group === groupValue;
+                return teamMatch && nameMatch && groupMatch;
             });
 
             currentPage = 1;
@@ -1551,6 +1576,8 @@ function initializePersonalRankings(rankings) {
         resetButton.addEventListener('click', () => {
             teamFilter.value = '';
             nameSearch.value = '';
+            groupValue = '';
+            if (groupBar) groupBar.querySelectorAll('button').forEach(x => x.classList.toggle('active', !x.dataset.group));
             currentData = [...rankings];
             currentPage = 1;
             updatePersonalTable();

@@ -322,6 +322,7 @@ if (!CONFIG[currentSeason]) {
             tr.innerHTML = `
                 <td>${start + index + 1}</td>
                 <td>${row.team}</td>
+                <td>${row.group || ''}</td>
                 <td>${typeof playerLinkHtml === 'function' ? playerLinkHtml(row.name, row.team) : row.name}</td>
                 <td>${row.wins01}</td>
                 <td>${row.winsCR}</td>
@@ -458,6 +459,7 @@ if (!CONFIG[currentSeason]) {
             tr.innerHTML = `
                 <td>${start + index + 1}</td>
                 <td>${row.team}</td>
+                <td>${row.group || ''}</td>
                 <td>${typeof playerLinkHtml === 'function' ? playerLinkHtml(row.name, row.team) : row.name}</td>
                 <td>${row.wins01}</td>
                 <td>${row.winsCR}</td>

@@ -39,6 +39,10 @@
         console.log('設置 seasonOverride =', seasonOverride);
     </script>
     <style>
+        .group-filter { display: flex; gap: 6px; margin: 0 0 10px; }
+        .group-filter button { flex: 0 0 auto; min-width: 64px; font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 8px; border: 1px solid #149e96; background: #fff; color: #149e96; cursor: pointer; }
+        .group-filter button.active { background: #149e96; color: #fff; font-weight: 700; }
+
         /* 分組切換：沿用全站主色 #101a2c */
         .league-tabs { display: flex; gap: 8px; margin: 0 0 12px; }
         .league-tab {
@@ -90,12 +94,14 @@
             </div>
         </div>
 
+        <div class="group-filter" id="groupFilter"></div>
         <div class="rank-table-container">
             <table class="rank-table" id="personalTable">
                 <thead>
                     <tr class="header-row">
                         <th>排名</th>
                         <th class="sortable" data-column="team">隊伍</th>
+                        <th class="sortable" data-column="group">組別</th>
                         <th class="sortable" data-column="name">姓名</th>
                         <th class="sortable" data-column="wins01">01勝場</th>
                         <th class="sortable" data-column="winsCR">CR勝場</th>
@@ -123,7 +129,7 @@
     <!-- 確保路徑正確 -->
     <script src="../config/config.js"></script>
     <script src="../js/player-link.js"></script>
-    <script src="../js/rank.js?v=20261204"></script>
+    <script src="../js/rank.js?v=20261204b"></script>
     
     <!-- 延遲載入 GTM - 終極性能優化 -->
     <script>

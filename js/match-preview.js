@@ -51,7 +51,7 @@
         link.id = 'match-preview-css';
         link.rel = 'stylesheet';
         const isInPages = window.location.pathname.includes('/pages/');
-        link.href = isInPages ? '../styles/match-preview.css' : 'styles/match-preview.css';
+        link.href = isInPages ? '../styles/match-preview.css?v=20261204' : 'styles/match-preview.css?v=20261204';
         document.head.appendChild(link);
     }
 

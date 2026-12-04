@@ -26,7 +26,7 @@
     background: #fff;
     border-radius: 12px;
     width: 100%;
-    max-width: 860px;
+    max-width: 520px;
     max-height: 85vh;
     overflow-y: auto;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
@@ -330,7 +330,7 @@ tr.mp-frozen::after {
 /* ========== Responsive ========== */
 @media (max-width: 600px) {
     .match-preview-overlay {
-        padding: 8px;
+        padding: 24px 22px;
     }
 
     .mp-header {

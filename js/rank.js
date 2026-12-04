@@ -323,10 +323,9 @@ if (!CONFIG[currentSeason]) {
                 <td>${start + index + 1}</td>
                 <td>${row.team}</td>
                 <td>${typeof playerLinkHtml === 'function' ? playerLinkHtml(row.name, row.team) : row.name}</td>
-                <td>${row.rate01}%</td>
-                <td>${row.rateCR}%</td>
+                <td>${row.wins01}</td>
+                <td>${row.winsCR}</td>
                 <td>${row.totalWins}</td>
-                <td>${row.totalRate}%</td>
                 <td>${row.tb}</td>
                 <td>${row.hat}</td>
                 <td>${row.wh}</td>
@@ -460,10 +459,9 @@ if (!CONFIG[currentSeason]) {
                 <td>${start + index + 1}</td>
                 <td>${row.team}</td>
                 <td>${typeof playerLinkHtml === 'function' ? playerLinkHtml(row.name, row.team) : row.name}</td>
-                <td>${row.rate01}%</td>
-                <td>${row.rateCR}%</td>
+                <td>${row.wins01}</td>
+                <td>${row.winsCR}</td>
                 <td>${row.totalWins}</td>
-                <td>${row.totalRate}%</td>
                 <td>${row.tb}</td>
                 <td>${row.hat}</td>
                 <td>${row.wh}</td>

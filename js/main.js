@@ -1387,10 +1387,9 @@ function initializePersonalRankings(rankings) {
                 <td>${start + index + 1}</td>
                 <td>${row.team}</td>
                 <td>${playerLinkHtml(row.name, row.team)}</td>
-                <td>${row.rate01}%</td>
-                <td>${row.rateCR}%</td>
+                <td>${row.wins01}</td>
+                <td>${row.winsCR}</td>
                 <td>${row.totalWins}</td>
-                <td>${row.totalRate}%</td>
                 <td>${row.tb}</td>
                 <td>${row.hat}</td>
                 <td>${row.wh}</td>

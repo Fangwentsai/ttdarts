@@ -380,6 +380,17 @@ function setupHamburgerMenu() {
             }
         });
 
+        // 點側邊欄以外任何地方都關閉
+        document.addEventListener('click', e => {
+            if (!sidebar.classList.contains('active')) return;
+            if (sidebar.contains(e.target) || hamburger.contains(e.target)) return;
+            hamburger.classList.remove('active');
+            sidebar.classList.remove('active');
+            if (overlay) overlay.classList.remove('active');
+            document.body.classList.remove('menu-open');
+            closeAllSubmenus();
+        });
+
         // 點擊遮罩層時關閉側邊欄
         if (overlay) {
             overlay.addEventListener('click', () => {

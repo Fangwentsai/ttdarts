@@ -103,18 +103,25 @@ function edgeDark(img, x, y, len, vertical) {
 /**
  * 一組左右兩個長條中，哪一條有筆跡。左＝主隊、右＝客隊是版面固定規則。
  *
- * 條通分紙只要求「勝方在長條內畫一筆」，一筆橫線大約只佔長條內部 8~20%，
- * 所以門檻比舊分紙（螺旋塗滿 40~60%）低很多；空白長條的雜訊約 0~3%。
- * 判斷看兩條的相對差距：有筆跡的那條要明顯比另一條多，否則交人工確認。
+ * 條通分紙只要求「勝方在長條內畫一筆」，一筆橫線大約只佔長條內部 8~20%；
+ * 空白長條的雜訊約 0~3%。
+ *
+ * 判斷規則（2026/12/04 依隊長會議意見調整）：
+ *   - 其中一邊「完全空白」（≤ BLANK_MAX）時，另一邊只要有一點筆跡就算勝，
+ *     門檻從 5% 下修到 MIN_INK_WHEN_BLANK，連很淡、很短的一筆也讀得到。
+ *   - 兩邊都有墨跡（畫錯又塗改、汙損、筆畫跨格）一律 unclear，交給人工判斷，
+ *     不再用「另一邊比較少」去猜。
  */
-const MIN_INK = 0.05;      // 至少要有這麼多墨跡才算有畫
-const MAX_OTHER_RATIO = 0.45; // 另一條的墨跡不能超過這條的 45%
+const BLANK_MAX = 0.03;           // 低於這個比例視為完全空白（空白長條的雜訊上限）
+const MIN_INK_WHEN_BLANK = 0.035; // 對面全空白時，有畫的這邊至少要這麼多
+const MIN_GAP = 0.02;             // 兩邊至少要差這麼多，避免兩邊都貼著雜訊上限
 
 function decidePair(covLeft, covRight) {
     const hi = Math.max(covLeft, covRight), lo = Math.min(covLeft, covRight);
-    if (hi < MIN_INK || lo > hi * MAX_OTHER_RATIO) {
-        return { value: 'unclear', confidence: 0 };
-    }
+    // 兩邊都有墨跡 → 畫錯或汙損，交人工
+    if (lo > BLANK_MAX) return { value: 'unclear', confidence: 0, reason: 'both-inked' };
+    // 兩邊都幾乎空白 → 沒畫
+    if (hi < MIN_INK_WHEN_BLANK || hi - lo < MIN_GAP) return { value: 'unclear', confidence: 0, reason: 'no-ink' };
     const confidence = Math.round(Math.min(100, 50 + (hi - lo) * 400));
     return { value: covLeft > covRight ? 'home' : 'away', confidence };
 }

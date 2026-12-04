@@ -312,7 +312,7 @@
             const missingAway = (s.awayPlayers || []).filter(p => !p.name);
             if (missingHome.length) missDetails.push(`SET${s.set} 主隊選手筆跡不清晰或無對應名冊`);
             if (missingAway.length) missDetails.push(`SET${s.set} 客隊選手筆跡不清晰或無對應名冊`);
-            if (s.winner && s.winner.value === 'unclear') missDetails.push(`SET${s.set} 勝負長條看不出是哪一邊`);
+            if (s.winner && s.winner.value === 'unclear') missDetails.push(s.winner.reason === 'both-inked' ? `SET${s.set} 兩邊長條都有筆跡（可能畫錯或汙損），請人工確認勝負` : `SET${s.set} 勝負長條看不出是哪一邊`);
         }
 
         // 收集實際辨識出的名單外手寫暱稱（未對應到名冊者）

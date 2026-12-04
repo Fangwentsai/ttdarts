@@ -65,10 +65,10 @@
     </script>
 
     <!-- 預載入關鍵 CSS 以改善 LCP -->
-    <link rel="preload" href="styles/news.css?v=20261127b" as="style"
+    <link rel="preload" href="styles/news.css?v=20261204" as="style"
         onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
-        <link rel="stylesheet" href="styles/news.css?v=20261127b">
+        <link rel="stylesheet" href="styles/news.css?v=20261204">
     </noscript>
 
     <!-- CSS 載入 polyfill -->
@@ -235,6 +235,13 @@
         }
 
         .ranking-table[hidden] { display: none; }
+
+        /* 個人獎項排行 */
+        .award-board .award-panel[hidden] { display: none; }
+        .award-board .award-block { margin-bottom: 12px; }
+        .award-board .award-title { font-size: 14px; font-weight: 700; margin: 8px 0 4px; }
+        .award-board .award-title small { font-weight: 400; color: #888; margin-left: 4px; }
+        .award-board .award-note { font-size: 12px; color: #888; margin: 6px 0 0; }
 
         /* 個人榜不分組，但標出該隊屬於哪一組，方便對照 */
         .league-badge {
@@ -909,25 +916,11 @@
                 </table>
             </div>
 
-            <div class="ranking-section">
-                <h2 class="section-title">Hat Trick Leader 🎯</h2>
-                <table class="ranking-table">
-                    <tr><th>排名</th><th>隊名</th><th>姓名</th><th>次數</th></tr>
-                </table>
-            </div>
-
-            <div class="ranking-section">
-                <h2 class="section-title">White Horses Leader 🐎</h2>
-                <table class="ranking-table">
-                    <tr><th>排名</th><th>隊名</th><th>姓名</th><th>次數</th></tr>
-                </table>
-            </div>
-
-            <div class="ranking-section">
-                <h2 class="section-title">3 In The Bed Leader 🛏️</h2>
-                <table class="ranking-table">
-                    <tr><th>排名</th><th>隊名</th><th>姓名</th><th>次數</th></tr>
-                </table>
+            <!-- 個人獎項排行：依報名等級分 Group A/B/C，內容由 main.js loadNewsRankings() 產生 -->
+            <div class="ranking-section award-board" id="awardBoard">
+                <h2 class="section-title">個人獎項排行 🏅</h2>
+                <div class="league-tabs" id="awardTabs"></div>
+                <div id="awardPanels"><p class="award-note">數據加載中…</p></div>
             </div>
         </div>
         </div>

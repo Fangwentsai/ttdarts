@@ -1222,11 +1222,31 @@ async function loadNewsData() {
     }
 }
 
-// ===== 首頁排行榜：團隊總積分 + Hat Trick / White Horses / 3 In The Bed Leader =====
-// 團隊讀 schedule!O:V（P 隊名、V 總積分），個人三黑讀 personal!A:M（J HAT、K 白馬、L 床）
+// ===== 首頁排行榜：團隊總積分 + 個人獎項（Group A/B/C、特殊獎）=====
+// 團隊讀 schedule!O:V（P 隊名、V 總積分）。
+// 個人讀 personal!A:M：C 01勝場、E CR勝場、G 總勝場、I 出賽局數、J HAT、K 白馬、L 床、M 三黑。
+// 分組依 data/roster.json 的 class（報名等級取整數：A ≥14、B 8~13、C ≤7）。
+const AWARD_GROUPS = [
+    { key: 'A', label: 'Group A', awards: [
+        { name: 'CR 勝場王', col: 4, unit: '勝' },
+        { name: '白馬王', col: 10, unit: '次' }] },
+    { key: 'B', label: 'Group B', awards: [
+        { name: 'MVP', note: '出賽局數最多', col: 8, unit: '局' },
+        { name: '帽子王', col: 9, unit: '次' },
+        { name: '床王', col: 11, unit: '次' }] },
+    { key: 'C', label: 'Group C', awards: [
+        { name: 'MVP', note: '出賽局數最多', col: 8, unit: '局' },
+        { name: '01 勝場王', col: 2, unit: '勝' },
+        { name: '總勝場王', col: 6, unit: '勝' }] },
+    { key: 'S', label: '特殊獎', awards: [
+        { name: '三黑獎', note: '全體選手', col: 12, unit: '次' },
+        { name: 'TOP LADY 獎', note: '女生選手勝率，需出賽 40 局', pending: '女生選手名單整理中' }] }
+];
+const AWARD_TOP_N = 5;
+
 async function loadNewsRankings() {
-    const tables = document.querySelectorAll('.rankings table.ranking-table');
-    if (tables.length < 4) return;
+    const teamTable = document.querySelector('.rankings table.ranking-table');
+    if (!teamTable) return;
     const cfg = CONFIG[`SEASON${CURRENT_SEASON}`];
     const get = r => fetch(`https://sheets.googleapis.com/v4/spreadsheets/${cfg.SHEET_ID}/values/${r}?key=${cfg.API_KEY}`)
         .then(res => res.json()).then(d => (d.values || []).slice(1));
@@ -1245,21 +1265,55 @@ async function loadNewsRankings() {
         return list.map((x, i) => { if (x[key] !== prev) { rank = i + 1; prev = x[key]; } return { ...x, rank }; });
     };
     try {
-        const [teams, people] = await Promise.all([get('schedule!O:V'), get('personal!A:M')]);
+        const [teams, people, roster] = await Promise.all([
+            get('schedule!O:V'), get('personal!A:M'),
+            fetch('/data/roster.json').then(r => r.json()).catch(() => ({ teams: {} }))
+        ]);
         const t = ranked(teams.filter(r => r[1]).map(r => ({ team: r[1], total: Number(r[7]) || 0 }))
             .sort((a, b) => b.total - a.total), 'total');
-        fill(tables[0], t.map(x => [x.rank, x.team, x.total]), 3);
-        [...tables[0].rows].slice(1).forEach(tr => tr.cells[1] && teamLinkify(tr.cells[1]));
-        [9, 10, 11].forEach((col, k) => {
-            const list = ranked(people.filter(r => r[1] && Number(r[col]) > 0)
-                .map(r => ({ team: r[0], name: r[1], n: Number(r[col]) }))
-                .sort((a, b) => b.n - a.n), 'n').filter(x => x.rank <= 5);
-            fill(tables[k + 1], list.map(x => [x.rank, x.team, x.name, x.n]), 4);
-        });
+        fill(teamTable, t.map(x => [x.rank, x.team, x.total]), 3);
+        [...teamTable.rows].slice(1).forEach(tr => tr.cells[1] && teamLinkify(tr.cells[1]));
+
+        // 隊伍|暱稱 → A/B/C
+        const classOf = {};
+        Object.entries(roster.teams || {}).forEach(([team, v]) =>
+            (v.players || []).forEach(p => { classOf[team + '|' + p.nick] = p.class; }));
+
+        renderAwardBoard(people.filter(r => r[1]), classOf, ranked, esc);
         if (typeof linkifyRankingTables === 'function') linkifyRankingTables();
     } catch (e) {
         console.error('首頁排行榜載入失敗', e);
     }
+}
+
+function renderAwardBoard(people, classOf, ranked, esc) {
+    const tabs = document.getElementById('awardTabs');
+    const panels = document.getElementById('awardPanels');
+    if (!tabs || !panels) return;
+
+    const tableHtml = (award, pool) => {
+        if (award.pending) return `<p class="award-note">${esc(award.pending)}</p>`;
+        const list = ranked(pool.filter(r => Number(r[award.col]) > 0)
+            .map(r => ({ team: r[0], name: r[1], n: Number(r[award.col]) }))
+            .sort((a, b) => b.n - a.n), 'n').filter(x => x.rank <= AWARD_TOP_N);
+        const rows = list.length
+            ? list.map(x => `<tr><td>${x.rank}</td><td>${esc(x.team)}</td><td>${esc(x.name)}</td><td>${x.n}</td></tr>`).join('')
+            : '<tr><td colspan="4">尚無紀錄</td></tr>';
+        return `<table class="ranking-table"><tr><th>排名</th><th>隊名</th><th>姓名</th><th>${award.unit === '局' ? '局數' : award.unit === '勝' ? '勝場' : '次數'}</th></tr>${rows}</table>`;
+    };
+
+    panels.innerHTML = AWARD_GROUPS.map((g, i) => {
+        const pool = g.key === 'S' ? people : people.filter(r => classOf[r[0] + '|' + r[1]] === g.key);
+        const blocks = g.awards.map(a => `<div class="award-block"><div class="award-title">${esc(a.name)}${a.note ? `<small>${esc(a.note)}</small>` : ''}</div>${tableHtml(a, pool)}</div>`).join('');
+        return `<div class="award-panel" data-group="${g.key}"${i ? ' hidden' : ''}>${blocks}</div>`;
+    }).join('') + '<p class="award-note">分組依報名等級：A 組 14 以上、B 組 8～13、C 組 7 以下。季末須出賽 40 局以上才列入得獎。</p>';
+
+    tabs.innerHTML = AWARD_GROUPS.map((g, i) =>
+        `<button type="button" class="league-tab${i ? '' : ' active'}" data-group="${g.key}">${g.label}</button>`).join('');
+    tabs.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+        tabs.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+        panels.querySelectorAll('.award-panel').forEach(p => { p.hidden = p.dataset.group !== btn.dataset.group; });
+    }));
 }
 
 // 載入rule頁面數據

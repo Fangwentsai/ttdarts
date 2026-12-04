@@ -1231,15 +1231,15 @@ const AWARD_GROUPS = [
         { name: 'CR 勝場王', col: 4, unit: '勝' },
         { name: '白馬王', col: 10, unit: '次' }] },
     { key: 'B', label: 'Group B', awards: [
-        { name: 'MVP', note: '出賽局數最多', col: 8, unit: '局' },
+        { name: 'MVP', col: 8, unit: '局' },
         { name: '帽子王', col: 9, unit: '次' },
         { name: '床王', col: 11, unit: '次' }] },
     { key: 'C', label: 'Group C', awards: [
-        { name: 'MVP', note: '出賽局數最多', col: 8, unit: '局' },
+        { name: 'MVP', col: 8, unit: '局' },
         { name: '01 勝場王', col: 2, unit: '勝' },
         { name: '總勝場王', col: 6, unit: '勝' }] },
     { key: 'S', label: '特殊獎', awards: [
-        { name: '三黑獎', note: '全體選手', col: 12, unit: '次' },
+        { name: '三黑獎', col: 12, unit: '次' },
         { name: 'TOP LADY 獎', pending: '女生選手名單整理中' }] }
 ];
 const AWARD_TOP_N = 5;

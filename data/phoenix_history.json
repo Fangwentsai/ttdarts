@@ -7795,6 +7795,56 @@
      }
     ]
    }
+  },
+  "老地方棒棒|鋼桑": {
+   "nick": "鋼桑",
+   "realName": "陳勁綱",
+   "phoenixName": "陳勁綱",
+   "team": "老地方棒棒",
+   "seasons": {
+    "12": [
+     {
+      "team": "普天同慶",
+      "rank": 42,
+      "rating": 13.38,
+      "ppd": 25.7,
+      "mpr": 2.58,
+      "sets": 21,
+      "setWin": 12,
+      "setLose": 9,
+      "setRatio": 57,
+      "hat": 3,
+      "bed": 0,
+      "wh": 0,
+      "ton80": 0,
+      "eye": 0,
+      "lowton": 38,
+      "highton": 1,
+      "shop": "玖杯(京華店)"
+     }
+    ],
+    "16": [
+     {
+      "team": "老地方",
+      "rank": 8,
+      "rating": 14.38,
+      "ppd": 26.53,
+      "mpr": 2.86,
+      "sets": 39,
+      "setWin": 24,
+      "setLose": 15,
+      "setRatio": 61,
+      "hat": 1,
+      "bed": 1,
+      "wh": 0,
+      "ton80": 1,
+      "eye": 0,
+      "lowton": 33,
+      "highton": 2,
+      "shop": "玖杯(京華店)"
+     }
+    ]
+   }
   }
  }
 }

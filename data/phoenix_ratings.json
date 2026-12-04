@@ -1033,6 +1033,15 @@
         "icon": "images/rating30/9.webp",
         "source": "registration",
         "realName": "張育銘"
+      },
+      "鋼桑": {
+        "card": "課後性輔導專員",
+        "webrate": 14.38,
+        "level": 14,
+        "icon": "images/rating30/14.webp",
+        "source": "registration",
+        "realName": "陳勁綱",
+        "webrateSource": "鳳凰第16屆條通聯盟"
       }
     }
   }

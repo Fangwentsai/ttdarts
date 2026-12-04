@@ -50,7 +50,8 @@
         <!-- 功能按鈕列 -->
         <div class="function-nav">
             <button class="fn-btn fn-btn-match active" id="btnMatchSection" onclick="showSection('match')">🎯 比賽登錄</button>
-            <button class="fn-btn fn-btn-add" id="btnAddPlayer" onclick="showSection('player')">➕ 新增隊員</button>
+            <!-- 第一屆不開放各隊自行新增隊員（要加人請聯絡管理者）；要恢復就把這行註解拿掉 -->
+            <!-- <button class="fn-btn fn-btn-add" id="btnAddPlayer" onclick="showSection('player')">➕ 新增隊員</button> -->
             <button class="fn-btn fn-btn-bind" id="btnBindCard" onclick="showSection('bind')">🎴 綁定卡片<br />(Beta)</button>
         </div>
 
@@ -350,10 +351,8 @@
         const btnMatch = document.getElementById('btnMatchSection');
         const btnAdd = document.getElementById('btnAddPlayer');
         const btnBind = document.getElementById('btnBindCard');
-        if (btnMatch && btnAdd) {
-            btnMatch.classList.toggle('active', section === 'match');
-            btnAdd.classList.toggle('active', section === 'player');
-        }
+        if (btnMatch) btnMatch.classList.toggle('active', section === 'match');
+        if (btnAdd) btnAdd.classList.toggle('active', section === 'player');
         if (btnBind) btnBind.classList.toggle('active', section === 'bind');
 
         // 綁定卡片：名單與索引都在 admin-bind-card.js 裡自己載入

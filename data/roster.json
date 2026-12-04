@@ -3985,6 +3985,37 @@
           },
           "level": 11,
           "class": "B"
+        },
+        {
+          "nick_raw": "Enfys",
+          "nick": "Enfys",
+          "realName": "張宇彤",
+          "card": "One9夭夭隊_Enfys彤",
+          "rating": 11.6,
+          "phoenixName": "張宇彤",
+          "phoenix": {
+            "s16": {
+              "team": "ONE9",
+              "rank": 65,
+              "rating": 9.29,
+              "ppd": 20.32,
+              "mpr": 2.01,
+              "sets": 9,
+              "setWin": 6,
+              "setLose": 3,
+              "setRatio": 66,
+              "hat": 1,
+              "bed": 0,
+              "wh": 0,
+              "ton80": 0,
+              "eye": 0,
+              "lowton": 4,
+              "highton": 0,
+              "shop": "ASH 灰燼餐酒館"
+            }
+          },
+          "level": 11,
+          "class": "B"
         }
       ]
     },

@@ -1455,18 +1455,10 @@ function initializePersonalRankings(rankings) {
         ascending: false
     };
 
-    // 更新個人排名表格
-    function updatePersonalTable() {
-        const start = (currentPage - 1) * rowsPerPage;
-        const end = start + rowsPerPage;
-        const pageData = currentData.slice(start, end);
-        const totalPages = Math.ceil(currentData.length / rowsPerPage);
 
-        // 更新表格內容
-        const tableBody = document.getElementById('personalTableBody');
-        if (!tableBody) return;
-
-        tableBody.innerHTML = pageData.map((row, index) => `
+    const rowHtml = (row, i) => {
+        const start = 0, index = i;
+        return `
             <tr>
                 <td>${start + index + 1}</td>
                 <td>${row.team}</td>
@@ -1480,7 +1472,34 @@ function initializePersonalRankings(rankings) {
                 <td>${row.wh}</td>
                 <td>${row.bed}</td>
             </tr>
-        `).join('');
+        `;
+    };
+
+    // 欄寬寫死：先把全部選手塞進表格量一次每欄最大寬度，之後每頁都套同一組寬度
+    function lockColumnWidths() {
+        const table = document.getElementById('personalTable');
+        const tableBody = document.getElementById('personalTableBody');
+        if (!table || !tableBody) return;
+        tableBody.innerHTML = rankings.map((r, i) => rowHtml(r, i)).join('');
+        const ths = [...table.querySelectorAll('thead th')];
+        const widths = ths.map(th => Math.ceil(th.getBoundingClientRect().width));
+        ths.forEach((th, k) => { const w = widths[k] + 'px'; th.style.width = w; th.style.minWidth = w; th.style.maxWidth = w; });
+        table.style.tableLayout = 'fixed';
+        table.style.width = widths.reduce((x, y) => x + y, 0) + 'px';
+    }
+
+    // 更新個人排名表格
+    function updatePersonalTable() {
+        const start = (currentPage - 1) * rowsPerPage;
+        const end = start + rowsPerPage;
+        const pageData = currentData.slice(start, end);
+        const totalPages = Math.ceil(currentData.length / rowsPerPage);
+
+        // 更新表格內容
+        const tableBody = document.getElementById('personalTableBody');
+        if (!tableBody) return;
+
+        tableBody.innerHTML = pageData.map((row, index) => rowHtml(row, start + index)).join('');
 
         // 更新分頁信息
         const pageInfo = document.getElementById('pageInfo');
@@ -1620,6 +1639,7 @@ function initializePersonalRankings(rankings) {
         }
     }
 
+    lockColumnWidths();
     // 初始化所有功能
     setupSorting();
     setupFilters();

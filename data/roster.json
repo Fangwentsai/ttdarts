@@ -113,7 +113,9 @@
               "highton": 0,
               "shop": "Dally Bar"
             }
-          }
+          },
+          "level": 13,
+          "class": "B"
         },
         {
           "nick_raw": "Vicky一姐",
@@ -218,7 +220,9 @@
               "highton": 0,
               "shop": "Dally Bar"
             }
-          }
+          },
+          "level": 10,
+          "class": "B"
         },
         {
           "nick_raw": "小楊哥",
@@ -285,7 +289,9 @@
               "highton": 0,
               "shop": "Dally Bar"
             }
-          }
+          },
+          "level": 11,
+          "class": "B"
         },
         {
           "nick_raw": "小J",
@@ -333,7 +339,9 @@
               "highton": 0,
               "shop": "Dally Bar"
             }
-          }
+          },
+          "level": 5,
+          "class": "C"
         },
         {
           "nick_raw": "阿德",
@@ -438,7 +446,9 @@
               "highton": 0,
               "shop": "Dally Bar"
             }
-          }
+          },
+          "level": 12,
+          "class": "B"
         },
         {
           "nick_raw": "咚咚",
@@ -486,7 +496,9 @@
               "highton": 0,
               "shop": "Dally Bar"
             }
-          }
+          },
+          "level": 7,
+          "class": "C"
         },
         {
           "nick_raw": "羽翼",
@@ -591,7 +603,9 @@
               "highton": 21,
               "shop": "中原客棧"
             }
-          }
+          },
+          "level": 19,
+          "class": "A"
         },
         {
           "nick_raw": "小杜",
@@ -696,7 +710,9 @@
               "highton": 3,
               "shop": "Dally Bar"
             }
-          }
+          },
+          "level": 14,
+          "class": "A"
         },
         {
           "nick_raw": "小黑",
@@ -801,7 +817,9 @@
               "highton": 0,
               "shop": "Phoenix Dart 21 北市東區旗艦21店"
             }
-          }
+          },
+          "level": 15,
+          "class": "A"
         },
         {
           "nick_raw": "貝爾",
@@ -887,7 +905,9 @@
               "highton": 1,
               "shop": "Dally Bar"
             }
-          }
+          },
+          "level": 12,
+          "class": "B"
         },
         {
           "nick_raw": "大玟",
@@ -973,7 +993,9 @@
               "highton": 0,
               "shop": "中原客棧"
             }
-          }
+          },
+          "level": 5,
+          "class": "C"
         },
         {
           "nick_raw": "Buzz",
@@ -1002,7 +1024,9 @@
               "highton": 0,
               "shop": "Dally Bar"
             }
-          }
+          },
+          "level": 4,
+          "class": "C"
         },
         {
           "nick_raw": "毛毛",
@@ -1107,7 +1131,9 @@
               "highton": 0,
               "shop": "Dally Bar"
             }
-          }
+          },
+          "level": 9,
+          "class": "B"
         },
         {
           "nick_raw": "彤彤",
@@ -1116,7 +1142,9 @@
           "rating": 12.24,
           "nick": "彤彤",
           "phoenixName": "許靖彤",
-          "phoenix": {}
+          "phoenix": {},
+          "level": 12,
+          "class": "B"
         }
       ]
     },
@@ -1232,7 +1260,9 @@
               "highton": 0,
               "shop": "Phoenix Dart 6 台中北區旗艦6店"
             }
-          }
+          },
+          "level": 13,
+          "class": "B"
         },
         {
           "nick_raw": "副隊長 喨場姐夫",
@@ -1338,7 +1368,9 @@
               "highton": 0,
               "shop": "喨場炭燒酒饌"
             }
-          }
+          },
+          "level": 9,
+          "class": "B"
         },
         {
           "nick_raw": "副隊長 Keven",
@@ -1444,7 +1476,9 @@
               "highton": 0,
               "shop": "喨場炭燒酒饌"
             }
-          }
+          },
+          "level": 14,
+          "class": "A"
         },
         {
           "nick_raw": "副隊長 灰",
@@ -1550,7 +1584,9 @@
               "highton": 1,
               "shop": "喨場炭燒酒饌"
             }
-          }
+          },
+          "level": 16,
+          "class": "A"
         },
         {
           "nick_raw": "kirin",
@@ -1617,7 +1653,9 @@
               "highton": 0,
               "shop": "喨場炭燒酒饌"
             }
-          }
+          },
+          "level": 10,
+          "class": "B"
         },
         {
           "nick_raw": "胤樺",
@@ -1646,7 +1684,9 @@
               "highton": 0,
               "shop": "喨場炭燒酒饌"
             }
-          }
+          },
+          "level": 8,
+          "class": "B"
         },
         {
           "nick_raw": "凱翔",
@@ -1751,7 +1791,9 @@
               "highton": 0,
               "shop": "喨場炭燒酒饌"
             }
-          }
+          },
+          "level": 17,
+          "class": "A"
         },
         {
           "nick_raw": "小羅",
@@ -1856,7 +1898,9 @@
               "highton": 0,
               "shop": "板樹體育館"
             }
-          }
+          },
+          "level": 11,
+          "class": "B"
         },
         {
           "nick_raw": "P2",
@@ -1904,7 +1948,9 @@
               "highton": 0,
               "shop": "好窩 Bar"
             }
-          }
+          },
+          "level": 12,
+          "class": "B"
         },
         {
           "nick_raw": "小碩",
@@ -1971,7 +2017,9 @@
               "highton": 0,
               "shop": "GG Bar"
             }
-          }
+          },
+          "level": 10,
+          "class": "B"
         },
         {
           "nick_raw": "阿湖",
@@ -2000,7 +2048,9 @@
               "highton": 0,
               "shop": "後站咖啡"
             }
-          }
+          },
+          "level": 12,
+          "class": "B"
         },
         {
           "nick_raw": "One",
@@ -2105,7 +2155,9 @@
               "highton": 0,
               "shop": "喨場炭燒酒饌"
             }
-          }
+          },
+          "level": 9,
+          "class": "B"
         },
         {
           "nick_raw": "嶽",
@@ -2134,7 +2186,9 @@
               "highton": 0,
               "shop": "酒寨"
             }
-          }
+          },
+          "level": 9,
+          "class": "B"
         }
       ]
     },
@@ -2250,7 +2304,9 @@
               "highton": 0,
               "shop": "喨場炭燒酒饌"
             }
-          }
+          },
+          "level": 10,
+          "class": "B"
         },
         {
           "nick_raw": "副隊長 J麵",
@@ -2318,7 +2374,9 @@
               "highton": 0,
               "shop": "喨場炭燒酒饌"
             }
-          }
+          },
+          "level": 11,
+          "class": "B"
         },
         {
           "nick_raw": "副隊長 Nancy",
@@ -2424,7 +2482,9 @@
               "highton": 0,
               "shop": "Phoenix Dart 21 北市東區旗艦21店"
             }
-          }
+          },
+          "level": 7,
+          "class": "C"
         },
         {
           "nick_raw": "胖胖",
@@ -2510,7 +2570,9 @@
               "highton": 0,
               "shop": "真性情 Bar"
             }
-          }
+          },
+          "level": 10,
+          "class": "B"
         },
         {
           "nick_raw": "丰",
@@ -2615,7 +2677,9 @@
               "highton": 0,
               "shop": "MIRAGE  Bar"
             }
-          }
+          },
+          "level": 12,
+          "class": "B"
         },
         {
           "nick_raw": "老馬",
@@ -2720,7 +2784,9 @@
               "highton": 0,
               "shop": "喨場炭燒酒饌"
             }
-          }
+          },
+          "level": 6,
+          "class": "C"
         },
         {
           "nick_raw": "白",
@@ -2825,7 +2891,9 @@
               "highton": 1,
               "shop": "喨場炭燒酒饌"
             }
-          }
+          },
+          "level": 7,
+          "class": "C"
         },
         {
           "nick_raw": "吉米",
@@ -2930,7 +2998,9 @@
               "highton": 0,
               "shop": "喨場炭燒酒饌"
             }
-          }
+          },
+          "level": 13,
+          "class": "B"
         },
         {
           "nick_raw": "姆哥",
@@ -2997,7 +3067,9 @@
               "highton": 0,
               "shop": "喨場炭燒酒饌"
             }
-          }
+          },
+          "level": 10,
+          "class": "B"
         },
         {
           "nick_raw": "詹",
@@ -3064,7 +3136,9 @@
               "highton": 0,
               "shop": "喨場炭燒酒饌"
             }
-          }
+          },
+          "level": 7,
+          "class": "C"
         },
         {
           "nick_raw": "鍋鍋",
@@ -3169,7 +3243,9 @@
               "highton": 5,
               "shop": "POISON燒烤吧"
             }
-          }
+          },
+          "level": 15,
+          "class": "A"
         },
         {
           "nick_raw": "妮可",
@@ -3255,7 +3331,9 @@
               "highton": 0,
               "shop": "熊燒酒肉"
             }
-          }
+          },
+          "level": 10,
+          "class": "B"
         },
         {
           "nick_raw": "凱凱",
@@ -3264,7 +3342,9 @@
           "rating": 12,
           "nick": "凱凱",
           "phoenixName": "林元凱",
-          "phoenix": {}
+          "phoenix": {},
+          "level": 12,
+          "class": "B"
         },
         {
           "nick_raw": "Grey",
@@ -3350,7 +3430,9 @@
               "highton": 0,
               "shop": "喨場炭燒酒饌"
             }
-          }
+          },
+          "level": 12,
+          "class": "B"
         },
         {
           "nick_raw": "小柯",
@@ -3417,7 +3499,9 @@
               "highton": 0,
               "shop": "喨場炭燒酒饌"
             }
-          }
+          },
+          "level": 8,
+          "class": "B"
         },
         {
           "nick_raw": "查理",
@@ -3484,7 +3568,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 11,
+          "class": "B"
         },
         {
           "nick_raw": "寶哥",
@@ -3589,7 +3675,9 @@
               "highton": 0,
               "shop": "Woosa Music Lounge"
             }
-          }
+          },
+          "level": 9,
+          "class": "B"
         }
       ]
     },
@@ -3628,7 +3716,9 @@
               "highton": 0,
               "shop": "ONE 9 BAR"
             }
-          }
+          },
+          "level": 7,
+          "class": "C"
         },
         {
           "nick_raw": "Will",
@@ -3657,7 +3747,9 @@
               "highton": 0,
               "shop": "ONE 9 BAR"
             }
-          }
+          },
+          "level": 11,
+          "class": "B"
         },
         {
           "nick_raw": "Heart",
@@ -3666,7 +3758,9 @@
           "rating": 9.11,
           "nick": "Heart",
           "phoenixName": "陳韋諺",
-          "phoenix": {}
+          "phoenix": {},
+          "level": 9,
+          "class": "B"
         },
         {
           "nick_raw": "Steve",
@@ -3695,7 +3789,9 @@
               "highton": 1,
               "shop": "ONE 9 BAR"
             }
-          }
+          },
+          "level": 9,
+          "class": "B"
         },
         {
           "nick_raw": "Kevin",
@@ -3724,7 +3820,9 @@
               "highton": 0,
               "shop": "ONE 9 BAR"
             }
-          }
+          },
+          "level": 9,
+          "class": "B"
         },
         {
           "nick_raw": "Eric",
@@ -3753,7 +3851,9 @@
               "highton": 0,
               "shop": "Sense Bar-Phoenix Dart 18新北板城旗艦18店"
             }
-          }
+          },
+          "level": 10,
+          "class": "B"
         },
         {
           "nick_raw": "Money",
@@ -3801,7 +3901,9 @@
               "highton": 0,
               "shop": "ONE 9 BAR"
             }
-          }
+          },
+          "level": 14,
+          "class": "A"
         },
         {
           "nick_raw": "Luna",
@@ -3849,7 +3951,9 @@
               "highton": 0,
               "shop": "Sixth Bar"
             }
-          }
+          },
+          "level": 6,
+          "class": "C"
         },
         {
           "nick_raw": "Andy",
@@ -3878,7 +3982,9 @@
               "highton": 1,
               "shop": "ONE 9 BAR"
             }
-          }
+          },
+          "level": 11,
+          "class": "B"
         }
       ]
     },
@@ -3897,7 +4003,9 @@
           "rating": 7,
           "nick": "傳奇",
           "phoenixName": "曾柏堯",
-          "phoenix": {}
+          "phoenix": {},
+          "level": 7,
+          "class": "C"
         },
         {
           "nick_raw": "Will",
@@ -3906,7 +4014,9 @@
           "rating": 9.24,
           "nick": "Will",
           "phoenixName": "侯威",
-          "phoenix": {}
+          "phoenix": {},
+          "level": 9,
+          "class": "B"
         },
         {
           "nick_raw": "tiger",
@@ -3954,7 +4064,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 9,
+          "class": "B"
         },
         {
           "nick_raw": "背刺",
@@ -3963,7 +4075,9 @@
           "rating": 19.36,
           "nick": "背刺",
           "phoenixName": "許粢盛",
-          "phoenix": {}
+          "phoenix": {},
+          "level": 19,
+          "class": "A"
         },
         {
           "nick_raw": "瑄奕",
@@ -3972,7 +4086,9 @@
           "rating": 13,
           "nick": "瑄奕",
           "phoenixName": "卓瑄奕",
-          "phoenix": {}
+          "phoenix": {},
+          "level": 13,
+          "class": "B"
         },
         {
           "nick_raw": "碩",
@@ -3981,7 +4097,9 @@
           "rating": 9,
           "nick": "碩",
           "phoenixName": "沈元碩",
-          "phoenix": {}
+          "phoenix": {},
+          "level": 9,
+          "class": "B"
         },
         {
           "nick_raw": "小玲",
@@ -3990,7 +4108,9 @@
           "rating": 9,
           "nick": "小玲",
           "phoenixName": "謝小玲",
-          "phoenix": {}
+          "phoenix": {},
+          "level": 9,
+          "class": "B"
         },
         {
           "nick_raw": "浩然",
@@ -3999,7 +4119,9 @@
           "rating": 8.2,
           "nick": "浩然",
           "phoenixName": "徐浩然",
-          "phoenix": {}
+          "phoenix": {},
+          "level": 8,
+          "class": "B"
         },
         {
           "nick_raw": "小魚",
@@ -4008,7 +4130,9 @@
           "rating": 6,
           "nick": "小魚",
           "phoenixName": "劉佳瑀",
-          "phoenix": {}
+          "phoenix": {},
+          "level": 6,
+          "class": "C"
         },
         {
           "nick_raw": "阿邦",
@@ -4017,7 +4141,9 @@
           "rating": 6,
           "nick": "阿邦",
           "phoenixName": "黎邦宇",
-          "phoenix": {}
+          "phoenix": {},
+          "level": 6,
+          "class": "C"
         },
         {
           "nick_raw": "韶宏",
@@ -4065,7 +4191,9 @@
               "highton": 0,
               "shop": "Sixth Bar"
             }
-          }
+          },
+          "level": 6,
+          "class": "C"
         },
         {
           "nick_raw": "亭君",
@@ -4074,7 +4202,9 @@
           "rating": 5,
           "nick": "亭君",
           "phoenixName": "郭亭君",
-          "phoenix": {}
+          "phoenix": {},
+          "level": 5,
+          "class": "C"
         }
       ]
     },
@@ -4171,7 +4301,9 @@
               "highton": 0,
               "shop": "Sixth Bar"
             }
-          }
+          },
+          "level": 13,
+          "class": "B"
         },
         {
           "nick_raw": "Jim(副隊長)",
@@ -4220,7 +4352,9 @@
               "highton": 0,
               "shop": "Drunken Moon"
             }
-          }
+          },
+          "level": 12,
+          "class": "B"
         },
         {
           "nick_raw": "睡豬",
@@ -4268,7 +4402,9 @@
               "highton": 0,
               "shop": "AI Darts"
             }
-          }
+          },
+          "level": 7,
+          "class": "C"
         },
         {
           "nick_raw": "Gabriel",
@@ -4354,7 +4490,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 13,
+          "class": "B"
         },
         {
           "nick_raw": "阿翰",
@@ -4363,7 +4501,9 @@
           "rating": 10.3,
           "nick": "阿翰",
           "phoenixName": "謝承翰",
-          "phoenix": {}
+          "phoenix": {},
+          "level": 10,
+          "class": "B"
         },
         {
           "nick_raw": "Yoyo",
@@ -4392,7 +4532,9 @@
               "highton": 0,
               "shop": "ONE 9 BAR"
             }
-          }
+          },
+          "level": 5,
+          "class": "C"
         },
         {
           "nick_raw": "Chloe",
@@ -4459,7 +4601,9 @@
               "highton": 0,
               "shop": "微醺"
             }
-          }
+          },
+          "level": 6,
+          "class": "C"
         },
         {
           "nick_raw": "曉怡",
@@ -4468,7 +4612,9 @@
           "rating": 5.52,
           "nick": "曉怡",
           "phoenixName": "潘佳怡",
-          "phoenix": {}
+          "phoenix": {},
+          "level": 5,
+          "class": "C"
         },
         {
           "nick_raw": "潾",
@@ -4554,7 +4700,9 @@
               "highton": 0,
               "shop": "Sixth Bar"
             }
-          }
+          },
+          "level": 10,
+          "class": "B"
         },
         {
           "nick_raw": "大羊",
@@ -4584,7 +4732,9 @@
               "highton": 0,
               "shop": "Arno Bar"
             }
-          }
+          },
+          "level": 6,
+          "class": "C"
         }
       ]
     },
@@ -4699,7 +4849,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 12,
+          "class": "B"
         },
         {
           "nick_raw": "阿荃",
@@ -4804,7 +4956,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 9,
+          "class": "B"
         },
         {
           "nick_raw": "Jimmy",
@@ -4890,7 +5044,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 10,
+          "class": "B"
         },
         {
           "nick_raw": "小嵐兒",
@@ -4976,7 +5132,9 @@
               "highton": 0,
               "shop": "中原客棧-PD10 北市松山旗艦10店"
             }
-          }
+          },
+          "level": 7,
+          "class": "C"
         },
         {
           "nick_raw": "貝兒",
@@ -5081,7 +5239,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 5,
+          "class": "C"
         },
         {
           "nick_raw": "阿賢",
@@ -5186,7 +5346,9 @@
               "highton": 0,
               "shop": "方周鏢局"
             }
-          }
+          },
+          "level": 12,
+          "class": "B"
         },
         {
           "nick_raw": "翔翔",
@@ -5291,7 +5453,9 @@
               "highton": 0,
               "shop": "BlackSheep Darts Studio-Phoenix Dart 23 新北中和23店"
             }
-          }
+          },
+          "level": 11,
+          "class": "B"
         },
         {
           "nick_raw": "Amy",
@@ -5396,7 +5560,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 9,
+          "class": "B"
         },
         {
           "nick_raw": "JAMIE",
@@ -5501,7 +5667,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 8,
+          "class": "B"
         },
         {
           "nick_raw": "阿哲",
@@ -5530,7 +5698,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 10,
+          "class": "B"
         },
         {
           "nick_raw": "奈奈",
@@ -5635,7 +5805,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 9,
+          "class": "B"
         },
         {
           "nick_raw": "扁咚",
@@ -5740,7 +5912,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 12,
+          "class": "B"
         },
         {
           "nick_raw": "阿修",
@@ -5845,14 +6019,18 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 7,
+          "class": "C"
         },
         {
           "nick_raw": "Sky",
           "nick": "Sky",
           "realName": "史凱萱",
           "card": "SKY",
-          "rating": 9.99
+          "rating": 9.99,
+          "level": 9,
+          "class": "B"
         },
         {
           "nick_raw": "海綿",
@@ -5957,7 +6135,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 6,
+          "class": "C"
         },
         {
           "nick_raw": "Anthony",
@@ -6062,7 +6242,9 @@
               "highton": 0,
               "shop": "喨場炭燒酒饌"
             }
-          }
+          },
+          "level": 13,
+          "class": "B"
         },
         {
           "nick_raw": "Ethan",
@@ -6167,7 +6349,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 9,
+          "class": "B"
         }
       ]
     },
@@ -6244,7 +6428,9 @@
               "highton": 0,
               "shop": "饗聚食堂"
             }
-          }
+          },
+          "level": 17,
+          "class": "A"
         },
         {
           "nick_raw": "小欣",
@@ -6311,7 +6497,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 15,
+          "class": "A"
         },
         {
           "nick_raw": "晉維",
@@ -6359,7 +6547,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 11,
+          "class": "B"
         },
         {
           "nick_raw": "Edison(艾迪生）",
@@ -6445,7 +6635,9 @@
               "highton": 0,
               "shop": "Adlip III Taipei"
             }
-          }
+          },
+          "level": 14,
+          "class": "A"
         },
         {
           "nick_raw": "Linda",
@@ -6531,7 +6723,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 6,
+          "class": "C"
         },
         {
           "nick_raw": "小白",
@@ -6636,7 +6830,9 @@
               "highton": 0,
               "shop": "饗聚食堂"
             }
-          }
+          },
+          "level": 8,
+          "class": "B"
         },
         {
           "nick_raw": "彪哥",
@@ -6741,7 +6937,9 @@
               "highton": 1,
               "shop": "饗聚食堂"
             }
-          }
+          },
+          "level": 8,
+          "class": "B"
         },
         {
           "nick_raw": "老孫",
@@ -6846,7 +7044,9 @@
               "highton": 0,
               "shop": "饗聚食堂"
             }
-          }
+          },
+          "level": 6,
+          "class": "C"
         },
         {
           "nick_raw": "小黑",
@@ -6951,7 +7151,9 @@
               "highton": 0,
               "shop": "饗聚食堂"
             }
-          }
+          },
+          "level": 13,
+          "class": "B"
         },
         {
           "nick_raw": "小蔚(Wei)",
@@ -7056,7 +7258,9 @@
               "highton": 0,
               "shop": "饗聚食堂"
             }
-          }
+          },
+          "level": 12,
+          "class": "B"
         },
         {
           "nick_raw": "Mark",
@@ -7161,7 +7365,9 @@
               "highton": 3,
               "shop": "HIGH IN 鏢吧"
             }
-          }
+          },
+          "level": 14,
+          "class": "A"
         },
         {
           "nick_raw": "小錡",
@@ -7190,14 +7396,18 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 13,
+          "class": "B"
         },
         {
           "nick_raw": "小蔡",
           "nick": "小蔡",
           "realName": "蔡至柔",
           "card": "ni塔麻麻ㄉ",
-          "rating": 5.24
+          "rating": 5.24,
+          "level": 5,
+          "class": "C"
         },
         {
           "nick_raw": "浩",
@@ -7283,7 +7493,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 9,
+          "class": "B"
         },
         {
           "nick_raw": "小璐",
@@ -7312,7 +7524,9 @@
               "highton": 0,
               "shop": "酌燒 串燒酒食"
             }
-          }
+          },
+          "level": 9,
+          "class": "B"
         }
       ]
     },
@@ -7330,7 +7544,9 @@
           "realName": "黃顯堯",
           "card": "老地方體育老師",
           "rating": 10.34,
-          "role": "隊長"
+          "role": "隊長",
+          "level": 10,
+          "class": "B"
         },
         {
           "nick_raw": "阿原",
@@ -7359,7 +7575,9 @@
               "highton": 0,
               "shop": "酒寨"
             }
-          }
+          },
+          "level": 7,
+          "class": "C"
         },
         {
           "nick_raw": "凱迪",
@@ -7388,7 +7606,9 @@
               "highton": 1,
               "shop": "酒寨"
             }
-          }
+          },
+          "level": 8,
+          "class": "B"
         },
         {
           "nick_raw": "Cash",
@@ -7417,7 +7637,9 @@
               "highton": 0,
               "shop": "老地方Old Place Bar"
             }
-          }
+          },
+          "level": 8,
+          "class": "B"
         },
         {
           "nick_raw": "Abby",
@@ -7446,7 +7668,9 @@
               "highton": 0,
               "shop": "老地方Old Place Bar"
             }
-          }
+          },
+          "level": 5,
+          "class": "C"
         },
         {
           "nick_raw": "小范",
@@ -7475,7 +7699,9 @@
               "highton": 0,
               "shop": "老地方Old Place Bar"
             }
-          }
+          },
+          "level": 9,
+          "class": "B"
         },
         {
           "nick_raw": "小黑",
@@ -7504,7 +7730,9 @@
               "highton": 0,
               "shop": "中原客棧 主題餐廳"
             }
-          }
+          },
+          "level": 13,
+          "class": "B"
         },
         {
           "nick_raw": "阮弟",
@@ -7533,14 +7761,18 @@
               "highton": 0,
               "shop": "Black House"
             }
-          }
+          },
+          "level": 7,
+          "class": "C"
         },
         {
           "nick_raw": "KC",
           "nick": "KC",
           "realName": "張育銘",
           "card": "Kcmingz",
-          "rating": 9.3
+          "rating": 9.3,
+          "level": 9,
+          "class": "B"
         }
       ]
     }

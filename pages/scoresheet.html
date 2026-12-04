@@ -293,6 +293,13 @@
         .setinfo .type {
             display: block;
             font-size: 7pt;
+            white-space: nowrap;
+        }
+
+        /* 項目名稱太長（如 701 TEAM FREEZE OI/OO）縮小字級，維持一行 */
+        .setinfo .type.long {
+            font-size: 5.6pt;
+            letter-spacing: -0.2px;
         }
 
         .setinfo .pt {
@@ -525,7 +532,7 @@
                 <td class="players">${slots(n)}</td>
                 <td class="setinfo">
                     <span class="no">SET${i + 1}</span>
-                    <span class="type">${label(n)} ${game}${rule ? ' ' + rule : ''}</span>
+                    <span class="type${(game + rule).length > 16 ? ' long' : ''}">${label(n)} ${game}${rule ? ' ' + rule : ''}</span>
                     ${note ? `<span class="pt">${note}</span>` : ''}
                 </td>
                 <td class="players">${slots(n)}</td>

@@ -37,15 +37,15 @@ var SETS = {
   4: { type: '單人 501 OI/OO 女子賽', kind: '01' },
   5: { type: '單人 Cricket', kind: 'cr' },
   6: { type: '雙人 VS ARCHERY', kind: 'other' },
-  7: { type: '四人 901 OI/OO', kind: '01' },
+  7: { type: '四人 901 OI/OO GALLON', kind: '01' },
   8: { type: '單人 701 OI/MO', kind: '01' },
   9: { type: '雙人 Cricket', kind: 'cr' },
-  10: { type: '雙人 HIDDEN CR', kind: 'cr' },
+  10: { type: '雙人 HIDDEN CR', kind: 'other' },  // 變化版，不算純 CR
   11: { type: '單人 HYPER JUMP', kind: 'other' },
   12: { type: '單人 501 硬式 OI/DO', kind: '01' },
   13: { type: '雙人 701 TEAM FREEZE', kind: '01' },
   14: { type: '雙人 701 OI/OO', kind: '01' },
-  15: { type: '四人 Cricket', kind: 'cr' }
+  15: { type: '四人 Cricket GALLON', kind: 'cr' }
 };
 var TOTAL_SETS = 15;
 

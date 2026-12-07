@@ -19,6 +19,17 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.ttdarts.com"
+        }
+      ],
+      "destination": "https://ttdarts.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {

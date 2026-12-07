@@ -65,12 +65,12 @@ class GameResultPreviewGenerator {
     <link rel="icon" href="../../images/favicon.ico" type="image/x-icon">
   
     <link rel="stylesheet" href="../../styles/common/game_result.css">
-    <link rel="stylesheet" href="../../styles/common/match-result.css?v=20261127">
+    <link rel="stylesheet" href="../../styles/common/match-result.css?v=20261207">
 </head>
 <body>
     <div class="container" id="matchResult"></div>
 
-<script src="../../js/game_result.js?v=20261127"></script>
+<script src="../../js/game_result.js?v=20261207"></script>
 <script>
 // ${gameCode} 比賽數據
 ${matchesJS}
@@ -249,11 +249,11 @@ renderMatchResult(${gameCodeLower}Matches, matchMeta, drinkingBonus, awayPlayers
         return `<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="${base}/styles/common/game_result.css">
-<link rel="stylesheet" href="${base}/styles/common/match-result.css?v=20261129">
+<link rel="stylesheet" href="${base}/styles/common/match-result.css?v=20261207">
 <style>.tt-stat td.aw{color:#B8892E;font-weight:bold}.tt-stat td,.tt-stat th{text-align:center}.tt-stat td:first-child,.tt-stat th:first-child{text-align:left}
 .pv-note{max-width:760px;margin:0 auto;background:#fff8e6;color:#7a5a00;font-size:12px;padding:8px 16px}</style>
 </head><body><div class="pv-note">預覽：${p.gameId}，尚未保存</div><div class="container" id="matchResult"></div>
-<script src="${base}/js/tt_result.js?v=20261130"><\/script>
+<script src="${base}/js/tt_result.js?v=20261207"><\/script>
 <script>renderTTResult(${esc(meta)}, ${esc(p.sets)}, ${esc(p.awards)});<\/script>
 </body></html>`;
     }

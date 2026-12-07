@@ -1251,7 +1251,8 @@ const AWARD_GROUPS = [
         { name: '總勝場王', col: 6, unit: '勝' }] },
     { key: 'S', label: '特殊獎', awards: [
         { name: '三黑獎', col: 12, unit: '次' },
-        { name: 'TOP LADY 獎', lady: true, minPlayed: 40 }] }
+        { name: 'TOP LADY 獎', lady: true, minPlayed: 40 },
+        { name: '酒水冠軍', pending: '季末統計公布' }] }
 ];
 const AWARD_TOP_N = 5;
 

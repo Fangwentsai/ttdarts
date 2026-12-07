@@ -1251,7 +1251,8 @@ const AWARD_GROUPS = [
         { name: '總勝場王', col: 6, unit: '勝' }] },
     { key: 'S', label: '特殊獎', awards: [
         { name: '三黑獎', col: 12, unit: '次' },
-        { name: 'TOP LADY 獎', lady: true, minPlayed: 40 }] }
+        { name: 'TOP LADY 獎', lady: true, minPlayed: 40 },
+        { name: '酒水冠軍', store: true }] }
 ];
 const AWARD_TOP_N = 5;
 
@@ -1304,6 +1305,10 @@ function renderAwardBoard(people, classOf, ranked, esc) {
 
     const tableHtml = (award, pool) => {
         if (award.pending) return `<p class="award-note">${esc(award.pending)}</p>`;
+        if (award.store) {
+            // 店家獎：只列排名、隊名，資料季末統計後再補
+            return '<table class="ranking-table"><tr><th>排名</th><th>隊名</th></tr><tr><td colspan="2">季末統計公布</td></tr></table>';
+        }
         if (award.lady) {
             // 勝率 ＝ 總勝場 ÷ 出賽局數，女生選手且出賽達門檻
             const list = ranked(pool.filter(r => classOf[r[0] + '|' + r[1] + '|F'] && Number(r[8]) >= award.minPlayed)

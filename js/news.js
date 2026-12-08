@@ -581,13 +581,13 @@ function createMatchesHTML(matchDay) {
                     <table class="match-table">
                         <tr>
                             <td class="team-col team-left">
-                                <div class="team-name">${team1Info.name}</div>
-                                ${team1Info.score ? `<div class="score">${team1Info.score}</div>` : ''}
+                                <div class="team-name">${team2Info.name}</div>
+                                ${team2Info.score ? `<div class="score">${team2Info.score}</div>` : ''}
                             </td>
                             <td class="vs-col">VS</td>
                             <td class="team-col team-right">
-                                <div class="team-name">${team2Info.name}</div>
-                                ${team2Info.score ? `<div class="score">${team2Info.score}</div>` : ''}
+                                <div class="team-name">${team1Info.name}</div>
+                                ${team1Info.score ? `<div class="score">${team1Info.score}</div>` : ''}
                             </td>
                         </tr>
                     </table>

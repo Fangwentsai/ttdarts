@@ -273,7 +273,7 @@ const WARMUP_GAME_ID = 'warmup-test';
 
 /**
  * 熱身賽測試：兩隊由使用者自己選，不是從賽程表來的。
- * 正式場次的隊伍藏在選項文字裡（"G51 (7/1) - 客隊 vs 主隊"），熱身賽沒有這段
+ * 正式場次的隊伍藏在選項文字裡（"G51 (7/1) - 主隊 vs 客隊"），熱身賽沒有這段
  * 文字可以解析，所以在 loadGameDetails 進入解析之前就分流到這裡。
  */
 function setupWarmupPicker() {
@@ -347,7 +347,7 @@ function loadGameDetails(gameId) {
     }
     
     // 解析選項文字以獲取隊伍名稱
-    // 格式: "G01 (12/1) - Dally Bar vs 夜露思哭"
+    // 格式: "G01 (12/1) - 主隊 vs 客隊"
     const optionText = selectedOption.textContent;
     console.log('📝 [DEBUG] 選項文字:', optionText);
     
@@ -360,8 +360,8 @@ function loadGameDetails(gameId) {
         if (match) {
             currentGame = {
                 id: gameId,
-                away: match[1].trim(),
-                home: match[2].trim()
+                home: match[1].trim(),
+                away: match[2].trim()
             };
         } else {
             console.error('❌ 無法解析比賽資料:', optionText);
@@ -371,8 +371,8 @@ function loadGameDetails(gameId) {
         currentGame = {
             id: gameId,
             date: match[2],
-            away: match[3].trim(),
-            home: match[4].trim()
+            home: match[3].trim(),
+            away: match[4].trim()
         };
     }
     

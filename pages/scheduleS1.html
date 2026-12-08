@@ -119,10 +119,10 @@
             const HALF_GAMES = 36;
             const ORDER = ['上半季', '下半季'];
             function groups() { return { '上半季': TEAMS, '下半季': TEAMS }; }
-            // 一列的欄位順序是 日期／客隊／比分／主隊
+            // 一列的欄位順序是 日期／主隊／比分／客隊
             function homeTeamOf(tr) {
                 const c = tr.querySelectorAll('td.team-cell');
-                return c.length ? c[c.length - 1].textContent.trim() : null;
+                return c.length ? c[0].textContent.trim() : null;
             }
 
             const state = new WeakMap();   // 每個分組區塊各自的已選隊伍
@@ -144,7 +144,7 @@
                         </div>
                         <div class="content-wrapper">
                             <table class="schedule-table group-table">
-                                <thead><tr><th>日期</th><th>客隊</th><th>比分</th><th>主隊</th></tr></thead>
+                                <thead><tr><th>日期</th><th>主隊</th><th>比分</th><th>客隊</th></tr></thead>
                                 <tbody></tbody>
                             </table>
                             <div class="group-empty" hidden>沒有符合的比賽</div>

@@ -752,7 +752,7 @@ function generateMatchesHTML(matches) {
             }
             const dataAttr = hasScores
                 ? `data-game-url="${gameResultPath}"`
-                : showPreview ? `data-team1="${match.team1}" data-team2="${match.team2}"` : '';
+                : showPreview ? `data-team1="${match.team2}" data-team2="${match.team1}"` : '';
             const clickableClass = hasScores
                 ? 'clickable-match'
                 : showPreview ? 'clickable-match preview-match' : '';
@@ -769,13 +769,13 @@ function generateMatchesHTML(matches) {
                     </div>
                     <div class="match-teams">
                         <div class="team team1">
-                            <div class="team-name">${match.team1}</div>
-                            <div class="score">${match.score1 || ''}</div>
+                            <div class="team-name">${match.team2}</div>
+                            <div class="score">${match.score2 || ''}</div>
                         </div>
                         <div class="vs">${showPreview ? '<span class="mp-tag">Preview</span>' : ''}<span class="vs-label">vs</span></div>
                         <div class="team team2">
-                            <div class="team-name">${match.team2}</div>
-                            <div class="score">${match.score2 || ''}</div>
+                            <div class="team-name">${match.team1}</div>
+                            <div class="score">${match.score1 || ''}</div>
                         </div>
                     </div>
                 </div>
@@ -1785,7 +1785,7 @@ function distributeScheduleGroups(seasonNum) {
 
         function homeTeamOf(tr) {
             const c = tr.querySelectorAll('td.team-cell');
-            return c.length ? c[c.length - 1].textContent.trim() : null;
+            return c.length ? c[0].textContent.trim() : null;
         }
 
         const host = document.getElementById('groupSections');
@@ -1808,7 +1808,7 @@ function distributeScheduleGroups(seasonNum) {
                     </div>
                     <div class="content-wrapper">
                         <table class="schedule-table group-table">
-                            <thead><tr><th>日期</th><th>客隊</th><th>比分</th><th>主隊</th></tr></thead>
+                            <thead><tr><th>日期</th><th>主隊</th><th>比分</th><th>客隊</th></tr></thead>
                             <tbody></tbody>
                         </table>
                         <div class="group-empty" hidden>沒有符合的比賽</div>
@@ -1997,7 +1997,7 @@ async function loadScheduleData(page) {
 
             // 準備比分單元格的內容 - C欄(客隊分數) - E欄(主隊分數)
             let scoreContent = hasScores
-                ? `${match.awayScore} - ${match.homeScore}`
+                ? `${match.homeScore} - ${match.awayScore}`
                 : 'vs';
 
             // 調試用：強制檢查資料
@@ -2015,9 +2015,9 @@ async function loadScheduleData(page) {
             tableContent += `
                 <tr id="match-${gameNumber}" class="${isPastMatch && hasScores ? 'clickable-match' : ''}">
                     <td class="date-cell">${dateHtml}</td>
-                    <td class="team-cell">${match.awayTeam}</td>
-                    <td class="score-cell">${scoreContent}</td>
                     <td class="team-cell">${match.homeTeam}</td>
+                    <td class="score-cell">${scoreContent}</td>
+                    <td class="team-cell">${match.awayTeam}</td>
                 </tr>
             `;
         });
@@ -2299,8 +2299,8 @@ function _filterScheduleTable(selectedTeams) {
             return;
         }
 
-        const awayTeam = cells[1].textContent.trim();
-        const homeTeam = cells[3].textContent.trim();
+        const homeTeam = cells[1].textContent.trim();
+        const awayTeam = cells[3].textContent.trim();
 
         const matchFound = selectedTeams.some(team =>
             awayTeam.includes(team) || homeTeam.includes(team)
@@ -2309,13 +2309,13 @@ function _filterScheduleTable(selectedTeams) {
         row.style.display = matchFound ? '' : 'none';
 
         if (matchFound) {
-            if (selectedTeams.some(team => awayTeam.includes(team))) {
+            if (selectedTeams.some(team => homeTeam.includes(team))) {
                 cells[1].classList.add('highlight-team');
             } else {
                 cells[1].classList.remove('highlight-team');
             }
 
-            if (selectedTeams.some(team => homeTeam.includes(team))) {
+            if (selectedTeams.some(team => awayTeam.includes(team))) {
                 cells[3].classList.add('highlight-team');
             } else {
                 cells[3].classList.remove('highlight-team');

@@ -269,8 +269,8 @@
                 </div>
             </div>
             <div class="mp-body">
-                ${renderTeamTable(team1, team1Players, statsMap, 'away', ratings)}
-                ${renderTeamTable(team2, team2Players, statsMap, 'home', ratings)}
+                ${renderTeamTable(team1, team1Players, statsMap, 'home', ratings)}
+                ${renderTeamTable(team2, team2Players, statsMap, 'away', ratings)}
             </div>
             <div class="mp-footer">
                 📊 個人戰績來自${sheet.label} Google Sheets，即時更新

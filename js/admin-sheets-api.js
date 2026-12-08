@@ -84,7 +84,7 @@ async function loadGames() {
             games.forEach(game => {
                 const option = document.createElement('option');
                 option.value = game.id;
-                option.textContent = `${game.id.toUpperCase()} (${game.date}) - ${game.away} vs ${game.home}`;
+                option.textContent = `${game.id.toUpperCase()} (${game.date}) - ${game.home} vs ${game.away}`;
                 select.appendChild(option);
             });
         }

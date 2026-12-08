@@ -6404,15 +6404,6 @@
           },
           "level": 9,
           "class": "B"
-        },
-        {
-          "nick_raw": "LR",
-          "nick": "LR",
-          "realName": "Hand Laurent",
-          "card": "In Hand LAURENT",
-          "rating": 14.8,
-          "level": 14,
-          "class": "A"
         }
       ]
     },
@@ -7591,6 +7582,15 @@
           },
           "level": 9,
           "class": "B"
+        },
+        {
+          "nick_raw": "LR",
+          "nick": "LR",
+          "realName": "Hand Laurent",
+          "card": "In Hand LAURENT",
+          "rating": 14.8,
+          "level": 14,
+          "class": "A"
         }
       ]
     },

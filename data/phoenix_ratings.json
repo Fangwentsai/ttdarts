@@ -827,14 +827,6 @@
         "source": "registration",
         "realName": "吳欣隆",
         "webrateSource": "鳳凰第16屆條通聯盟"
-      },
-      "LR": {
-        "card": "In Hand LAURENT",
-        "webrate": "",
-        "level": 14,
-        "icon": "images/rating30/14.webp",
-        "source": "registration",
-        "realName": "Hand Laurent"
       }
     },
     "普拉斯狼": {
@@ -969,6 +961,14 @@
         "source": "registration",
         "realName": "陳璐",
         "webrateSource": "鳳凰第16屆條通聯盟"
+      },
+      "LR": {
+        "card": "In Hand LAURENT",
+        "webrate": "",
+        "level": 14,
+        "icon": "images/rating30/14.webp",
+        "source": "registration",
+        "realName": "Hand Laurent"
       }
     },
     "老地方棒棒": {

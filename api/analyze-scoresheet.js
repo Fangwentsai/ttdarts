@@ -53,9 +53,11 @@ module.exports = async (req, res) => {
         return res.status(405).json({ error: 'Method not allowed' });
     }
 
-    const apiKey = process.env.GEMINI_API_KEY;
+    // 有 OPENAI_API_KEY 就走 OpenAI（gpt-6-luna），否則用 Gemini
+    const useOpenAI = !!process.env.OPENAI_API_KEY;
+    const apiKey = useOpenAI ? process.env.OPENAI_API_KEY : process.env.GEMINI_API_KEY;
     if (!apiKey) {
-        return res.status(500).json({ error: '伺服器未設定 GEMINI_API_KEY' });
+        return res.status(500).json({ error: '伺服器未設定 OPENAI_API_KEY 或 GEMINI_API_KEY' });
     }
 
     try {
@@ -88,7 +90,7 @@ module.exports = async (req, res) => {
             return null;
         });
 
-        const geminiResult = await callGemini({
+        const geminiResult = await (useOpenAI ? callOpenAI : callGemini)({
             apiKey,
             imageData: finalImageData,
             mimeType: finalMimeType,
@@ -190,6 +192,81 @@ async function fetchGeminiWithRetry(url, body) {
         json: retryJson,
         retryDelayMs: retryResponse.status === 429 ? parseRetryDelayMs(retryJson) : null,
     };
+}
+
+const OPENAI_MODEL = process.env.OPENAI_MODEL || 'gpt-6-luna';
+
+// Gemini 的 schema 型別是大寫（OBJECT/ARRAY），轉成標準 JSON Schema
+function toJsonSchema(node) {
+    if (Array.isArray(node)) return node.map(toJsonSchema);
+    if (!node || typeof node !== 'object') return node;
+    const out = {};
+    for (const [k, v] of Object.entries(node)) {
+        if (k === 'type' && typeof v === 'string') out.type = v.toLowerCase();
+        else if (k === 'nullable') continue;
+        else out[k] = toJsonSchema(v);
+    }
+    return out;
+}
+
+async function callOpenAI({ apiKey, imageData, mimeType, gameCode, homeTeam, awayTeam, homeRoster, awayRoster, tallySheet }) {
+    const hasTally = !!(tallySheet && tallySheet.cells.length);
+    const prompt = buildPrompt({ gameCode, homeTeam, awayTeam, homeRoster, awayRoster })
+        + (hasTally ? '\n\n' + tallyPrompt(tallySheet.cells.length) : '');
+    const schema = buildResponseSchema();
+    if (hasTally) {
+        schema.properties.tallies = {
+            type: 'ARRAY',
+            items: {
+                type: 'OBJECT',
+                properties: { cell: { type: 'INTEGER' }, count: { type: 'INTEGER' }, confidence: { type: 'INTEGER' } },
+                required: ['cell', 'count', 'confidence'],
+            },
+        };
+        schema.required = [...schema.required, 'tallies'];
+    }
+
+    const content = [
+        { type: 'text', text: prompt },
+        { type: 'image_url', image_url: { url: `data:${mimeType};base64,${imageData}` } },
+    ];
+    if (hasTally) content.push({ type: 'image_url', image_url: { url: `data:image/jpeg;base64,${tallySheet.image.toString('base64')}` } });
+
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+        body: JSON.stringify({
+            model: OPENAI_MODEL,
+            messages: [{ role: 'user', content }],
+            response_format: { type: 'json_schema', json_schema: { name: 'scoresheet', schema: toJsonSchema(schema), strict: false } },
+        }),
+    });
+    const json = await response.json();
+
+    if (!response.ok) {
+        console.error('OpenAI 錯誤:', JSON.stringify(json));
+        const err = new Error(json?.error?.message || `OpenAI API 錯誤 (HTTP ${response.status})`);
+        err.statusCode = response.status === 429 ? 429 : 502;
+        err.userMessage = response.status === 429
+            ? 'OpenAI API 額度或頻率已達上限，請稍後再試'
+            : `OpenAI 辨識服務錯誤：${json?.error?.message || response.status}`;
+        throw err;
+    }
+
+    const text = json?.choices?.[0]?.message?.content;
+    if (!text) {
+        const err = new Error('OpenAI 回應中沒有可用內容');
+        err.userMessage = '辨識結果為空，請確認照片清晰且四角定位點完整入鏡';
+        throw err;
+    }
+    try {
+        return JSON.parse(text);
+    } catch (e) {
+        console.error('無法解析 OpenAI 回應為 JSON:', text);
+        const err = new Error('OpenAI 回應格式錯誤');
+        err.userMessage = '辨識結果格式異常，請直接手動填寫';
+        throw err;
+    }
 }
 
 async function callGemini({ apiKey, imageData, mimeType, gameCode, homeTeam, awayTeam, homeRoster, awayRoster, tallySheet }) {

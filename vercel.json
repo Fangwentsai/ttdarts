@@ -40,5 +40,10 @@
       "destination": "https://ttdarts.com/:path*",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/analyze-scoresheet.js": {
+      "maxDuration": 60
+    }
+  }
 }

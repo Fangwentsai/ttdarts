@@ -757,6 +757,11 @@ function generateMatchesHTML(matches) {
                 ? 'clickable-match'
                 : showPreview ? 'clickable-match preview-match' : '';
 
+            const scoreBadge = (me, other) => {
+                if (me === undefined || me === null || me === '') return '';
+                const win = parseInt(me, 10) > parseInt(other, 10);
+                return `<div class="score score-badge${win ? ' score-win' : ''}">${me}</div>`;
+            };
             // 季後賽場次（config 的 playoffFrom 起）給不同底色，和例行賽一眼分得開
             const pf = SEASONS[CURRENT_SEASON].playoffFrom;
             const isPlayoff = pf && parseInt(gameNumber, 10) >= pf;
@@ -770,12 +775,12 @@ function generateMatchesHTML(matches) {
                     <div class="match-teams">
                         <div class="team team1">
                             <div class="team-name">${match.team2}</div>
-                            <div class="score">${match.score2 || ''}</div>
+                            ${scoreBadge(match.score2, match.score1)}
                         </div>
                         <div class="vs">${showPreview ? '<span class="mp-tag">Preview</span>' : ''}<span class="vs-label">vs</span></div>
                         <div class="team team2">
                             <div class="team-name">${match.team1}</div>
-                            <div class="score">${match.score1 || ''}</div>
+                            ${scoreBadge(match.score1, match.score2)}
                         </div>
                     </div>
                 </div>

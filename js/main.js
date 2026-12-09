@@ -770,12 +770,12 @@ function generateMatchesHTML(matches) {
                     <div class="match-teams">
                         <div class="team team1">
                             <div class="team-name">${match.team2}</div>
-                            <div class="score">${match.score2 || ''}</div>
+                            <div class="score${+match.score2 < +match.score1 ? ' score-lose' : ''}">${match.score2 || ''}</div>
                         </div>
                         <div class="vs">${showPreview ? '<span class="mp-tag">Preview</span>' : ''}<span class="vs-label">vs</span></div>
                         <div class="team team2">
                             <div class="team-name">${match.team1}</div>
-                            <div class="score">${match.score1 || ''}</div>
+                            <div class="score${+match.score1 < +match.score2 ? ' score-lose' : ''}">${match.score1 || ''}</div>
                         </div>
                     </div>
                 </div>

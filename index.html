@@ -120,7 +120,8 @@
 .match .match-teams .team2 .score{order:4}
 .match .match-teams .team2 .team-name{order:5;text-align:right}
 .match .match-teams .team-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.match .match-teams .score{font-size:22px;font-weight:900;text-align:center;margin:0}
+.match .match-teams .score{font-size:inherit;font-weight:bold;color:#101a2c;text-align:center;margin:0}
+.match .match-teams .score.score-lose{color:#7a8496}
 .overlay.active { display: block }
         .hamburger-btn.active { background: transparent }
         .hamburger-btn.active .hamburger-line:nth-child(1) { transform: translateY(9px) rotate(45deg) }
@@ -308,7 +309,7 @@
     <!-- 添加主要JavaScript，確保頁面功能正常 - 使用 defer 延遲載入 -->
     <!-- 賽季設定必須先於 main.js 載入（defer 會依序執行）-->
     <script src="config/config.js?v=20261207" defer></script>
-    <script src="js/main.js?v=20261213" defer></script>
+    <script src="js/main.js?v=20261214" defer></script>
     <script src="js/match-preview.js?v=20261208" defer></script>
     <script src="js/news-groups.js?v=20261207" defer></script>
     <script src="js/shopee-carousel.js?v=20261207" defer></script>

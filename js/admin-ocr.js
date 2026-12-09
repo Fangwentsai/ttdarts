@@ -360,7 +360,8 @@
         modal.innerHTML = `
             <div style="background:#fff; width:100%; max-width:500px; border-radius:12px; padding:24px; box-shadow:0 12px 30px rgba(0,0,0,0.4); text-align:center; font-family:sans-serif; line-height:1.5; max-height:90vh; overflow-y:auto;">
                 <div style="font-size:36px; margin-bottom:6px;">🤖</div>
-                <h3 style="margin:0 0 12px; color:#222; font-size:20px; font-weight:700;">AI 分紙辨識分析完成</h3>
+                <h3 style="margin:0 0 4px; color:#222; font-size:20px; font-weight:700;">AI 分紙辨識分析完成</h3>
+                <div style="margin:0 0 12px; color:#6c757d; font-size:13px;">使用模型：<b style="color:#333;">${data && data.model ? data.model : '未知'}</b></div>
                 
                 <!-- 醒目提醒框：強烈提醒勿重複上傳 -->
                 <div style="background:#f8d7da; border:2px solid #f5c6cb; color:#721c24; padding:12px 14px; border-radius:8px; font-weight:bold; font-size:14px; margin-bottom:14px; text-align:left;">

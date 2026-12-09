@@ -113,6 +113,7 @@ module.exports = async (req, res) => {
         const withCrossCheck = applyCrossCheck(withRosterMatch);
         withCrossCheck.deskew = { applied: deskew.applied, reason: deskew.reason || null };
         withCrossCheck.checkboxSource = pixelRead.applied ? 'pixel' : 'gemini';
+        withCrossCheck.model = useOpenAI ? OPENAI_MODEL : GEMINI_MODEL;
 
         return res.status(200).json(withCrossCheck);
     } catch (err) {

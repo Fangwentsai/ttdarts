@@ -35,9 +35,27 @@ async function readCheckboxes(rectifiedBuffer) {
         const { data, info } = await sharp(rectifiedBuffer).greyscale().raw().toBuffer({ resolveWithObject: true });
         const img = { data, width: info.width, height: info.height };
 
-        const sets = CHECKBOX_LAYOUT.map(row => {
-            const left = locateBar(img, row.winLeft);
-            const right = locateBar(img, row.winRight);
+        // 第一輪各自找；第二輪以前後兩列的位移中位數為準，只在附近小範圍再找，
+        // 避免單一列被隔壁塗滿的長條吸走（紙張彎曲時位移會漸變，所以用鄰近列而不是全體）
+        const firstPass = CHECKBOX_LAYOUT.map(row => ({
+            left: locateBar(img, row.winLeft), right: locateBar(img, row.winRight),
+        }));
+        const dyOf = (i, side) => firstPass[i][side].y1 - CHECKBOX_LAYOUT[i][side === 'left' ? 'winLeft' : 'winRight'].y1;
+        const dxOf = (i, side) => firstPass[i][side].x1 - CHECKBOX_LAYOUT[i][side === 'left' ? 'winLeft' : 'winRight'].x1;
+        const median = a => { const b = a.slice().sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
+        const refine = (i, side) => {
+            const near = [];
+            for (let j = Math.max(0, i - 2); j <= Math.min(CHECKBOX_LAYOUT.length - 1, i + 2); j++) {
+                if (j !== i) near.push(j);
+            }
+            const box = CHECKBOX_LAYOUT[i][side === 'left' ? 'winLeft' : 'winRight'];
+            const mdy = median(near.map(j => dyOf(j, side))), mdx = median(near.map(j => dxOf(j, side)));
+            return locateBar(img, { x1: box.x1 + mdx, y1: box.y1 + mdy, x2: box.x2 + mdx, y2: box.y2 + mdy }, REFINE_X, REFINE_Y);
+        };
+
+        const sets = CHECKBOX_LAYOUT.map((row, i) => {
+            const left = refine(i, 'left');
+            const right = refine(i, 'right');
             const cov = { winLeft: coverage(img, left, 0), winRight: coverage(img, right, 0) };
             return { set: row.set, winner: decidePair(cov.winLeft, cov.winRight), coverage: cov, located: { left, right } };
         });
@@ -65,19 +83,24 @@ async function readCheckboxes(rectifiedBuffer) {
  * 取四條邊平均暗度的最小值當分數，只有真的長條外框四邊都暗；
  * 表格橫線、手寫字只會讓其中一兩條邊變暗，分數上不來。
  */
-const SEARCH_X = 22, SEARCH_Y = 26; // 列高約 58px，Y 搜尋不能超過半列
+const SEARCH_X = 22, SEARCH_Y = 26;
+const REFINE_X = 8, REFINE_Y = 10; // 第二輪的搜尋範圍
+const EDGE_OUTSIDE = 5; // 框外取樣距離（px），長條外面應該是白紙 // 列高約 58px，Y 搜尋不能超過半列
 
-function locateBar(img, box) {
+function locateBar(img, box, searchX = SEARCH_X, searchY = SEARCH_Y) {
     const w = box.x2 - box.x1, h = box.y2 - box.y1;
     let best = { score: -1, dx: 0, dy: 0 };
-    for (let dy = -SEARCH_Y; dy <= SEARCH_Y; dy++) {
-        for (let dx = -SEARCH_X; dx <= SEARCH_X; dx++) {
+    for (let dy = -searchY; dy <= searchY; dy++) {
+        for (let dx = -searchX; dx <= searchX; dx++) {
             const x1 = box.x1 + dx, y1 = box.y1 + dy;
+            // 每條邊要「比框外暗」才算：只看邊暗不暗的話，整片黑的表頭列、
+            // 塗滿的長條會四邊都暗而把框吸過去（12/8 G01 整排偏移的原因）
+            const O = EDGE_OUTSIDE;
             const sc = Math.min(
-                edgeDark(img, x1, y1, w, 0),      // 上
-                edgeDark(img, x1, y1 + h, w, 0),  // 下
-                edgeDark(img, x1, y1, h, 1),      // 左
-                edgeDark(img, x1 + w, y1, h, 1)   // 右
+                edgeDark(img, x1, y1, w, 0) - edgeDark(img, x1, y1 - O, w, 0),          // 上
+                edgeDark(img, x1, y1 + h, w, 0) - edgeDark(img, x1, y1 + h + O, w, 0),  // 下
+                edgeDark(img, x1, y1, h, 1) - edgeDark(img, x1 - O, y1, h, 1),          // 左
+                edgeDark(img, x1 + w, y1, h, 1) - edgeDark(img, x1 + w + O, y1, h, 1)   // 右
             );
             if (sc > best.score) best = { score: sc, dx, dy };
         }
@@ -126,6 +149,20 @@ function decidePair(covLeft, covRight) {
     return { value: covLeft > covRight ? 'home' : 'away', confidence };
 }
 
+function outsidePaper(img, box, offset) {
+    const vals = [];
+    const y1 = box.y1 + offset - 6, y2 = box.y2 + offset + 6;
+    for (let x = box.x1; x <= box.x2; x += 2) {
+        for (const y of [y1, y2]) if (y >= 0 && y < img.height && x >= 0 && x < img.width) vals.push(img.data[y * img.width + x]);
+    }
+    for (let y = box.y1 + offset; y <= box.y2 + offset; y += 2) {
+        for (const x of [box.x1 - 6, box.x2 + 6]) if (y >= 0 && y < img.height && x >= 0 && x < img.width) vals.push(img.data[y * img.width + x]);
+    }
+    if (!vals.length) return 0;
+    vals.sort((a, b) => a - b);
+    return vals[Math.floor(vals.length * 0.75)];
+}
+
 function coverage(img, box, offset) {
     const bw = box.x2 - box.x1, bh = box.y2 - box.y1;
     const x1 = Math.round(box.x1 + bw * INSET), x2 = Math.round(box.x2 - bw * INSET);
@@ -143,7 +180,8 @@ function coverage(img, box, offset) {
     }
     if (!vals.length) return 0;
     const sorted = vals.slice().sort((a, b) => a - b);
-    const paper = sorted[Math.floor(sorted.length * 0.9)];
+    // 整格塗滿時框內沒有白紙可當基準，改用框外一圈的亮度（取較亮者）
+    const paper = Math.max(sorted[Math.floor(sorted.length * 0.9)], outsidePaper(img, box, offset));
     const threshold = Math.min(DARK_LEVEL, paper - DARK_DROP);
     let dark = 0;
     for (const v of vals) if (v < threshold) dark++;

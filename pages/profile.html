@@ -103,7 +103,6 @@
                     <option value="">選擇暱稱…</option>
                 </select>
                 <p class="hint">找不到自己的名字請聯絡主辦。</p>
-                <p class="warn">為了大家的權益，未經本人同意，請勿替其他選手更新資料。</p>
             </div>
 
             <div class="card">
@@ -116,7 +115,7 @@
 
             <div class="card">
                 <label for="bioInput">3. 自我介紹</label>
-                <textarea id="bioInput" maxlength="120" placeholder="例如：我是宅男，但我有令你聞風喪膽的酒量和鏢技。"></textarea>
+                <textarea id="bioInput" maxlength="120" placeholder="例如：週二晚上固定出沒，最愛 Cricket，喝完第三杯手最穩。"></textarea>
                 <div id="counter" class="counter">0 / 80</div>
                 <p class="hint">80 字以內，最多三行，想換行的地方直接換行。不要放電話、LINE ID、地址。</p>
             </div>
@@ -242,6 +241,18 @@
             if (countChars(bio) > BIO_MAX) return (submitMsg.textContent = `自我介紹請在 ${BIO_MAX} 字以內`);
             if (bio.split('\n').length > 3) return (submitMsg.textContent = '自我介紹最多三行');
             if (!turnstileToken) return (submitMsg.textContent = '請先完成真人驗證');
+
+            const ok = confirm([
+                '請確認資料是否正確：',
+                '',
+                `隊伍：${teamSelect.value}`,
+                `暱稱：${nickSelect.value}`,
+                `照片：${photoData ? '已上傳' : '未上傳'}`,
+                `自我介紹：${bio || '（未填）'}`,
+                '',
+                '為了大家的權益，未經本人同意，請勿替其他選手更新資料。'
+            ].join('\n'));
+            if (!ok) return (submitMsg.textContent = '');
 
             submitBtn.disabled = true;
             submitMsg.className = 'msg';

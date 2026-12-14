@@ -51,9 +51,17 @@
         }
         body.has-avatar > .player-header + .section { grid-column: 2; grid-row: 2; min-width: 0; padding: 0 16px 16px 4px; margin-top: 10px; align-self: start; }
         @media (max-width: 640px) {
-            body.has-avatar { display: block; }
-            body.has-avatar > .player-header { padding-left: 16px; }
-            body.has-avatar > .player-avatar { width: calc(100% - 32px); }
+            /* 手機：照片縮成左側小直幅，只跨標題列；生涯成績回到全寬 */
+            body.has-avatar { grid-template-columns: 104px 1fr; grid-template-rows: auto auto; }
+            body.has-avatar > .player-avatar {
+                grid-row: 1; width: calc(100% - 16px); margin: 12px 0 12px 12px; border-radius: 10px;
+            }
+            body.has-avatar > .player-header {
+                align-self: stretch; margin: 0; padding: 12px 14px 12px 112px;
+            }
+            body.has-avatar > .player-header + .section {
+                grid-column: 1 / -1; padding: 0 16px 16px; margin-top: 4px;
+            }
         }
         .player-header-text { flex: 1; min-width: 0; }
         .player-bio {

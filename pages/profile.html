@@ -72,6 +72,15 @@
             cursor: pointer;
         }
         button[type=submit]:disabled { opacity: .5; cursor: default; }
+        .warn {
+            margin: 10px 0 0;
+            padding: 8px 10px;
+            background: #fff6d5;
+            border-left: 3px solid #D4A845;
+            border-radius: 4px;
+            font-size: .85rem;
+            color: #6b5310;
+        }
         .notice { font-size: .82rem; color: #666; line-height: 1.6; }
         .done { text-align: center; padding: 32px 16px; }
         .done h2 { color: #1e8449; }
@@ -94,6 +103,7 @@
                     <option value="">選擇暱稱…</option>
                 </select>
                 <p class="hint">找不到自己的名字請聯絡主辦。</p>
+                <p class="warn">為了大家的權益，未經本人同意，請勿替其他選手更新資料。</p>
             </div>
 
             <div class="card">
@@ -120,9 +130,9 @@
         </form>
 
         <div id="doneBox" class="card done" hidden>
-            <h2>已送出 ✅</h2>
-            <p>主辦審核通過後就會出現在你的選手頁上。</p>
-            <p><a href="">再填一位</a></p>
+            <h2>收到了，謝謝！</h2>
+            <p>主辦確認後會更新到你的選手頁，可能需要幾天，請耐心等候。</p>
+            <p>想修改的話，重新填一次就可以。</p>
         </div>
     </main>
 

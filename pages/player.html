@@ -40,15 +40,18 @@
             align-self: start;
             margin: 16px;
             border-radius: 14px;
+            position: relative;
+            z-index: 1;
             box-shadow: 0 6px 20px rgba(0,0,0,.18);
         }
         body.has-avatar > .player-header {
-            grid-column: 2; grid-row: 1; align-self: start;
-            margin: 16px 0 0 0; padding: 12px 16px; border-radius: 14px 0 0 14px;
+            grid-column: 1 / -1; grid-row: 1; align-self: start;
+            margin: 16px 0 0 0; padding: 12px 16px 12px calc(max(160px, 26%) + 4px); border-radius: 0;
         }
-        body.has-avatar > .player-header + .section { grid-column: 2; grid-row: 2; min-width: 0; }
+        body.has-avatar > .player-header + .section { grid-column: 2; grid-row: 2; min-width: 0; padding-top: 8px; }
         @media (max-width: 640px) {
             body.has-avatar { display: block; }
+            body.has-avatar > .player-header { padding-left: 16px; }
             body.has-avatar > .player-avatar { width: calc(100% - 32px); }
         }
         .player-header-text { flex: 1; min-width: 0; }

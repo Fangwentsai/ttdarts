@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>填寫選手資料 | TTDarts</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="../images/favicon.ico">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+        }
+        header {
+            background: #101A2C;
+            color: #fff;
+            padding: 16px 20px;
+        }
+        header a { color: #D4A845; text-decoration: none; font-weight: 700; }
+        header h1 { margin: 6px 0 0; font-size: 1.3rem; }
+        main { max-width: 560px; margin: 0 auto; padding: 16px; }
+        .card {
+            background: #fff;
+            border: 1px solid #e3e6ec;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        label { display: block; font-weight: 700; margin-bottom: 6px; }
+        .hint { font-size: .85rem; color: #666; margin: 4px 0 0; line-height: 1.5; }
+        select, textarea {
+            width: 100%;
+            font-size: 16px;
+            padding: 10px;
+            border: 1px solid #ccd2dc;
+            border-radius: 8px;
+            background: #fff;
+            font-family: inherit;
+        }
+        select + select { margin-top: 8px; }
+        textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+        .counter { text-align: right; font-size: .8rem; color: #888; margin-top: 4px; }
+        .counter.over { color: #c0392b; font-weight: 700; }
+        .photo-btn {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #149E96;
+            color: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .photo-btn input { display: none; }
+        .preview { margin-top: 12px; }
+        .preview img { max-width: 200px; width: 100%; border-radius: 10px; display: block; }
+        .msg { font-size: .9rem; margin-top: 8px; }
+        .msg.err { color: #c0392b; }
+        .msg.ok { color: #1e8449; }
+        button[type=submit] {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border: 0;
+            border-radius: 10px;
+            background: #D4A845;
+            color: #101A2C;
+            cursor: pointer;
+        }
+        button[type=submit]:disabled { opacity: .5; cursor: default; }
+        .notice { font-size: .82rem; color: #666; line-height: 1.6; }
+        .done { text-align: center; padding: 32px 16px; }
+        .done h2 { color: #1e8449; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="../">← TTDarts 條通盃</a>
+        <h1>填寫選手照片與簡介</h1>
+    </header>
+
+    <main>
+        <form id="profileForm" novalidate>
+            <div class="card">
+                <label for="teamSelect">1. 找到你自己</label>
+                <select id="teamSelect" required>
+                    <option value="">選擇隊伍…</option>
+                </select>
+                <select id="nickSelect" required disabled>
+                    <option value="">選擇暱稱…</option>
+                </select>
+                <p class="hint">找不到自己的名字請聯絡主辦。</p>
+            </div>
+
+            <div class="card">
+                <label>2. 上傳照片</label>
+                <label class="photo-btn">選擇照片<input type="file" id="photoInput" accept="image/*"></label>
+                <p class="hint">直式照片最好看，會完整顯示、不會裁切。照片上不要有電話、LINE ID 等聯絡資訊。</p>
+                <div id="photoMsg" class="msg"></div>
+                <div id="preview" class="preview" hidden><img id="previewImg" alt="預覽"></div>
+            </div>
+
+            <div class="card">
+                <label for="bioInput">3. 自我介紹</label>
+                <textarea id="bioInput" maxlength="120" placeholder="例如：我是宅男，但我有令你聞風喪膽的酒量和鏢技。"></textarea>
+                <div id="counter" class="counter">0 / 80</div>
+                <p class="hint">80 字以內，最多三行，想換行的地方直接換行。不要放電話、LINE ID、地址。</p>
+            </div>
+
+            <div class="card">
+                <div class="cf-turnstile" id="cfBox"></div>
+                <p class="notice">照片和簡介會公開在 TTDarts 網站的選手頁上，送出即代表同意公開。送出後需經主辦審核才會上線；想撤下或修改，再填一次或聯絡主辦。</p>
+                <button type="submit" id="submitBtn">送出審核</button>
+                <div id="submitMsg" class="msg"></div>
+            </div>
+        </form>
+
+        <div id="doneBox" class="card done" hidden>
+            <h2>已送出 ✅</h2>
+            <p>主辦審核通過後就會出現在你的選手頁上。</p>
+            <p><a href="">再填一位</a></p>
+        </div>
+    </main>
+
+    <script>
+        // Cloudflare Turnstile 的 site key（公開值，可以放在前端）。
+        // secret key 只放在 Vercel 環境變數 TURNSTILE_SECRET_KEY。
+        const TURNSTILE_SITE_KEY = '1x00000000000000000000AA'; // 測試用 key，正式 key 申請後替換
+
+        const BIO_MAX = 80;
+        const MIN_WIDTH = 400;   // 寬度太小的照片放大會糊
+        const OUT_WIDTH = 720;   // 跟 api/submit-profile.js 一致
+
+        const teamSelect = document.getElementById('teamSelect');
+        const nickSelect = document.getElementById('nickSelect');
+        const photoInput = document.getElementById('photoInput');
+        const photoMsg = document.getElementById('photoMsg');
+        const preview = document.getElementById('preview');
+        const previewImg = document.getElementById('previewImg');
+        const bioInput = document.getElementById('bioInput');
+        const counter = document.getElementById('counter');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitMsg = document.getElementById('submitMsg');
+
+        let roster = {};
+        let photoData = null;   // 縮好的 JPEG data URL
+        let turnstileToken = '';
+
+        function renderTurnstile() {
+            if (!window.turnstile || typeof turnstile.render !== 'function') return setTimeout(renderTurnstile, 200);
+            turnstile.render('#cfBox', {
+                sitekey: TURNSTILE_SITE_KEY,
+                callback: t => { turnstileToken = t; },
+                'expired-callback': () => { turnstileToken = ''; },
+                'error-callback': () => { turnstileToken = ''; }
+            });
+        }
+        renderTurnstile();
+
+        fetch('../data/player.json')
+            .then(r => r.json())
+            .then(data => {
+                roster = data;
+                Object.keys(roster).forEach(team => teamSelect.add(new Option(team, team)));
+            })
+            .catch(() => { submitMsg.textContent = '名單載入失敗，請重新整理'; submitMsg.className = 'msg err'; });
+
+        teamSelect.addEventListener('change', () => {
+            nickSelect.length = 1;
+            const players = roster[teamSelect.value] || [];
+            players.forEach(n => nickSelect.add(new Option(n, n)));
+            nickSelect.disabled = !players.length;
+        });
+
+        function countChars(s) { return [...s].length; }
+        bioInput.addEventListener('input', () => {
+            const n = countChars(bioInput.value);
+            counter.textContent = `${n} / ${BIO_MAX}`;
+            counter.classList.toggle('over', n > BIO_MAX);
+        });
+
+        // 第一關照片審核在瀏覽器做：確認是圖片、解析度夠，縮到寬 720 再上傳。
+        // 重新畫到 canvas 也會順便去掉 EXIF（拍攝地點等）。
+        photoInput.addEventListener('change', async () => {
+            photoData = null;
+            preview.hidden = true;
+            photoMsg.textContent = '';
+            photoMsg.className = 'msg';
+            const file = photoInput.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                photoMsg.textContent = '請選擇圖片檔';
+                photoMsg.className = 'msg err';
+                return;
+            }
+            try {
+                const bmp = await createImageBitmap(file);
+                if (bmp.width < MIN_WIDTH) {
+                    photoMsg.textContent = `照片解析度太低（寬 ${bmp.width}px，至少要 ${MIN_WIDTH}px），請換一張或傳原圖`;
+                    photoMsg.className = 'msg err';
+                    return;
+                }
+                const scale = Math.min(1, OUT_WIDTH / bmp.width);
+                const w = Math.round(bmp.width * scale);
+                const h = Math.round(bmp.height * scale);
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                canvas.getContext('2d').drawImage(bmp, 0, 0, w, h);
+                photoData = canvas.toDataURL('image/jpeg', 0.88);
+                previewImg.src = photoData;
+                preview.hidden = false;
+                const ratio = h / w;
+                photoMsg.textContent = ratio < 1 ? '照片 OK（橫式照片在選手頁會顯得比較小，建議用直式）' : '照片 OK';
+                photoMsg.className = 'msg ok';
+            } catch (e) {
+                photoMsg.textContent = '這張照片無法讀取，請換一張（iPhone 可以先截圖再上傳）';
+                photoMsg.className = 'msg err';
+            }
+        });
+
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            submitMsg.className = 'msg err';
+            const bio = bioInput.value.trim();
+            if (!teamSelect.value || !nickSelect.value) return (submitMsg.textContent = '請先選擇隊伍和暱稱');
+            if (!photoData && !bio) return (submitMsg.textContent = '請上傳照片或填寫自我介紹');
+            if (countChars(bio) > BIO_MAX) return (submitMsg.textContent = `自我介紹請在 ${BIO_MAX} 字以內`);
+            if (bio.split('\n').length > 3) return (submitMsg.textContent = '自我介紹最多三行');
+            if (!turnstileToken) return (submitMsg.textContent = '請先完成真人驗證');
+
+            submitBtn.disabled = true;
+            submitMsg.className = 'msg';
+            submitMsg.textContent = '送出中…';
+            try {
+                const r = await fetch('/api/submit-profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        team: teamSelect.value,
+                        nick: nickSelect.value,
+                        bio,
+                        image: photoData,
+                        turnstileToken
+                    })
+                });
+                const data = await r.json().catch(() => ({}));
+                if (!r.ok) throw new Error(data.error || '送出失敗，請稍後再試');
+                document.getElementById('profileForm').hidden = true;
+                document.getElementById('doneBox').hidden = false;
+                window.scrollTo(0, 0);
+            } catch (err) {
+                submitMsg.className = 'msg err';
+                submitMsg.textContent = err.message;
+                // token 只能用一次，失敗後要重新驗證
+                if (window.turnstile) turnstile.reset('#cfBox');
+                turnstileToken = '';
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -297,29 +297,29 @@
         const { playerKey, displayName } = resolveIdentity(clickedName, clickedTeam);
         const playerName = displayName || clickedName;
 
-        // 選手個人頭像與簡介，key 為「隊伍|暱稱」。照片放 images/players/。
-        const PLAYER_PROFILES = {
-            '普力獅|阿修': {
-                avatar: '../images/players/axiu.webp',
-                bio: '我是宅男，但我有令你聞風喪膽的酒量和鏢技。\n對了，這是我參加 2087 The World 的照片，菜雞們我們未來見'
-            }
-        };
-        (function renderProfile() {
-            const prof = PLAYER_PROFILES[`${clickedTeam}|${clickedName}`]
-                || (!clickedTeam && Object.entries(PLAYER_PROFILES).find(([k]) => k.split("|")[1] === clickedName)?.[1]);
-            if (!prof) return;
-            if (prof.avatar) {
-                const img = document.getElementById('playerAvatar');
-                img.src = prof.avatar;
-                img.alt = playerName;
-                img.hidden = false;
-                document.body.classList.add('has-avatar');
-            }
-            if (prof.bio) {
-                const bio = document.getElementById('playerBio');
-                bio.textContent = prof.bio;
-                bio.hidden = false;
-            }
+        // 選手個人照片與簡介：data/profiles/<id>.json，id = sha256("隊名|暱稱") 前 12 碼
+        // （跟 api/submit-profile.js 同一套算法）。沒有檔案就維持原樣。
+        (async function renderProfile() {
+            if (!clickedName || !clickedTeam || !window.crypto?.subtle) return;
+            try {
+                const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${clickedTeam}|${clickedName}`));
+                const id = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 12);
+                const r = await fetch(`../data/profiles/${id}.json`);
+                if (!r.ok) return;
+                const prof = await r.json();
+                if (prof.avatar) {
+                    const img = document.getElementById('playerAvatar');
+                    img.src = prof.avatar;
+                    img.alt = playerName;
+                    img.hidden = false;
+                    document.body.classList.add('has-avatar');
+                }
+                if (prof.bio) {
+                    const bio = document.getElementById('playerBio');
+                    bio.textContent = prof.bio;
+                    bio.hidden = false;
+                }
+            } catch (e) { /* 沒有個人資料就算了 */ }
         })();
 
         function fmtPct(v) {

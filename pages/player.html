@@ -24,13 +24,26 @@
             align-items: center;
             justify-content: space-between;
         }
-        .player-avatar {
-            height: 140px;
-            width: auto;
-            border-radius: 8px;
-            border: 2px solid rgba(255,255,255,.6);
-            flex-shrink: 0;
-            margin-right: 14px;
+        /* 有個人照片時：照片佔左欄，跨「標題列＋生涯成績」兩列，完整顯示不裁切；
+           之後的區塊（鳳凰歷屆紀錄）回到全寬。手機版改成照片置頂。 */
+        body.has-avatar {
+            display: grid;
+            grid-template-columns: minmax(160px, 26%) 1fr;
+        }
+        body.has-avatar > * { grid-column: 1 / -1; }
+        body.has-avatar > .player-avatar {
+            grid-column: 1;
+            grid-row: 1 / 3;
+            width: 100%;
+            height: auto;
+            display: block;
+            align-self: start;
+        }
+        body.has-avatar > .player-header { grid-column: 2; grid-row: 1; }
+        body.has-avatar > .player-header + .section { grid-column: 2; grid-row: 2; min-width: 0; }
+        @media (max-width: 640px) {
+            body.has-avatar { display: block; }
+            body.has-avatar > .player-avatar { width: 100%; }
         }
         .player-header-text { flex: 1; min-width: 0; }
         .player-bio {
@@ -158,8 +171,8 @@
     </style>
 </head>
 <body>
+    <img id="playerAvatar" class="player-avatar" hidden alt="">
     <div class="player-header">
-        <img id="playerAvatar" class="player-avatar" hidden alt="">
         <div class="player-header-text">
             <h1><img id="phoenixLevelIcon" class="phoenix-level-icon" hidden alt=""><span id="playerName">選手成績表</span></h1>
             <div class="subtitle">TTDarts・個人生涯成績</div>
@@ -268,6 +281,7 @@
                 img.src = prof.avatar;
                 img.alt = playerName;
                 img.hidden = false;
+                document.body.classList.add('has-avatar');
             }
             if (prof.bio) {
                 const bio = document.getElementById('playerBio');

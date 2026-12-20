@@ -7608,7 +7608,7 @@
         "隊名": "老地方棒棒",
         "主場店家名稱": "老地方 OLD PLACE BAR",
         "主場地址": "台北市中山區林森北路119巷79",
-        "登記人數": "10 人"
+        "登記人數": "13 人"
       },
       "players": [
         {
@@ -7897,6 +7897,33 @@
           },
           "level": 14,
           "class": "A"
+        },
+        {
+          "nick_raw": "小祁",
+          "nick": "小祁",
+          "realName": "祁正祥",
+          "card": "懶惰先生",
+          "rating": 10.54,
+          "level": 10,
+          "class": "B"
+        },
+        {
+          "nick_raw": "學長",
+          "nick": "學長",
+          "realName": "楊承憲",
+          "card": "學長",
+          "rating": 8.27,
+          "level": 8,
+          "class": "B"
+        },
+        {
+          "nick_raw": "小宇",
+          "nick": "小宇",
+          "realName": "顏宇",
+          "card": "風妓股長",
+          "rating": 7.89,
+          "level": 7,
+          "class": "C"
         }
       ]
     }

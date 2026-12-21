@@ -1,0 +1,31 @@
+# main 有新 commit（包含 merge PR）就自動部署到 Vercel 正式站。
+# 需要 repo secret：VERCEL_TOKEN（主辦在 Vercel Account Settings → Tokens 建立）。
+# 從 GitHub checkout 部署，只會上傳 git 裡的檔案，私人資料不會被帶上去。
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: team_wWOJfeqBmW2TinxcLtaeKP7f
+      VERCEL_PROJECT_ID: prj_GzNRMQ2ie66MwNhkg4Xk7cIDdVQp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check token
+        run: |
+          if [ -z "${{ secrets.VERCEL_TOKEN }}" ]; then
+            echo "::error::尚未設定 VERCEL_TOKEN secret"; exit 1
+          fi
+      - run: npx --yes vercel@latest deploy --prod --yes --token "${{ secrets.VERCEL_TOKEN }}"

@@ -1,0 +1,9 @@
+# 不上傳到 Vercel：私人資料、金鑰、本機設定。
+# vercel CLI 從本機部署時不看 .gitignore，沒列在這裡的檔案都會被公開。
+data/private
+.google_token.json
+credentials.json
+*.pdf
+.claude
+.env*
+node_modules

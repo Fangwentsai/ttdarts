@@ -42,7 +42,7 @@
 
 1. 到 GitHub 的 Pull requests，標題是「選手資料：隊名 暱稱」，內文有照片和簡介
 2. 確認是本人、內容沒問題 → Merge；有問題 → Close
-3. Merge 後要部署才會上線：主辦跑 `./scripts/deploy.sh`。可以累積幾筆再一起部署
+3. Merge 後會**自動部署**（GitHub Actions，約 1～2 分鐘），不用再手動部署。可以到 repo 的 Actions 分頁看進度，紅叉代表失敗，請通知主辦
 
 同一位選手重送，會覆蓋舊資料；只改簡介不傳照片，會保留原本的照片。
 
@@ -105,5 +105,8 @@ node -e "console.log(require('./api/submit-profile.js').profileId('普力獅','�
 【安全規定】
 - repo 是公開的，電話、LINE ID、地址一律不能上傳。
 - 不要把任何 token 或金鑰貼到對話或寫進檔案。
-- 不需要部署，push 或 merge 後由主辦部署上線。
+- main 有任何更新（merge 或 push）都會自動部署上線，所以 merge／push 之前一定要確認內容正確。
+- merge 或 push 後，用 gh run list --workflow deploy.yml --limit 1 確認部署結果是 success；失敗就把 gh run view --log-failed 的內容給我看，不要自己重試或改設定。
+- 不要動 .github/workflows/、.vercelignore、vercel.json、api/ 這些部署和後端檔案。
+- 不要 commit credentials.json、.google_token.json、data/private/ 或任何金鑰檔。
 ```

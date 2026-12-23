@@ -2185,6 +2185,10 @@ function showMatchDetails(gameUrl) {
     iframe.onload = function() {
         try {
             var doc = iframe.contentWindow.document;
+            // 框內換頁（例如賽果點名字到選手介紹）時，先縮回再量高度並捲回頂端，
+            // 否則會沿用上一頁的高度和捲動位置，看到一片空白
+            iframe.style.height = '';
+            scrollWrap.scrollTop = 0;
             var updateHeight = function() {
                 var h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight, doc.body.offsetHeight);
                 iframe.style.height = h + 20 + 'px'; // 加一點緩衝避免裁切

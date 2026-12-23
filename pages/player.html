@@ -63,6 +63,8 @@
                 grid-column: 1 / -1; padding: 0 16px 16px; margin-top: 4px;
             }
         }
+        .back-link { display: inline-block; padding: 2px 0 8px; color: #f0c75e; font-size: 13px; text-decoration: none; }
+        .back-link[hidden] { display: none; }
         .player-header-text { flex: 1; min-width: 0; }
         .player-bio {
             font-size: 13px;
@@ -206,6 +208,7 @@
     <img id="playerAvatar" class="player-avatar" hidden alt="">
     <div class="player-header">
         <div class="player-header-text">
+            <a id="backToResult" class="back-link" href="#" hidden>← 返回賽果</a>
             <h1><img id="phoenixLevelIcon" class="phoenix-level-icon" hidden alt=""><span id="playerName">選手成績表</span></h1>
             <div class="subtitle">TTDarts・個人生涯成績</div>
             <div id="playerBio" class="player-bio" hidden></div>
@@ -296,6 +299,13 @@
 
         const { playerKey, displayName } = resolveIdentity(clickedName, clickedTeam);
         const playerName = displayName || clickedName;
+
+        // 從賽果頁點名字進來的，給一個返回鍵（彈窗裡沒有瀏覽器的上一頁）
+        if (/^https?:\/\/[^/]+\/game_result\//.test(document.referrer) && document.referrer.startsWith(location.origin)) {
+            const back = document.getElementById('backToResult');
+            back.hidden = false;
+            back.addEventListener('click', e => { e.preventDefault(); history.back(); });
+        }
 
         // 選手個人照片與簡介：data/profiles/<id>.json，id = sha256("隊名|暱稱") 前 12 碼
         // （跟 api/submit-profile.js 同一套算法）。沒有檔案就維持原樣。

@@ -8,7 +8,7 @@
  * 主隊在左、客隊在右，跟分紙同方向。
  *
  * 頁面要提供：
- *   ttMeta   = { date, venue, home, away, types: {1:'單人 Count Up', ...} }
+ *   ttMeta   = { date, venue, home, away, types: {1:'單人 Count Up', ...}, linkPlayers: true 時名字可點 }
  *   ttSets   = [{ set, home:[...], away:[...], winner:'home'|'away' }, ...]
  *   ttAwards = { home:[{name,tb,hat,wh,bed}], away:[...] }
  */
@@ -40,13 +40,22 @@ function ttEsc(t) {
     return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+// 選手名字。有給 team 就連到選手介紹頁（賽果頁通常開在彈窗 iframe 裡，直接在原框跳轉）；
+// 後台預覽、demo 不給 team，維持純文字
+function ttPlayer(name, team) {
+    if (!team || !name) return ttEsc(name);
+    return '<a class="player-link" href="/pages/player.html?name=' + encodeURIComponent(name)
+        + '&amp;team=' + encodeURIComponent(team) + '">' + ttEsc(name) + '</a>';
+}
+
 // 四人賽兩行、每行兩人；雙人賽一行用逗號隔開
-function ttNames(list) {
+function ttNames(list, team) {
+    const names = part => part.map(n => ttPlayer(n, team)).join(', ');
     if (list.length >= 4) {
-        return '<div class="nm n4">' + ttEsc(list.slice(0, 2).join(', ')) + '<br>' + ttEsc(list.slice(2).join(', ')) + '</div>';
+        return '<div class="nm n4">' + names(list.slice(0, 2)) + '<br>' + names(list.slice(2)) + '</div>';
     }
-    if (list.length === 3) return '<div class="nm n3">' + ttEsc(list.join(', ')) + '</div>';
-    return '<div class="nm">' + ttEsc(list.join(', ')) + '</div>';
+    if (list.length === 3) return '<div class="nm n3">' + names(list) + '</div>';
+    return '<div class="nm">' + names(list) + '</div>';
 }
 
 function ttCmpRow(label, h, a) {
@@ -78,7 +87,8 @@ function renderTTResult(meta, sets, awards) {
     const strip = side => sets.map(s => '<i class="sg ' + (s.winner === side ? (side === 'home' ? 'on-h' : 'on-a') : 'off') + '" style="flex:1">'
         + (s.winner === side ? s.set : '') + '</i>').join('');
 
-    const cell = (s, side) => '<td class="pl' + (s.winner === side ? ' win' : '') + '">' + ttNames(s[side]) + '</td>';
+    const linkTeam = side => meta.linkPlayers ? meta[side] : '';
+    const cell = (s, side) => '<td class="pl' + (s.winner === side ? ' win' : '') + '">' + ttNames(s[side], linkTeam(side)) + '</td>';
 
     // 統計：每位選手的出賽局數、勝局數，加上三黑
     const statRows = side => {
@@ -92,7 +102,7 @@ function renderTTResult(meta, sets, awards) {
             p.tb = a.tb || 0; p.hat = a.hat || 0; p.wh = a.wh || 0; p.bed = a.bed || 0;
         });
         return Object.values(map).sort((x, y) => y.won - x.won || y.played - x.played)
-            .map(p => '<tr><td>' + ttEsc(p.name) + '</td><td>' + p.played + '</td><td>' + p.won + '</td>'
+            .map(p => '<tr><td>' + ttPlayer(p.name, linkTeam(side)) + '</td><td>' + p.played + '</td><td>' + p.won + '</td>'
                 + ['tb', 'hat', 'wh', 'bed'].map(k => '<td' + (p[k] ? ' class="aw"' : '') + '>' + (p[k] || '') + '</td>').join('') + '</tr>').join('');
     };
     const statHead = '<tr><th>選手</th><th>出賽</th><th>勝局</th><th>三黑</th><th>HAT</th><th>白馬</th><th>床</th></tr>';

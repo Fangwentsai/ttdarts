@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>賽果 | TTDarts 條通飛鏢聯賽</title>
     <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="/styles/common/game_result.css">
+    <link rel="stylesheet" href="/styles/common/game_result.css?v=20261223">
     <link rel="stylesheet" href="/styles/common/match-result.css?v=20261207">
     <style>.tt-stat td.aw { color:#B8892E; font-weight:bold; } .tt-stat td, .tt-stat th { text-align:center; } .tt-stat td:first-child, .tt-stat th:first-child { text-align:left; }
     .tt-msg { max-width:760px; margin:40px auto; text-align:center; color:#666; font-size:15px; }</style>
@@ -18,7 +18,7 @@
     -->
     <div class="container" id="matchResult"><div class="tt-msg">載入中…</div></div>
 <script src="/config/config.js?v=20261207"></script>
-<script src="/js/tt_result.js?v=20261207"></script>
+<script src="/js/tt_result.js?v=20261223"></script>
 <script>
 (async function () {
     const root = document.getElementById('matchResult');
@@ -54,7 +54,7 @@
             if (side) aw[side].push({ name: r[3], hat: +r[4] || 0, wh: +r[5] || 0, bed: +r[6] || 0, tb: +r[7] || 0 });
         });
         document.title = gameId + ' 賽果：' + home + ' vs. ' + away + ' | TTDarts';
-        renderTTResult({ date: rows[0][0], venue: ttVenue(home), home, away, types }, sets, aw);
+        renderTTResult({ date: rows[0][0], venue: ttVenue(home), home, away, types, linkPlayers: true }, sets, aw);
     } catch (e) {
         console.error(e);
         msg('賽果讀取失敗，請稍後再試');

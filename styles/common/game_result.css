@@ -275,6 +275,8 @@ body {
 .player-link {
     color: inherit;
     cursor: pointer;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
 }
 
 .player-link:active {

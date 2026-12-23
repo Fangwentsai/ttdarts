@@ -30,7 +30,7 @@
 
 | 想做的事 | 修改的檔案 |
 |---|---|
-| 新增或修改戰報、新聞 | `pages/news.html` |
+| 新增或修改戰報、新聞 | `pages/news.html`（寫法見 [NEWS_REPORT.md](NEWS_REPORT.md)） |
 | 修改隊伍介紹、店家資訊、隊員名單 | `pages/shops.html` |
 | 更新選手資料 | `data/roster.json`、`data/player.json` |
 | 換隊徽 | `images/teams/<隊伍代號>.webp`（256×256，webp 格式） |

@@ -765,7 +765,7 @@ function generateMatchesHTML(matches) {
                 <div class="match ${clickableClass}${isPlayoff ? ' playoff-match' : ''}" ${dataAttr}>
                     <div class="match-header">
                         <span class="match-code">${match.gameCode}</span>
-                        <span class="match-venue">${match.venue ? `@${match.venue}` : ''}</span>
+                        <span class="match-venue">${match.venue ? `地點：${match.venue}` : ''}</span>
                     </div>
                     <div class="match-teams">
                         <div class="team team1">

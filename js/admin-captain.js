@@ -29,7 +29,10 @@ async function captainApi(body) {
     }
 }
 
+let closeTimer = null; // 送出申請後的倒數；換到別的畫面就取消
+
 function captainPanel(...children) {
+    clearInterval(closeTimer);
     const panel = document.getElementById('captainPanel');
     panel.replaceChildren(...children);
     panel.style.display = children.length ? 'block' : 'none';
@@ -67,6 +70,22 @@ async function initCaptain() {
     showCaptain(r.user, r.member);
 }
 
+/** 送出申請後倒數 5 秒關閉視窗；瀏覽器不准網頁自己關視窗時，改回首頁 */
+function startCloseCountdown() {
+    let left = 5;
+    const note = el('p', { className: 'close-note' });
+    const show = () => { note.textContent = `已送出，${left} 秒後自動關閉`; };
+    show();
+    document.querySelector('#captainPanel h2').after(note);
+    closeTimer = setInterval(() => {
+        left -= 1;
+        if (left > 0) return show();
+        clearInterval(closeTimer);
+        window.close();
+        setTimeout(() => location.replace('/'), 300);
+    }, 1000);
+}
+
 function showCaptain(user, member) {
     if (member && member.status === 'approved') {
         window.__captain = member;
@@ -78,7 +97,7 @@ function showCaptain(user, member) {
         captainPanel(
             el('h2', { textContent: '等待主辦核准' }),
             el('p', { textContent: `${member.team} ${member.role} ${member.nick}` }),
-            el('p', { textContent: '核准後重新整理這一頁，就能登錄自己隊的比賽。' }),
+            el('p', { textContent: '核准後再用 LINE 登入，就能登錄自己隊的比賽。' }),
             el('button', { type: 'button', className: 'btn login-btn', textContent: '重新整理', onclick: initCaptain }),
             el('button', { type: 'button', className: 'captain-link', textContent: '修改申請', onclick: () => showApplyForm(user, member) }),
             switchAccount()
@@ -115,7 +134,11 @@ async function showApplyForm(user, old = {}) {
         submit.disabled = true;
         const r = await captainApi({ action: 'apply', team: team.value, role: role.value, nick: nick.value });
         submit.disabled = false;
-        if (r.status === 'success') return showCaptain(user, r.member);
+        if (r.status === 'success') {
+            showCaptain(user, r.member);
+            startCloseCountdown();
+            return;
+        }
         error.textContent = r.message;
         error.style.display = 'block';
     };

@@ -8,7 +8,7 @@
     <meta name="robots" content="noindex, nofollow">
     
     <!-- 外部 CSS 檔案 -->
-    <link rel="stylesheet" href="styles/admin.css?v=20261224">
+    <link rel="stylesheet" href="styles/admin.css?v=20261224b">
     
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,20 +16,24 @@
 <body class="login-mode">
     <!-- 登入頁面 -->
     <div class="login-container" id="loginContainer">
-        <div class="header">
-            <h1>TTDarts</h1>
-            <p>比賽管理系統</p>
-        </div>
-        
         <!-- 隊長申請／等待核准，由 js/admin-captain.js 產生 -->
         <div id="captainPanel"></div>
 
         <div id="loginChoices">
-        <a class="line-btn" href="/api/line-login">用 LINE 登入</a>
-        <p class="login-note">隊長、副隊長請用這個</p>
-        <div class="error-message" id="lineMessage"></div>
-        <div class="login-divider"></div>
+        <div class="header">
+            <h1>隊長登入</h1>
+            <p>登入後可登錄自己隊的比賽</p>
+        </div>
 
+        <!-- LINE 規定按鈕只能用官方綠色、白色圖示，不要改色 -->
+        <a class="line-btn" href="/api/line-login">
+            <span class="line-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#fff" d="M32 15c-11 0-20 7-20 15.800 0 7.800 7 14.400 16.500 15.600 1.300.3 1.500.9 1.300 2.200l-.5 3c-.2 1 .8 1.300 1.600.9C38 48.500 52 40.500 52 30.800 52 22 43 15 32 15z"/><text x="32" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#06c755">LINE</text></svg></span>
+            使用 LINE 登入
+        </a>
+        <div class="error-message" id="lineMessage"></div>
+
+        <details class="admin-login">
+        <summary>主辦登入</summary>
         <form id="loginForm">
             <div class="form-group">
                 <label for="password">主辦密碼</label>
@@ -42,6 +46,7 @@
                 密碼錯誤！
             </div>
         </form>
+        </details>
         </div>
     </div>
 
@@ -276,7 +281,7 @@
     <script src="../js/scoresheet-camera.js"></script>
     <script src="../js/admin-ocr.js?v=20261224b"></script>
     <script src="../js/admin-bind-card.js?v=20261224"></script>
-    <script src="../js/admin-captain.js?v=20261224"></script>
+    <script src="../js/admin-captain.js?v=20261224b"></script>
 
     <!-- 新增隊員功能 -->
     <script>

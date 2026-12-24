@@ -133,11 +133,11 @@
 .match .match-teams .team1 .score{grid-column:2}
 .match .match-teams .vs{grid-column:3}
 .match .match-teams .team2 .score{grid-column:4}
-/* 斜切遮罩：上窄下寬、左右對稱；寬度上限讓比分和店名不會被壓到 */
-.match .team-logo{--s:calc(var(--h) * 2);--cut:calc(var(--h) * .42);position:absolute;top:0;width:min(34.5%,var(--s));height:100%;overflow:hidden;opacity:.82;filter:saturate(.75)}
-.match .team1 .team-logo{left:0;--shift:calc(var(--cut) * -.25);clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% 100%,0 100%)}
-.match .team2 .team-logo{right:0;--shift:calc(var(--cut) * .25);clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%)}
-.match .team-logo img{position:absolute;width:var(--s);height:var(--s);max-width:none;left:calc(50% - var(--s) / 2 + var(--shift));top:calc(var(--h) / 2 - var(--s) * var(--y) / 100)}
+/* 斜向淡出遮罩：上窄下寬、左右對稱，邊緣漸層融進卡片；寬度上限讓比分和店名不會被壓到 */
+.match .team-logo{--s:calc(var(--h) * 2);--end:calc(100% - var(--h) * .29);--fade:linear-gradient(var(--dir),#000 calc(var(--end) - var(--h) * .4),transparent var(--end));position:absolute;top:0;width:min(37%,var(--s));height:100%;overflow:hidden;opacity:.82;filter:saturate(.75);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+.match .team1 .team-logo{left:0;--dir:73deg;--shift:calc(var(--h) * -.13)}
+.match .team2 .team-logo{right:0;--dir:-73deg;--shift:calc(var(--h) * .13)}
+.match .team-logo img{--w:calc(var(--h) * var(--zoom));position:absolute;width:var(--w);height:var(--w);max-width:none;left:calc(50% - var(--w) / 2 + var(--shift));top:calc(var(--h) / 2 - var(--w) * var(--y) / 100)}
 @media (max-width:600px){.match{--h:56px}.match .match-teams{grid-template-columns:minmax(0,1fr) 26px 44px 26px minmax(0,1fr)}}
 @media (max-width:350px){.match{--h:52px}}
 .overlay.active { display: block }

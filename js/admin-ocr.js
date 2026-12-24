@@ -181,20 +181,17 @@
     function logOcrResult(data) {
         try {
             const game = window.currentGame || (typeof currentGame !== 'undefined' ? currentGame : null);
-            if (!game || typeof SCRIPT_URL === 'undefined') return;
-            fetch(SCRIPT_URL, {
-                method: 'POST',
-                mode: 'cors',
-                headers: { 'Content-Type': 'text/plain' },
-                body: JSON.stringify({
-                    action: 'logOcrResult',
-                    gameCode: game.id,
-                    homeTeam: game.home,
-                    awayTeam: game.away,
-                    timestamp: new Date().toISOString(),
-                    result: data,
-                }),
-            }).catch(err => console.warn('⚠️ OCR 記錄寫入失敗（不影響辨識結果使用）:', err.message));
+            if (!game) return;
+            postToAdminApi({
+                action: 'logOcrResult',
+                gameCode: game.id,
+                homeTeam: game.home,
+                awayTeam: game.away,
+                timestamp: new Date().toISOString(),
+                result: data,
+            }).then(r => {
+                if (r.status !== 'success') console.warn('⚠️ OCR 記錄寫入失敗（不影響辨識結果使用）:', r.message);
+            });
         } catch (err) {
             console.warn('⚠️ OCR 記錄組裝失敗（不影響辨識結果使用）:', err.message);
         }

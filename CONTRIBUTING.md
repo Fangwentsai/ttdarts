@@ -21,7 +21,7 @@
 ## 後台（登錄比賽成績、新增隊員）
 
 後台網址：https://ttdarts.com/pages/admin.html
-帳號密碼請向管理者索取，**不要寫進 GitHub 上的任何檔案**（這個 repo 是公開的）。
+後台密碼請向管理者索取，**不要寫進 GitHub 上的任何檔案**（這個 repo 是公開的）。
 詳細操作請看 [ADMIN_GUIDE.md](ADMIN_GUIDE.md)。
 
 ---

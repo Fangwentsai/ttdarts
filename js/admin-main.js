@@ -106,16 +106,18 @@ function initializeLogin() {
     loginForm.addEventListener('submit', async function(e) {
         e.preventDefault();
         
-        const username = document.getElementById('username').value.trim();
-        const password = document.getElementById('password').value;
-        
-        // 只存雜湊值，原始碼裡不放明碼
-        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(username + ':' + password));
-        const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-        if (hex === '1dd1b1717a79522ee360c8802f03b1f3063f1c35064a553eb04ef334c5494f18') {
+        // 密碼由伺服器驗證（api/save-game.js），通過後留在記憶體供寫入時帶上
+        const btn = loginForm.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        window.__adminPass = document.getElementById('password').value;
+        const result = await postToAdminApi({ action: 'ping' });
+        btn.disabled = false;
+
+        if (result.status === 'success') {
             showAdminDashboard();
         } else {
-            showLoginError('帳號或密碼錯誤！');
+            window.__adminPass = '';
+            showLoginError(result.message || '登入失敗');
         }
     });
 }
@@ -155,7 +157,7 @@ function logout() {
     document.getElementById('adminDashboard').style.display = 'none';
     
     // 清空表單
-    document.getElementById('username').value = '';
+    window.__adminPass = '';
     document.getElementById('password').value = '';
     
     // 重置所有資料
@@ -1074,12 +1076,7 @@ async function saveToTTGas(payload) {
     const original = saveBtn ? saveBtn.textContent : '';
     try {
         if (saveBtn) { saveBtn.textContent = '保存中...'; saveBtn.disabled = true; }
-        const response = await fetch(SCRIPT_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain' }, // 避免 CORS 預檢
-            body: JSON.stringify(payload)
-        });
-        const result = JSON.parse(await response.text());
+        const result = await postToAdminApi(payload);
         if (result.status !== 'success') throw new Error(result.message || '保存失敗');
 
         markAsSaved();
@@ -1135,313 +1132,6 @@ document.addEventListener('change', e => {
     e.target.closest('td').className = '';
     markAsChanged();
 });
-
-// 保存到 Google Sheets（包含 HTML 和選手統計）
-async function saveToGoogleSheetsWithHTML(gameData) {
-    const saveBtn = document.querySelector('.save-btn');
-    if (!saveBtn) {
-        console.error('❌ 找不到保存按鈕');
-        await showCustomAlert('❌ 系統錯誤：找不到保存按鈕', 'error');
-        return;
-    }
-    const originalText = saveBtn.textContent;
-    
-    try {
-        // 顯示載入狀態
-        saveBtn.textContent = '保存中...';
-        saveBtn.disabled = true;
-        
-        console.log('準備保存資料：', gameData);
-        
-        // 生成時間戳記 (GMT+8)
-        const now = new Date();
-        const gmt8Time = new Date(now.getTime() + (8 * 60 * 60 * 1000)).toISOString();
-        const formattedTime = gmt8Time.replace('T', ' ').replace(/\.\d{3}Z$/, '').replace(/:/g, '-');
-        const gameCode = gameData.gameId;
-        
-        // 收集Admin格式的資料用於HTML生成
-        const adminFormatData = collectAdminData();
-        
-        // 生成完整的 HTML 文件（類似 g89.html 格式）
-        const previewGenerator = new GameResultPreviewGenerator();
-        const htmlContent = previewGenerator.generateFullHTML(adminFormatData);
-        
-        // 計算選手統計資料
-        const playerStats = computePlayerStats(gameData);
-        
-        // 準備寫入 Google Sheets 的資料
-        const sheetsData = {
-            ...gameData,
-            htmlContent: htmlContent,
-            htmlSheetName: `${gameCode}.html`,
-            playerStats: playerStats,
-            timestamp: formattedTime,
-            gameDate: adminFormatData.gameDate // 傳遞日期給 GAS 判斷賽季
-        };
-        
-        // Google Apps Script Web App URL
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbwc0hluYss4hWb4dDGzSi9sQy4Cy8eEtuPN4C5pa4eLq2FE1J5PKQZAEFWoTGpfAthsmg/exec';
-        
-        console.log('發送請求到：', scriptURL);
-        console.log('HTML 工作表名稱：', sheetsData.htmlSheetName);
-        
-        const response = await fetch(scriptURL, {
-            method: 'POST',
-            mode: 'cors',
-            headers: {
-                'Content-Type': 'text/plain',
-            },
-            body: JSON.stringify(sheetsData)
-        });
-        
-        console.log('收到回應：', response.status, response.statusText);
-        
-        if (response.ok) {
-            const resultText = await response.text();
-            console.log('回應內容：', resultText);
-            
-            try {
-                const result = JSON.parse(resultText);
-                if (result.status === 'success') {
-                    markAsSaved();
-                    
-                    // 讀取 GAS 伺服器端的 GitHub 上傳結果（GAS 已自動處理上傳，不需要前端再次上傳）
-                    const githubUpload = result.githubUpload;
-                    if (githubUpload && githubUpload.status === 'success') {
-                        console.log('✅ GitHub 上傳成功（由 GAS 伺服器端處理）:', githubUpload);
-                    } else if (githubUpload) {
-                        console.warn('⚠️ GitHub 上傳失敗，但 Google Sheets 保存成功:', githubUpload);
-                    }
-                    
-                    // 構建成功訊息
-                    let successMessage = `✅ 比賽資料已成功保存！\n\n比賽：${result.gameId}\nHTML 工作表：${sheetsData.htmlSheetName}\n時間：${formattedTime}`;
-                    
-                    if (githubUpload && githubUpload.status === 'success') {
-                        successMessage += `\n\n✅ 已上傳到 GitHub: ${githubUpload.filePath}`;
-                    } else if (githubUpload && githubUpload.status === 'error') {
-                        successMessage += `\n\n⚠️ GitHub 上傳失敗: ${githubUpload.message || '未知錯誤'}`;
-                    }
-                    
-                    successMessage += `\n\n頁面將自動關閉...`;
-                    
-                    await showCustomAlert(successMessage, 'success');
-                    console.log('保存成功：', result);
-                    
-                    // 延遲 1 秒後關閉分頁
-                    setTimeout(() => {
-                        window.close();
-                    }, 1000);
-                } else {
-                    throw new Error(result.message || '保存失敗');
-                }
-            } catch (parseError) {
-                console.error('解析回應失敗：', parseError);
-                // 如果無法解析 JSON，但狀態碼是 200，可能還是成功了
-                if (resultText.includes('success') || resultText.includes('成功') || resultText.includes('"status":"success"')) {
-                    markAsSaved();
-                    await showCustomAlert(`✅ 比賽資料已保存完成！\n\nHTML 工作表：${sheetsData.htmlSheetName}\n\n頁面將自動關閉...`, 'success');
-                    
-                    // 延遲 1 秒後關閉分頁
-                    setTimeout(() => {
-                        window.close();
-                    }, 1000);
-                } else {
-                    throw new Error('伺服器回應格式錯誤：' + resultText.substring(0, 100));
-                }
-            }
-        } else {
-            const errorText = await response.text();
-            console.error('HTTP 錯誤：', response.status, errorText);
-            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-        }
-        
-    } catch (error) {
-        console.error('保存到 Google Sheets 失敗：', error);
-        
-        let errorMessage = '保存失敗！';
-        if (error.message.includes('Failed to fetch') || error.message.includes('Load failed')) {
-            errorMessage += '\n\n可能原因：\n1. 網路連線問題\n2. Google Apps Script 未正確部署\n3. 跨域請求被阻擋';
-        } else {
-            errorMessage += '\n\n錯誤資訊：' + error.message;
-        }
-        
-        await showCustomAlert(errorMessage, 'error');
-        
-        // 降級保存到本地存儲
-        const confirmResult = await showCustomConfirm('是否改為保存到本地存儲？');
-        if (confirmResult) {
-            await saveToLocalStorage(gameData);
-        }
-    } finally {
-        // 恢復按鈕狀態
-        saveBtn.textContent = originalText;
-        saveBtn.disabled = false;
-    }
-}
-
-// 保存到 Google Sheets（原始版本，保留作為備用）
-async function saveToGoogleSheets(gameData) {
-    const saveBtn = document.querySelector('.save-btn');
-    if (!saveBtn) {
-        console.error('❌ 找不到保存按鈕');
-        await showCustomAlert('❌ 系統錯誤：找不到保存按鈕', 'error');
-        return;
-    }
-    const originalText = saveBtn.textContent;
-    
-    try {
-        // 顯示載入狀態
-        saveBtn.textContent = '保存中...';
-        saveBtn.disabled = true;
-        
-        console.log('準備保存資料：', gameData);
-        
-        // Google Apps Script Web App URL
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbwc0hluYss4hWb4dDGzSi9sQy4Cy8eEtuPN4C5pa4eLq2FE1J5PKQZAEFWoTGpfAthsmg/exec';
-        
-        console.log('發送請求到：', scriptURL);
-        
-        const response = await fetch(scriptURL, {
-            method: 'POST',
-            mode: 'cors',
-            headers: {
-                'Content-Type': 'text/plain', // 改為 text/plain 避免 CORS 預檢
-            },
-            body: JSON.stringify(gameData)
-        });
-        
-        console.log('收到回應：', response.status, response.statusText);
-        
-        if (response.ok) {
-            const resultText = await response.text();
-            console.log('回應內容：', resultText);
-            
-            try {
-                const result = JSON.parse(resultText);
-                if (result.status === 'success') {
-                    markAsSaved();
-                    await showCustomAlert(`✅ 比賽資料已成功保存！\n\n比賽：${result.gameId}\n時間：${new Date(result.timestamp).toLocaleString()}\n\n頁面將自動關閉...`, 'success');
-                    console.log('保存成功：', result);
-                    
-                    // 延遲 1 秒後關閉分頁
-                    setTimeout(() => {
-                        window.close();
-                    }, 1000);
-                } else {
-                    throw new Error(result.message || '保存失敗');
-                }
-            } catch (parseError) {
-                console.error('解析回應失敗：', parseError);
-                // 如果無法解析 JSON，但狀態碼是 200，可能還是成功了
-                if (resultText.includes('success') || resultText.includes('成功') || resultText.includes('"status":"success"')) {
-                    markAsSaved();
-                    await showCustomAlert('✅ 比賽資料已保存完成！\n\n頁面將自動關閉...', 'success');
-                    
-                    // 延遲 1 秒後關閉分頁
-                    setTimeout(() => {
-                        window.close();
-                    }, 1000);
-                } else {
-                    throw new Error('伺服器回應格式錯誤：' + resultText.substring(0, 100));
-                }
-            }
-        } else {
-            const errorText = await response.text();
-            console.error('HTTP 錯誤：', response.status, errorText);
-            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-        }
-        
-    } catch (error) {
-        console.error('保存到 Google Sheets 失敗：', error);
-        
-        let errorMessage = '保存失敗！';
-        if (error.message.includes('Failed to fetch') || error.message.includes('Load failed')) {
-            errorMessage += '\n\n可能原因：\n1. 網路連線問題\n2. Google Apps Script 未正確部署\n3. 跨域請求被阻擋';
-        } else {
-            errorMessage += '\n\n錯誤資訊：' + error.message;
-        }
-        
-        await showCustomAlert(errorMessage, 'error');
-        
-        // 降級保存到本地存儲
-        const confirmResult = await showCustomConfirm('是否改為保存到本地存儲？');
-        if (confirmResult) {
-            await saveToLocalStorage(gameData);
-        }
-    } finally {
-        // 恢復按鈕狀態
-        saveBtn.textContent = originalText;
-        saveBtn.disabled = false;
-    }
-}
-
-// 計算選手統計資料（給 GAS 寫入 data 頁籤用）
-function computePlayerStats(gameData) {
-    const stats = { away: [], home: [] };
-    
-    ['away', 'home'].forEach(team => {
-        // 收集該隊所有出場選手
-        const playerMap = {};
-        
-        for (let i = 1; i <= TOTAL_SETS; i++) {
-            const key = `${team}-${i}`;
-            const players = gameData.selectedPlayers[key] || [];
-            if (!players.length) continue;
-            
-            // 判斷比賽類型。
-            //
-            // ⚠️ 這裡原本寫死 (i >= 6 && i <= 10)，漏掉 SET13（Cricket 雙人賽）、
-            //    SET14（Team Cricket）、SET16（四人賽 Cricket），三者全被算成 01。
-            //    這份統計會直接 POST 給 GAS 寫進試算表 data 分頁，所以錯的是
-            //    試算表而不是頁面——頁面的 type 是 preview_generator 的
-            //    getSetType() 產的，那支一直是對的。兩條路徑各算各的才會對不起來。
-            //    結果：第一屆 116 位出賽 10 局以上的選手有 107 位拆分錯誤。
-            //
-            //    現在直接共用 getSetType()，不要再維護第二份規則。
-            const isCR = previewGenerator.getSetType(i) !== '01';
-            const isWin = gameData.winLoseData[i] === team;
-            const isFirstAttack = gameData.firstAttackData[i] === team;
-            
-            players.forEach(name => {
-                if (!name) return;
-                if (!playerMap[name]) {
-                    playerMap[name] = { name, p01: 0, w01: 0, pCR: 0, wCR: 0, total: 0, wins: 0, fa: 0 };
-                }
-                const p = playerMap[name];
-                p.total++;
-                if (isWin) p.wins++;
-                if (isFirstAttack) p.fa++;
-                if (isCR) {
-                    p.pCR++;
-                    if (isWin) p.wCR++;
-                } else {
-                    p.p01++;
-                    if (isWin) p.w01++;
-                }
-            });
-        }
-        
-        stats[team] = Object.values(playerMap);
-    });
-    
-    return stats;
-}
-
-// 保存到本地存儲（降級方案）
-async function saveToLocalStorage(gameData) {
-    try {
-        const storageKey = `gameData_${gameData.gameId}_${new Date().getTime()}`;
-        localStorage.setItem(storageKey, JSON.stringify(gameData));
-        
-        markAsSaved();
-        await showCustomAlert(`✅ 比賽資料已保存到本地存儲！\n\n存儲鍵：${storageKey}\n\n請稍後手動上傳或重新嘗試線上保存。`, 'success');
-        
-        console.log('本地保存成功：', storageKey, gameData);
-    } catch (error) {
-        console.error('本地保存失敗：', error);
-        await showCustomAlert('❌ 本地保存也失敗了！請檢查瀏覽器設定。', 'error');
-    }
-}
 
 // ===== 資料收集功能 =====
 // 📊 收集admin系統的所有數據

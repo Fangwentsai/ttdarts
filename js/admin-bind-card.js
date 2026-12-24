@@ -191,20 +191,16 @@ async function confirmBind(team, player, cSeq) {
 
         const content = JSON.stringify(_bindCards, null, 2) + '\n';
 
-        // 走跟「新增隊員」相同的路徑：GAS 代寫回 GitHub。
-        // no-cors 收不到回應，所以下面的成功提示是樂觀更新——與新增隊員一致。
-        const GAS_URL = 'https://script.google.com/macros/s/AKfycbwc0hluYss4hWb4dDGzSi9sQy4Cy8eEtuPN4C5pa4eLq2FE1J5PKQZAEFWoTGpfAthsmg/exec';
-        await fetch(GAS_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain' },
-            body: JSON.stringify({
-                action: 'uploadToGitHub',
-                filePath: BIND_CARDS_PATH,
-                content,
-                commitMessage: `🎴 綁定卡片 ${team} ${player} → ${p.card}`,
-            }),
+        const result = await postToAdminApi({
+            action: 'uploadToGitHub',
+            filePath: BIND_CARDS_PATH,
+            content,
+            commitMessage: `🎴 綁定卡片 ${team} ${player} → ${p.card}`,
         });
+        if (result.status !== 'success') {
+            delete _bindCards.teams[team][player];
+            throw new Error(result.message || '寫入失敗');
+        }
 
         alert(`✅ 已綁定\n${player} → ${p.card}`);
         renderBindList(team);

@@ -772,7 +772,7 @@ function generateMatchesHTML(matches) {
                             ${teamLogoHtml(match.team2)}
                             <div class="score${+match.score2 < +match.score1 ? ' score-lose' : ''}">${match.score2 || ''}</div>
                         </div>
-                        <div class="vs">${showPreview ? '<span class="mp-tag">Preview</span>' : ''}<span class="vs-label">vs</span></div>
+                        <div class="vs"><span class="vs-label${showPreview ? ' vs-big' : ''}">vs</span></div>
                         <div class="team team2">
                             ${teamLogoHtml(match.team1)}
                             <div class="score${+match.score1 < +match.score2 ? ' score-lose' : ''}">${match.score1 || ''}</div>
@@ -896,14 +896,6 @@ function generateMatchesHTML(matches) {
                 margin-top: -3px;
             }
 
-            .mp-tag {
-                font-size: 15px;
-                color: #101a2c;
-                font-weight: 700;
-                letter-spacing: 0.5px;
-                margin-bottom: 1px;
-                line-height: 1.1;
-            }
 
             .vs-label {
                 font-size: 12.5px;
@@ -945,10 +937,6 @@ function generateMatchesHTML(matches) {
                     margin-top: -5px;
                 }
 
-                .mp-tag {
-                    font-size: 13.5px;
-                    margin-bottom: 0;
-                }
 
                 .vs-label {
                     font-size: 11px;

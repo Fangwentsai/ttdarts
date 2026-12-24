@@ -28,8 +28,53 @@
         }
         return lineupsPromise;
     };
-    const captain = () => mePromise || (mePromise = api('/api/captain').then(r =>
-        (r.status === 'success' && r.member && r.member.status === 'approved') ? r.member : null));
+    const captain = () => mePromise || (mePromise = api('/api/captain').then(r => {
+        if (r.status === 'success') rememberUser(r);
+        paintUser();
+        return (r.status === 'success' && r.member && r.member.status === 'approved') ? r.member : null;
+    }));
+
+    // ===== 選單：登入後「登入」換成名字和登出 =====
+    // 名字記在這支手機，只用來顯示；沒登入過的訪客不必為了選單多打一次伺服器
+    const USER_KEY = 'ttUser';
+    function rememberUser(r) {
+        try {
+            if (r.user) localStorage.setItem(USER_KEY, JSON.stringify({ name: (r.member && r.member.nick) || r.user.name || '已登入', ok: !!r.member && r.member.status === 'approved' }));
+            else localStorage.removeItem(USER_KEY);
+        } catch (e) { /* 無痕模式：選單維持「登入」 */ }
+    }
+    function savedUser() {
+        try { return JSON.parse(localStorage.getItem(USER_KEY)); } catch (e) { return null; }
+    }
+    async function logout() {
+        if (!confirm('要登出嗎？')) return;
+        const r = await api('/api/captain', { action: 'logout' });
+        if (r.status !== 'success') return alert(r.message);
+        rememberUser({ user: null });
+        location.reload();
+    }
+    function paintUser() {
+        const user = savedUser();
+        const login = document.getElementById('navLogin'), side = document.querySelector('.sidebar-btn.admin-link');
+        const old = document.getElementById('navUser');
+        if (old) old.remove();
+        if (login) {
+            login.style.display = user ? 'none' : '';
+            login.parentElement.classList.toggle('signed-in', !!user);
+            if (user) login.after(el('div', { id: 'navUser' },
+                // 核准過的到賽程頁；還在等核准的到申請頁看進度
+                el('a', { href: 'javascript:void(0)', className: 'nav-name', textContent: user.name, onclick: () => (user.ok ? loadContent(SEASONS[CURRENT_SEASON].schedulePage) : window.open('pages/admin.html', '_blank')) }),
+                el('a', { href: 'javascript:void(0)', className: 'nav-logout', textContent: '登出', onclick: logout })));
+        }
+        if (side) {
+            side.textContent = user ? `登出（${user.name}）` : '登入';
+            side.onclick = user ? logout : () => window.open('pages/admin.html', '_blank');
+        }
+    }
+    /** main.js 載入首頁時呼叫；有登入紀錄才跟伺服器確認是不是還有效 */
+    window.initUserNav = () => { paintUser(); if (savedUser()) captain(); };
+    // 登入是開新分頁，原本這頁也要跟著換
+    window.addEventListener('storage', e => { if (e.key === USER_KEY) paintUser(); });
 
     function el(tag, props = {}, ...children) {
         const node = Object.assign(document.createElement(tag), props);
@@ -52,7 +97,7 @@
             hint.before(el('div', { className: 'lineup-bar' },
                 el('span', { textContent: `${me.team} ${me.role} ${me.nick}` }),
                 ...(me.admin ? [el('button', { type: 'button', textContent: testMode() ? '結束測試' : '測試模式', onclick: () => { sessionStorage.setItem('ttTest', testMode() ? '' : '1'); location.reload(); } })] : []),
-                el('button', { type: 'button', textContent: '登出', onclick: async () => { await api('/api/captain', { action: 'logout' }); location.reload(); } })));
+                el('button', { type: 'button', textContent: '登出', onclick: logout })));
         }
         if (me.admin && testMode()) return games.forEach(paintTest);
         const open = games.filter(g => {

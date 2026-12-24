@@ -76,3 +76,9 @@
 /* 管理員測試模式 */
 .test-menu { display: grid; gap: 10px; padding: 16px; }
 .test-menu button { min-height: 50px; border: 1px solid #ced4da; border-radius: 8px; background: #fff; color: #101a2c; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+
+/* 首頁上方選單：登入後的名字和登出 */
+#navUser { display: flex; justify-content: center; min-width: 0; background: #101a2c; }
+.mobile-quick-nav.signed-in { grid-template-columns: 1fr 1fr 1.7fr !important; }
+.mobile-quick-nav #navUser .nav-name { display: block; flex: 0 1 auto; min-width: 0; line-height: 40px; padding: 0 6px !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #f0d48a; }
+.mobile-quick-nav #navUser .nav-logout { flex: none; padding: 0 8px 0 6px !important; white-space: nowrap; }

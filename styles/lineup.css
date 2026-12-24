@@ -66,12 +66,15 @@
 .swap-tabs button.on { border-color: #101a2c; font-weight: 700; box-shadow: inset 0 -3px 0 #101a2c; }
 .swap-acts button.ok { background: #101a2c; border-color: #101a2c; color: #fff; font-weight: 700; }
 .swap-acts button:disabled { background: #e3e6ea; border-color: #e3e6ea; color: #555; cursor: default; }
-.score-back { display: block; width: 100%; margin-top: 6px; padding: 10px; border: 0; background: none; color: #555; font: inherit; font-size: 14px; cursor: pointer; }
 .award-table { width: calc(100% - 32px); margin: 14px 16px; border-collapse: collapse; table-layout: fixed; }
 .award-table th { padding: 6px 4px; font-size: 12px; text-align: center; color: #444; background: none; }
 .award-table th:first-child { width: 34%; text-align: left; font-size: 14px; color: #101a2c; overflow-wrap: anywhere; }
 .award-table td { padding: 4px; }
-.award-table input { width: 100%; height: 42px; box-sizing: border-box; border: 1px solid #ced4da; border-radius: 6px; background: #fff; color: #101a2c; font-size: 16px; text-align: center; }
+.award-table button { display: block; width: 100%; height: 44px; padding: 0; border: 1px solid #ced4da; border-radius: 6px; background: #fff; color: #767676; font: inherit; font-size: 16px; font-variant-numeric: tabular-nums; cursor: pointer; touch-action: manipulation; }
+.award-table button.has { border-color: #101a2c; background: #101a2c; color: #fff; font-weight: 700; }
+.award-table.minus button.has { border-color: #b3261e; background: #fff; color: #b3261e; }
+.award-table button:disabled { border-color: #e9ecef; cursor: default; }
+.award-empty { margin: 14px 16px; color: #555; font-size: 14px; }
 
 /* 管理員測試模式 */
 .test-menu { display: grid; gap: 10px; padding: 16px; }
@@ -82,3 +85,10 @@
 .mobile-quick-nav.signed-in { grid-template-columns: 1fr 1fr 1.7fr !important; }
 .mobile-quick-nav #navUser .nav-name { display: block; flex: 0 1 auto; min-width: 0; line-height: 40px; padding: 0 6px !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #f0d48a; }
 .mobile-quick-nav #navUser .nav-logout { flex: none; padding: 0 8px 0 6px !important; white-space: nowrap; }
+.score-tabs { flex: none; display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #dee2e6; background: #fff; }
+.score-tabs button { padding: 12px 8px; border: 0; border-bottom: 3px solid transparent; background: none; color: #555; font: inherit; font-size: 15px; cursor: pointer; }
+.score-tabs button.on { border-bottom-color: #101a2c; color: #101a2c; font-weight: 700; }
+.award-box { min-height: 100%; }
+.award-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px 0; color: #101a2c; font-size: 15px; }
+.award-bar span { flex: 1; color: #555; font-size: 12px; }
+.award-bar .swap-btn.on { border-color: #b3261e; color: #b3261e; font-weight: 700; }

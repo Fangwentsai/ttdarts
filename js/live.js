@@ -1,6 +1,6 @@
 /**
  * 比賽當晚的 LIVE
- *   - 主場隊長、副隊長：記分畫面（點勝方就存檔、臨時換人、最後填特殊獎送出）
+ *   - 主場隊長、副隊長：記分畫面（點勝方就存檔、臨時換人、隨時記特殊獎、最後送出）
  *   - 訪客：首頁賽程卡和賽程頁顯示 LIVE 與比分，每 20 秒更新
  * 依賴 js/lineup.js 的 ttUI、ttLineups。
  */
@@ -71,19 +71,22 @@
             return;
         }
 
-        let live = got.live, swap = null, saving = 0, queue = Promise.resolve();
+        let live = got.live, swap = null, minus = false, saving = 0, queue = Promise.resolve();
+        const KEYS = [['tb', '三黑'], ['hat', 'HAT'], ['wh', '白馬'], ['bed', '床']];
         const team = { home: live.home, away: live.away };
         const info = {};
         SIDES.forEach(s => { info[s] = window.ttUI.playerInfo(team[s], players[team[s]], ratings, full); });
 
         const score = el('b', { className: 'score-now' }), note = el('span', { className: 'score-note', ariaLive: 'polite' });
-        const body = el('div', { className: 'lineup-list' }), foot = el('div', { className: 'lineup-foot' });
+        const setsBox = el('div'), awardsBox = el('div', { className: 'award-box' });
+        const body = el('div', { className: 'lineup-list' }, setsBox, awardsBox), foot = el('div', { className: 'lineup-foot' });
+        const tabs = Object.fromEntries([['sets', '正式比賽'], ['awards', '特殊獎']].map(([k, textContent]) => [k, el('button', { type: 'button', textContent, onclick: () => jump(k) })]));
         box.replaceChildren(
             el('div', { className: 'lineup-head score-head' },
                 el('button', { type: 'button', className: 'lineup-close', ariaLabel: '關閉', textContent: '✕', onclick: close }),
                 el('div', { className: 'score-line' }, el('span', { textContent: team.home }), score, el('span', { textContent: team.away })), note,
                 ...(game.test ? [el('span', { className: 'score-note', textContent: '測試中，訪客看不到' })] : [])),
-            body, foot);
+            el('nav', { className: 'score-tabs', ariaLabel: '快速切換' }, ...Object.values(tabs)), body, foot);
 
         /** 先改畫面再存檔；一筆一筆照順序存，失敗就還原成伺服器上的狀態 */
         function save(change, apply) {
@@ -150,11 +153,10 @@
         }
 
         function draw() {
-            if (awarding) return;
             const played = live.sets.filter(s => s.winner).length;
             score.textContent = `${wins(live.sets, 'home')} : ${wins(live.sets, 'away')}`;
             note.textContent = saving ? '存檔中...' : live.started ? 'LIVE 中，點勝方就會存檔' : '點第一局的勝方，網站就會開始顯示 LIVE';
-            body.replaceChildren(...live.sets.map(s => {
+            setsBox.replaceChildren(...live.sets.map(s => {
                 const on = swap && swap.set === s.set;
                 return el('div', { className: 'score-set' },
                     el('div', { className: 'score-set-head' }, el('b', { textContent: `SET${s.set}` }), el('span', { textContent: TT_SET_TYPES[s.set] }),
@@ -165,57 +167,85 @@
                     }, el('span', { textContent: s[side].join('、') || '還沒填' }), ...(s.winner === side ? [el('small', { textContent: '勝' })] : [])))),
                     ...(on ? [swapPanel(s)] : []));
             }));
-            foot.replaceChildren(el('button', {
-                type: 'button', className: 'lineup-save', disabled: played < LineupRules.SETS || saving > 0,
-                textContent: played < LineupRules.SETS ? `已記 ${played}／${LineupRules.SETS} 局` : '下一步：填特殊獎', onclick: drawAwards
+            drawAwards();
+            const done = played === LineupRules.SETS;
+            const send = el('button', {
+                type: 'button', className: 'lineup-save', disabled: !done || saving > 0,
+                textContent: done ? '核對後送出正式賽果' : `已記 ${played}／${LineupRules.SETS} 局`, onclick: () => finish(send)
+            });
+            foot.replaceChildren(send);
+        }
+
+        // ===== 特殊獎：比賽中隨時點，點一下就存 =====
+        function drawAwards() {
+            const add = minus ? -1 : 1;
+            awardsBox.replaceChildren(el('div', { className: 'award-bar' },
+                el('b', { textContent: '特殊獎' }), el('span', { textContent: minus ? '點要扣掉的那一格' : '點一下加一次，馬上存檔' }),
+                el('button', { type: 'button', className: `swap-btn${minus ? ' on' : ''}`, ariaPressed: String(minus), textContent: minus ? '取消' : '扣一次', onclick: () => { minus = !minus; draw(); } })),
+            ...SIDES.map(side => {
+                const got = live.awards[side];
+                const names = [...new Set([...live.sets.flatMap(s => s[side]), ...Object.keys(got)])];
+                if (!names.length) return el('p', { className: 'award-empty', textContent: `${team[side]} 還沒有選手，先回到記分按「換人」填上` });
+                return el('table', { className: `award-table${minus ? ' minus' : ''}` },
+                    el('thead', {}, el('tr', {}, el('th', { textContent: team[side] }), ...KEYS.map(k => el('th', { textContent: k[1] })))),
+                    el('tbody', {}, ...names.map(n => el('tr', {}, el('th', { textContent: n }), ...KEYS.map(([k, label]) => {
+                        const times = (got[n] || {})[k] || 0;
+                        return el('td', {}, el('button', {
+                            type: 'button', className: times ? 'has' : '', disabled: minus && !times,
+                            ariaLabel: `${n} ${label} ${times} 次，${minus ? '扣' : '加'}一次`, textContent: times || (minus ? '' : '+'),
+                            onclick: () => {
+                                minus = false;
+                                save({ action: 'award', side, name: n, award: k, add }, () => { (got[n] = got[n] || {})[k] = times + add; });
+                            }
+                        }));
+                    })))));
             }));
         }
 
-        // ===== 特殊獎 =====
-        let awarding = false;
-        const awards = {};
-        const KEYS = [['tb', '三黑'], ['hat', 'HAT'], ['wh', '白馬'], ['bed', '床']];
-        function drawAwards() {
-            awarding = true;
-            note.textContent = '填每個人的次數，沒有就留空';
-            body.replaceChildren(...SIDES.map(side => {
-                const names = [...new Set(live.sets.flatMap(s => s[side]))];
-                return el('table', { className: 'award-table' },
-                    el('thead', {}, el('tr', {}, el('th', { textContent: team[side] }), ...KEYS.map(k => el('th', { textContent: k[1] })))),
-                    el('tbody', {}, ...names.map(n => {
-                        const a = awards[`${side}|${n}`] || (awards[`${side}|${n}`] = { side, name: n });
-                        return el('tr', {}, el('th', { textContent: n }), ...KEYS.map(([k, label]) => el('td', {}, el('input', {
-                            type: 'text', inputMode: 'numeric', maxLength: 2, value: a[k] || '', ariaLabel: `${n} ${label}`,
-                            oninput: e => { e.target.value = e.target.value.replace(/\D/g, ''); a[k] = Number(e.target.value) || 0; }
-                        }))));
-                    })));
-            }));
-            body.scrollTop = 0;
-            const send = el('button', { type: 'button', className: 'lineup-save', textContent: '送出正式賽果', onclick: () => finish(send) });
-            foot.replaceChildren(send, el('button', { type: 'button', className: 'score-back', textContent: '回到記分', onclick: () => { awarding = false; draw(); } }));
+        /** 看特殊獎、送出前先拿伺服器上最新的，副隊長可能也在記 */
+        async function reload() {
+            await queue;
+            const r = await call({ action: 'get' });
+            if (r.status === 'success' && !saving) live = r.live;
+            return r;
         }
+        // ===== 錨點：正式比賽跳到第一個還沒記的局，特殊獎跳到表格 =====
+        function jump(to) {
+            const next = live.sets.findIndex(s => !s.winner);
+            const target = to === 'awards' ? awardsBox : setsBox.children[Math.max(next, 0)];
+            body.scrollTop += target.getBoundingClientRect().top - body.getBoundingClientRect().top;
+            mark();
+            if (to === 'awards') reload().then(draw);
+        }
+        function mark() {
+            const inAwards = awardsBox.getBoundingClientRect().top - body.getBoundingClientRect().top < body.clientHeight / 2;
+            Object.entries(tabs).forEach(([k, b]) => {
+                const on = (k === 'awards') === inAwards;
+                b.classList.toggle('on', on);
+                b.setAttribute('aria-current', String(on));
+            });
+        }
+        body.addEventListener('scroll', mark, { passive: true });
 
         async function finish(btn) {
-            const rows = side => Object.values(awards).filter(a => a.side === side && KEYS.some(([k]) => a[k]) && live.sets.some(s => s[side].includes(a.name)))
-                .map(a => ({ name: a.name, tb: a.tb || 0, hat: a.hat || 0, wh: a.wh || 0, bed: a.bed || 0 }));
-            const list = { home: rows('home'), away: rows('away') };
-            const lines = [...list.home, ...list.away].map(a => `${a.name}：${KEYS.filter(([k]) => a[k]).map(([k, l]) => `${l} ${a[k]}`).join('、')}`);
-            if (!confirm(`${team.home} ${wins(live.sets, 'home')} : ${wins(live.sets, 'away')} ${team.away}\n\n特殊獎：${lines.length ? `\n${lines.join('\n')}` : '無'}\n\n送出後會計入排名，要更正請聯絡主辦。確定送出？${game.test ? '\n（測試：不會真的寫入）' : ''}`)) return;
             btn.disabled = true;
-            btn.textContent = '送出中...';
-            const r = await call({ action: 'finish', awards: list });
+            btn.textContent = '核對中...';
+            const latest = await reload();
+            draw();
+            if (latest.status !== 'success') return alert(latest.message);
+            const lines = SIDES.flatMap(side => Object.entries(live.awards[side]).map(([n, a]) => `${n}：${KEYS.filter(([k]) => a[k]).map(([k, l]) => `${l} ${a[k]}`).join('、')}`));
+            if (!confirm(`${team.home} ${wins(live.sets, 'home')} : ${wins(live.sets, 'away')} ${team.away}\n\n特殊獎：${lines.length ? `\n${lines.join('\n')}` : '無'}\n\n送出後會計入排名，要更正請聯絡主辦。確定送出？${game.test ? '\n（測試：不會真的寫入）' : ''}`)) return;
+            foot.querySelectorAll('button').forEach(b => { b.disabled = true; });
+            const r = await call({ action: 'finish' });
             if (r.status !== 'success') {
-                btn.disabled = false;
-                btn.textContent = '送出正式賽果';
+                draw();
                 return alert(r.message);
             }
             alert(game.test ? '測試完成，沒有寫入賽果，這場的測試資料也清掉了。' : '已送出，正式賽果和排名都更新了。');
             location.reload();
         }
 
-        // 從第一個還沒記的局開始
         draw();
-        const first = live.sets.findIndex(s => !s.winner);
-        if (first > 0 && body.children[first]) body.children[first].scrollIntoView({ block: 'start' });
+        jump('sets'); // 從第一個還沒記的局開始
     };
 })();

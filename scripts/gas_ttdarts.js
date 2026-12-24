@@ -355,7 +355,7 @@ function publicLineups() {
 }
 
 // ===== 比賽當晚記分（只有主場隊長、副隊長）=====
-// live:<場次> → { date, home, away, started, sets: [{ set, home, away, winner }] }
+// live:<場次> → { date, home, away, started, sets: [{ set, home, away, winner }], awards: { home: { 暱稱: { tb, hat, wh, bed } }, away } }
 // 逐局先記在這裡，15 局打完、填好特殊獎才一次寫進試算表，排名不會算到打一半的比賽
 var LIVE_PREFIX = 'live:';
 var LIVE_FROM_HOUR = 20;          // 比賽日 20:00 起可以記分
@@ -396,7 +396,7 @@ function openLive(d) {
 }
 
 function liveReply(live) {
-  return { status: 'success', live: { date: live.date, home: live.home, away: live.away, started: live.started, sets: live.sets } };
+  return { status: 'success', live: { date: live.date, home: live.home, away: live.away, started: live.started, sets: live.sets, awards: live.awards || { home: {}, away: {} } } };
 }
 
 function liveGet(d) {
@@ -404,9 +404,14 @@ function liveGet(d) {
 }
 
 // 一次只改一局的一件事，隊長和副隊長同時操作也不會互相蓋掉
-// change: { set, winner: 'home' | 'away' | null } 或 { set, side, names }
+// change: { set, winner: 'home' | 'away' | null } 或 { set, side, names }，特殊獎是 { award: 'hat', side, name, add: 1 | -1 }
 function liveSave(d) {
   var live = openLive(d), c = d.change || {};
+  if (c.award) {
+    addAward(live, c);
+    putLive(d.gameId, live);
+    return liveReply(live);
+  }
   var s = live.sets[c.set - 1];
   if (!s) throw new Error('局數錯誤');
   var need = SET_PLAYERS[c.set];
@@ -430,13 +435,26 @@ function liveSave(d) {
   return liveReply(live);
 }
 
+// 特殊獎一次加一或減一，兩個人同時記也都算得到
+function addAward(live, c) {
+  if (['tb', 'hat', 'wh', 'bed'].indexOf(c.award) < 0 || (c.side !== 'home' && c.side !== 'away') || (c.add !== 1 && c.add !== -1)) throw new Error('特殊獎格式錯誤');
+  var all = live.awards || (live.awards = { home: {}, away: {} });
+  var a = all[c.side][c.name];
+  if (c.add > 0 && !live.sets.some(function (s) { return s[c.side].indexOf(c.name) >= 0; })) throw new Error(c.name + ' 不在這場的名單，請先換人');
+  if (!a) a = all[c.side][c.name] = {};
+  a[c.award] = Math.min(Math.max(toInt(a[c.award]) + c.add, 0), 99);
+  if (!a.tb && !a.hat && !a.wh && !a.bed) delete all[c.side][c.name];
+}
+
 function liveFinish(d) {
   var live = openLive(d);
+  // 用比賽中逐次記下來的；舊版網頁會自己帶 awards 過來
+  var given = d.awards || { home: awardRows(live, 'home'), away: awardRows(live, 'away') };
   var awards = { home: [], away: [] };
   ['home', 'away'].forEach(function (side) {
-    ((d.awards || {})[side] || []).forEach(function (a) {
+    (given[side] || []).forEach(function (a) {
       var ok = live.sets.some(function (s) { return s[side].indexOf(a.name) >= 0; });
-      if (!ok) throw new Error('特殊獎有人這場沒有出賽，請重新整理');
+      if (!ok) throw new Error(a.name + ' 有特殊獎但這場沒有出賽，請先扣掉，或把人換回去');
       awards[side].push({ name: a.name, tb: toInt(a.tb), hat: toInt(a.hat), wh: toInt(a.wh), bed: toInt(a.bed) });
     });
   });
@@ -445,6 +463,11 @@ function liveFinish(d) {
   if (!TEST) return saveGame(game);
   validate(game);
   return testClear(d);
+}
+
+function awardRows(live, side) {
+  var all = (live.awards || {})[side] || {};
+  return Object.keys(all).map(function (n) { return { name: n, tb: all[n].tb, hat: all[n].hat, wh: all[n].wh, bed: all[n].bed }; });
 }
 
 // 清掉管理員在這一場的測試資料，不會動到正式的

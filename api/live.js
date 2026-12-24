@@ -4,7 +4,8 @@
  *   POST { action: 'get', gameId }                      → 目前記到哪裡
  *   POST { action: 'winner', gameId, set, winner }      → 點勝方（null 是清掉）
  *   POST { action: 'swap', gameId, set, side, names }   → 臨時換人
- *   POST { action: 'finish', gameId, awards }           → 填好特殊獎，寫成正式賽果
+ *   POST { action: 'award', gameId, side, name, award, add } → 特殊獎加一或減一（tb、hat、wh、bed）
+ *   POST { action: 'finish', gameId }                   → 寫成正式賽果（舊版網頁會帶 awards）
  *
  * 訪客看的 LIVE 走 GET /api/lineup。身分、主場、時間由 GAS 在鎖裡檢查。
  */
@@ -22,7 +23,7 @@ module.exports = async (req, res) => {
     const user = readSession(req);
     if (!user) return fail(res, 401, '請先用 LINE 登入');
 
-    const { action, gameId, set, winner, side, names, awards, test, team } = req.body || {};
+    const { action, gameId, set, winner, side, names, name, award, add, awards, test, team } = req.body || {};
     if (!/^G\d{1,3}$/.test(gameId || '')) return fail(res, 400, '場次格式錯誤');
     const base = { captain: user.sub, gameId, ...(test === true ? { test: true, team } : {}) }; // 管理員測試模式，GAS 會檢查
     let payload;
@@ -43,12 +44,17 @@ module.exports = async (req, res) => {
             if (names.some(n => !team.includes(n))) return fail(res, 400, '有選手不在名單上');
             payload = { ...base, action: 'liveSave', change: { set, side, names } };
         }
+    } else if (action === 'award') {
+        if (!SIDES.includes(side) || !['tb', 'hat', 'wh', 'bed'].includes(award) || ![1, -1].includes(add) || typeof name !== 'string' || !name || name.length > 30) {
+            return fail(res, 400, '特殊獎格式錯誤');
+        }
+        payload = { ...base, action: 'liveSave', change: { award, side, name, add } };
     } else if (action === 'finish') {
         const rows = v => (Array.isArray(v) ? v.slice(0, 30) : []).map(a => {
             const n = x => Math.min(Math.max(parseInt(x, 10) || 0, 0), 99);
             return { name: String((a || {}).name || ''), tb: n(a && a.tb), hat: n(a && a.hat), wh: n(a && a.wh), bed: n(a && a.bed) };
         });
-        payload = { ...base, action: 'liveFinish', awards: { home: rows((awards || {}).home), away: rows((awards || {}).away) } };
+        payload = { ...base, action: 'liveFinish', ...(awards ? { awards: { home: rows(awards.home), away: rows(awards.away) } } : {}) };
     } else {
         return fail(res, 400, '不支援的動作');
     }

@@ -3,6 +3,7 @@
  *
  *   GET                                → 公開狀態 { games: { G13: { home, away, sets? } } }
  *                                        home/away 是「存好了沒」；兩隊都存好才會有 sets
+ *                                        比賽中多 live: true，sets 帶每局 winner
  *   POST { action: 'mine', gameId }    → 隊長看自己隊存過的排陣
  *   POST { action: 'save', gameId, sets, confirmPublish } → 存排陣
  *
@@ -23,7 +24,7 @@ module.exports = async (req, res) => {
     if (req.method === 'GET') {
         const { httpStatus, result } = await callGas({ action: 'lineupPublic' });
         // 只快取成功的結果，擋住大量訪客同時打到 GAS
-        if (result.status === 'success') res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=20, stale-while-revalidate=40');
+        if (result.status === 'success') res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=15, stale-while-revalidate=25');
         return res.status(httpStatus).json(result);
     }
     if (req.method !== 'POST') return fail(res, 405, 'Method not allowed');

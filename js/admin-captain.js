@@ -3,8 +3,6 @@
  * 這裡只管畫面，權限由伺服器（api/captain.js、api/save-game.js）和 GAS 檢查。
  * 名字來自 LINE，是別人填的內容，一律用 textContent 放進畫面。
  */
-window.__captain = null; // 核准過的隊長登入時是 { team, role, nick }，主辦登入時是 null
-
 const LOGIN_MESSAGES = {
     cancel: '你取消了 LINE 登入。',
     expired: '登入逾時或換了瀏覽器，請在同一個瀏覽器再按一次「用 LINE 登入」。',
@@ -44,7 +42,6 @@ const switchAccount = () => el('button', { type: 'button', className: 'captain-l
 async function captainLogout() {
     const r = await captainApi({ action: 'logout' });
     if (r.status !== 'success') return alert(r.message);
-    window.__captain = null;
     captainPanel();
 }
 

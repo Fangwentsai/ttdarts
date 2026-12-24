@@ -51,6 +51,9 @@
     "api/lineup.js": {
       "maxDuration": 60
     },
+    "api/live.js": {
+      "maxDuration": 60
+    },
     "api/save-game.js": {
       "maxDuration": 60
     }

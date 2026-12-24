@@ -1,6 +1,7 @@
 /* 賽前排陣（js/lineup.js） */
 .lineup-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 10px; padding: 10px 14px; border-radius: 8px; background: #101a2c; color: #fff; font-size: 14px; font-weight: 700; }
-.lineup-bar button { padding: 6px 12px; border: 1px solid rgba(255,255,255,.5); border-radius: 6px; background: none; color: #fff; font: inherit; font-size: 12px; cursor: pointer; }
+.lineup-bar span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.lineup-bar button { flex: none; white-space: nowrap; padding: 6px 12px; border: 1px solid rgba(255,255,255,.5); border-radius: 6px; background: none; color: #fff; font: inherit; font-size: 12px; cursor: pointer; }
 .lineup-btn { padding: 8px 10px; border: 1px solid #101a2c; border-radius: 6px; background: #101a2c; color: #fff; font: inherit; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; }
 .lineup-btn.done { background: #fff; color: #101a2c; }
 

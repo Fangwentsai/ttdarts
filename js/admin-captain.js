@@ -93,7 +93,7 @@ function showCaptain(user, member) {
         captainPanel(
             el('h2', { textContent: '等待主辦核准' }),
             el('p', { textContent: `${member.team} ${member.role} ${member.nick}` }),
-            el('p', { textContent: '核准後再用 LINE 登入，就能在賽程頁排陣。' }),
+            el('p', { textContent: member.role === '管理員' ? '用主辦密碼進後台「隊長權限」核准後，再用 LINE 登入。' : '核准後再用 LINE 登入，就能在賽程頁排陣。' }),
             el('button', { type: 'button', className: 'btn login-btn', textContent: '重新整理', onclick: initCaptain }),
             el('button', { type: 'button', className: 'captain-link', textContent: '修改申請', onclick: () => showApplyForm(user, member) }),
             switchAccount()
@@ -141,7 +141,14 @@ async function showApplyForm(user, old = {}) {
     captainPanel(
         el('h2', { textContent: '申請隊長權限' }),
         el('p', { textContent: `${user.name}，請選擇你的隊伍和身分。主辦核准後，就能在賽程頁排陣。` }),
-        form, switchAccount()
+        form,
+        el('button', { type: 'button', className: 'captain-link', textContent: '我是主辦，不屬於任何隊伍', onclick: async () => {
+            if (!confirm('以主辦身分申請管理員？要用主辦密碼進後台核准。')) return;
+            const r = await captainApi({ action: 'apply', role: '管理員' });
+            if (r.status !== 'success') return alert(r.message);
+            showCaptain(user, r.member);
+        } }),
+        switchAccount()
     );
 }
 
@@ -181,7 +188,13 @@ async function initCaptainAdmin() {
 
 async function decideCaptain(m, decision, label) {
     if (!confirm(`${label}：${m.team} ${m.role} ${m.nick}（LINE 名稱：${m.name}）？`)) return;
-    const r = await postToAdminApi({ action: 'captainDecide', decision, sub: m.sub, team: m.team, role: m.role, nick: m.nick });
+    const decide = d => postToAdminApi({ action: 'captainDecide', decision: d, sub: m.sub, team: m.team, role: m.role, nick: m.nick });
+    let r = await decide(decision);
+    // 主辦身分的申請，核准就直接設為管理員
+    if (r.status === 'success' && decision === 'approve' && m.role === '管理員') {
+        r = await decide('admin');
+        if (r.status !== 'success') { alert(r.message); return initCaptainAdmin(); }
+    }
     if (r.status === 'success') renderMembers(r.members);
     else alert(r.message);
 }

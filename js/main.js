@@ -752,7 +752,7 @@ function generateMatchesHTML(matches) {
             }
             const dataAttr = hasScores
                 ? `data-game-url="${gameResultPath}"`
-                : showPreview ? `data-team1="${match.team2}" data-team2="${match.team1}"` : '';
+                : showPreview ? `data-team1="${match.team2}" data-team2="${match.team1}" data-game="${match.gameCode}"` : '';
             const clickableClass = hasScores
                 ? 'clickable-match'
                 : showPreview ? 'clickable-match preview-match' : '';
@@ -991,7 +991,7 @@ function generateMatchesHTML(matches) {
                     const team2 = this.getAttribute('data-team2');
                     console.log('點擊預覽比賽:', team1, 'vs', team2);
                     if (typeof openMatchPreview === 'function') {
-                        openMatchPreview(team1, team2);
+                        openMatchPreview(team1, team2, this.getAttribute('data-game'));
                     }
                 }
             });
@@ -2001,7 +2001,7 @@ async function loadScheduleData(page) {
 
             // 生成表格行
             tableContent += `
-                <tr id="match-${gameNumber}" class="${isPastMatch && hasScores ? 'clickable-match' : ''}">
+                <tr id="match-${gameNumber}" data-game="${match.gameNumber}" class="${isPastMatch && hasScores ? 'clickable-match' : ''}">
                     <td class="date-cell">${dateHtml}</td>
                     <td class="team-cell">${match.homeTeam}</td>
                     <td class="score-cell">${scoreContent}</td>
@@ -2033,6 +2033,9 @@ async function loadScheduleData(page) {
 
             // 設置表格行點擊事件
             setupMatchTableRows();
+
+            // 登入的隊長：自己隊的比賽出現排陣按鈕（js/lineup.js）
+            if (typeof initLineupSchedule === 'function') initLineupSchedule(scheduleData);
 
             // 重要: 重新初始化篩選功能
             debugLog('關鍵: 表格加載完成，延遲調用篩選功能初始化');

@@ -1457,21 +1457,36 @@ body {
 /* ===== 隊長 LINE 登入與核准 ===== */
 .line-btn {
     display: block;
-    width: 100%;
-    padding: 15px;
-    background: #06c755;
-    color: #fff;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: bold;
+    width: fit-content;
+    margin: 44px auto 0;
+    color: #101a2c;
+    font-size: 15px;
     text-align: center;
     text-decoration: none;
 }
-.line-btn:hover { background: #05b34c; }
-.login-note { margin-top: 10px; color: #666; font-size: 13px; text-align: center; }
-.login-divider { margin: 26px 0 18px; border-top: 1px solid #e0e0e0; }
+.line-icon {
+    position: relative;
+    display: block;
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: #06c755;
+    overflow: hidden;
+}
+.line-icon svg { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }
+.line-icon::before { content: ""; position: absolute; inset: 0; background: #000; opacity: 0; }
+.line-btn:hover .line-icon::before { opacity: .1; }
+.line-btn:active .line-icon::before { opacity: .3; }
+.line-btn:focus-visible, .admin-login summary:focus-visible { outline: 2px solid #101a2c; outline-offset: 6px; border-radius: 8px; }
+.admin-login { margin-top: 48px; }
+.admin-login summary { width: fit-content; margin: 0 auto; padding: 10px; color: #666; font-size: 13px; cursor: pointer; list-style: none; }
+.admin-login summary::-webkit-details-marker { display: none; }
+.admin-login[open] summary { margin-bottom: 12px; }
+@media (max-width: 480px) { .login-mode .login-container { min-height: 100vh; min-height: 100dvh; max-width: none; border-radius: 0; padding: 96px 32px 32px; box-shadow: none; } }
 #captainPanel { display: none; }
 #captainPanel h2 { font-size: 20px; color: #101a2c; margin-bottom: 10px; }
+#captainPanel .close-note { color: #101a2c; font-weight: 600; }
 #captainPanel p { color: #444; line-height: 1.6; margin-bottom: 16px; overflow-wrap: anywhere; }
 .captain-link {
     display: block;

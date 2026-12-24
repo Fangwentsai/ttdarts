@@ -220,10 +220,13 @@
     }
 
     // ========== 主要函數：開啟預覽 ==========
-    window.openMatchPreview = async function (team1, team2) {
+    window.openMatchPreview = async function (team1, team2, gameId) {
         console.log(`🔍 開啟比賽預覽: ${team1} vs ${team2}`);
         ensureCss();
         ensureModalDom();
+
+        // team1 是主隊。兩隊都排好就直接看公開的排陣，只有一隊好就在隊名下標「已排陣」
+        const lineupPromise = (gameId && typeof ttLineups === 'function') ? ttLineups() : Promise.resolve({});
 
         const card = document.getElementById('matchPreviewCard');
         const overlay = document.getElementById('matchPreviewOverlay');
@@ -249,11 +252,20 @@
         overlay.classList.add('visible');
         document.body.style.overflow = 'hidden';
 
-        const [players, statsMap, ratings] = await Promise.all([
+        const [lineups, players, statsMap, ratings] = await Promise.all([
+            lineupPromise,
             fetchPlayerJson(),
             fetchPersonalStats(),
             fetchRatings()
         ]);
+
+        const lineup = lineups[gameId] || {};
+        if (lineup.sets) {
+            closeMatchPreview();
+            openPublished(gameId);
+            return;
+        }
+        const badge = ready => (ready ? '<span class="mp-lineup">已排陣</span>' : '');
 
         const team1Players = players[team1] || [];
         const team2Players = players[team2] || [];
@@ -263,9 +275,9 @@
             <div class="mp-header">
                 <button class="mp-close" onclick="closeMatchPreview()">✕</button>
                 <div class="mp-vs-row">
-                    <div class="mp-team-box team1"><span class="mp-team-title">${team1}</span></div>
+                    <div class="mp-team-box team1"><span class="mp-team-title">${team1}</span>${badge(lineup.home)}</div>
                     <div class="mp-vs-center"><span class="mp-preview-label">PREVIEW</span><span class="mp-vs-badge">VS</span></div>
-                    <div class="mp-team-box team2"><span class="mp-team-title">${team2}</span></div>
+                    <div class="mp-team-box team2"><span class="mp-team-title">${team2}</span>${badge(lineup.away)}</div>
                 </div>
             </div>
             <div class="mp-body">

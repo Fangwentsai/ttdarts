@@ -48,6 +48,9 @@
     "api/captain.js": {
       "maxDuration": 60
     },
+    "api/lineup.js": {
+      "maxDuration": 60
+    },
     "api/save-game.js": {
       "maxDuration": 60
     }

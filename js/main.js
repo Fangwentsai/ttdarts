@@ -744,7 +744,8 @@ function generateMatchesHTML(matches) {
             let showPreview = false;
             if (!hasScores && match.date) {
                 const matchDate = parseDate(match.date);
-                const today = new Date();
+                // 到隔天早上 6 點才換日：比賽常打過午夜，LIVE 要還點得到
+                const today = new Date(Date.now() - 6 * 3600000);
                 today.setHours(0, 0, 0, 0);
                 if (matchDate && matchDate >= today) {
                     showPreview = true;
@@ -752,7 +753,7 @@ function generateMatchesHTML(matches) {
             }
             const dataAttr = hasScores
                 ? `data-game-url="${gameResultPath}"`
-                : showPreview ? `data-team1="${match.team2}" data-team2="${match.team1}" data-game="${match.gameCode}"` : '';
+                : showPreview ? `data-team1="${match.team2}" data-team2="${match.team1}" data-game="${match.gameCode}" data-date="${withSeasonYear(SEASONS[CURRENT_SEASON], match.date)}"` : '';
             const clickableClass = hasScores
                 ? 'clickable-match'
                 : showPreview ? 'clickable-match preview-match' : '';
@@ -1178,6 +1179,7 @@ async function loadMatches() {
             return;
         }
         displayMatches(data);
+        if (window.initLive) initLive();
     } catch (error) {
         console.error('載入比賽時發生錯誤:', error);
         if (showDemoMatches()) return;
@@ -2001,7 +2003,7 @@ async function loadScheduleData(page) {
 
             // 生成表格行
             tableContent += `
-                <tr id="match-${gameNumber}" data-game="${match.gameNumber}" class="${isPastMatch && hasScores ? 'clickable-match' : ''}">
+                <tr id="match-${gameNumber}" data-game="${match.gameNumber}" data-date="${match.date}" class="${isPastMatch && hasScores ? 'clickable-match' : ''}">
                     <td class="date-cell">${dateHtml}</td>
                     <td class="team-cell">${match.homeTeam}</td>
                     <td class="score-cell">${scoreContent}</td>
@@ -2035,7 +2037,7 @@ async function loadScheduleData(page) {
             setupMatchTableRows();
 
             // 登入的隊長：自己隊的比賽出現排陣按鈕（js/lineup.js）
-            if (typeof initLineupSchedule === 'function') initLineupSchedule(scheduleData);
+            if (typeof initLineupSchedule === 'function') initLineupSchedule(scheduleData).then(() => window.initLive && initLive());
 
             // 重要: 重新初始化篩選功能
             debugLog('關鍵: 表格加載完成，延遲調用篩選功能初始化');

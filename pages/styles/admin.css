@@ -1517,4 +1517,3 @@ body {
 #captainList h3 { margin: 18px 0 4px; font-size: 16px; }
 #captainList h3:first-child { margin-top: 0; }
 .captain-empty { color: #666; font-size: 14px; padding: 8px 0; }
-body.captain-mode #btnBindCard, body.captain-mode #btnCaptains, body.captain-mode .function-nav { display: none; }

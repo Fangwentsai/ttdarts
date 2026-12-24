@@ -67,13 +67,20 @@ function ttCmpRow(label, h, a) {
         + '<i style="width:' + (a / t * 100) + '%;background:var(--slate)"></i></div></div>';
 }
 
+// 還沒有正式賽果時的版面：賽前排陣，或主場正在記分的 LIVE（meta.live）
 function renderTTLineup(root, meta, sets) {
-    const side = (tag, team) => '<div class="side"><span class="tag">' + tag + '</span><span class="tname">' + ttEsc(team) + '</span></div>';
+    const won = k => sets.filter(s => s.winner === k).length;
+    const h = won('home'), a = won('away');
+    const side = (tag, team, mine, other) => '<div class="side"><span class="tag">' + tag + '</span><span class="tname">' + ttEsc(team) + '</span>'
+        + (meta.live ? '<span class="tscore ' + (mine >= other ? 'win' : 'lose') + '">' + mine + '</span>' : '') + '</div>';
+    const cell = (s, k) => '<td class="pl' + (s.winner === k ? ' win' : '') + '">' + ttNames(s[k], meta[k]) + '</td>';
     root.innerHTML = '<div class="head"><div class="meta"><b>' + ttEsc(meta.date) + '</b>' + (meta.venue ? ' ・ ' + ttEsc(meta.venue) : '') + '</div>'
-        + '<div class="scoreline">' + side('主場', meta.home) + '<div class="state" style="padding:0">排陣</div>' + side('客場', meta.away) + '</div></div>'
+        + '<div class="scoreline">' + side('主場', meta.home, h, a)
+        + (meta.live ? '<div class="state"><b class="tt-live">LIVE</b></div>' : '<div class="state" style="padding:0">排陣</div>')
+        + side('客場', meta.away, a, h) + '</div></div>'
         + '<div class="pane"><table class="g"><tr><th>賽局</th><th>' + ttEsc(meta.home) + '</th><th>' + ttEsc(meta.away) + '</th></tr>'
         + sets.map(s => '<tr><td class="st"><div class="l1"><b>SET' + s.set + '</b></div><div class="ty">' + ttEsc(TT_SET_TYPES[s.set]) + '</div></td>'
-            + '<td class="pl">' + ttNames(s.home, meta.home) + '</td><td class="pl">' + ttNames(s.away, meta.away) + '</td></tr>').join('') + '</table></div>';
+            + cell(s, 'home') + cell(s, 'away') + '</tr>').join('') + '</table></div>';
 }
 
 function renderTTResult(meta, sets, awards) {
@@ -81,7 +88,7 @@ function renderTTResult(meta, sets, awards) {
     if (!root) return;
     awards = awards || { home: [], away: [] };
 
-    // 賽前公開的排陣：同一個版面，只是還沒有比分、勝負和統計
+    // 賽前排陣或 LIVE：同一個版面，還沒有獎勵積分和統計
     if (meta.lineup) return renderTTLineup(root, meta, sets);
 
     const won = side => sets.filter(s => s.winner === side).length;

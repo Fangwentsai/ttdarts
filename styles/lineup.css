@@ -37,3 +37,37 @@
 /* preview 隊名下方的「已排陣」 */
 .mp-team-box:has(.mp-lineup) { flex-direction: column; }
 .mp-lineup { margin-top: 2px; font-size: 11px; line-height: 1.2; font-weight: 700; color: #f0d48a; }
+
+/* LIVE 標示（js/live.js） */
+.live-tag, .match .match-venue b.live-tag { display: inline-block; padding: 2px 7px; border-radius: 4px; background: #c8102e; color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: 1px; line-height: 1.3; text-shadow: none; margin-right: 0; }
+.match .venue-big .live-tag { width: fit-content; margin: 0 auto 2px; }
+.live-btn { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-height: 40px; padding: 2px 6px; border: 0; background: none; color: #101a2c; font: inherit; font-weight: 700; white-space: nowrap; cursor: pointer; }
+
+/* 主場記分 */
+.score-head { text-align: center; }
+.lineup-head .score-line { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; padding-left: 32px; }
+.lineup-head .score-line span { margin: 0; color: #fff; font-size: 14px; font-weight: 700; }
+.lineup-head .score-now { font-size: 24px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lineup-head .score-note { padding-left: 32px; color: #f0d48a; }
+.score-set { padding: 10px 16px 12px; border-bottom: 1px solid #e9ecef; }
+.score-set-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13px; }
+.score-set-head span { flex: 1; font-size: 12px; color: #666; }
+.swap-btn { padding: 7px 12px; border: 1px solid #ced4da; border-radius: 6px; background: #fff; color: #333; font: inherit; font-size: 12px; cursor: pointer; }
+.score-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.score-side { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; padding: 6px 8px; border: 1px solid #ced4da; border-radius: 8px; background: #fff; color: #222; font: inherit; font-size: 14px; font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; cursor: pointer; }
+.score-side.win { border-color: #101a2c; background: #101a2c; color: #fff; }
+.score-side.win small { flex: none; padding: 1px 6px; border-radius: 4px; background: #f0d48a; color: #101a2c; font-size: 11px; }
+.score-side.lose { color: #767676; font-weight: 400; }
+.swap-panel { margin-top: 10px; padding: 10px; border-radius: 8px; background: #f1f4f8; }
+.swap-panel .lineup-picks { padding: 10px 0; }
+.swap-tabs, .swap-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.swap-tabs button, .swap-acts button { min-height: 42px; border: 1px solid #ced4da; border-radius: 8px; background: #fff; color: #333; font: inherit; font-size: 13px; cursor: pointer; }
+.swap-tabs button.on { border-color: #101a2c; font-weight: 700; box-shadow: inset 0 -3px 0 #101a2c; }
+.swap-acts button.ok { background: #101a2c; border-color: #101a2c; color: #fff; font-weight: 700; }
+.swap-acts button:disabled { background: #e3e6ea; border-color: #e3e6ea; color: #555; cursor: default; }
+.score-back { display: block; width: 100%; margin-top: 6px; padding: 10px; border: 0; background: none; color: #555; font: inherit; font-size: 14px; cursor: pointer; }
+.award-table { width: calc(100% - 32px); margin: 14px 16px; border-collapse: collapse; table-layout: fixed; }
+.award-table th { padding: 6px 4px; font-size: 12px; text-align: center; color: #444; background: none; }
+.award-table th:first-child { width: 34%; text-align: left; font-size: 14px; color: #101a2c; overflow-wrap: anywhere; }
+.award-table td { padding: 4px; }
+.award-table input { width: 100%; height: 42px; box-sizing: border-box; border: 1px solid #ced4da; border-radius: 6px; background: #fff; color: #101a2c; font-size: 16px; text-align: center; }

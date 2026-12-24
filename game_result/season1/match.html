@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/styles/common/game_result.css?v=20261223f">
     <link rel="stylesheet" href="/styles/common/match-result.css?v=20261223f">
     <style>.tt-stat td.aw { color:#B8892E; font-weight:bold; } .tt-stat td, .tt-stat th { text-align:center; } .tt-stat td:first-child, .tt-stat th:first-child { text-align:left; }
+    .tt-live { display:inline-block; padding:3px 9px; border-radius:4px; background:#c8102e; color:#fff; font-size:12px; letter-spacing:1px; }
     .tt-msg { max-width:760px; margin:40px auto; text-align:center; color:#666; font-size:15px; }</style>
 </head>
 <body>
@@ -18,7 +19,7 @@
     -->
     <div class="container" id="matchResult"><div class="tt-msg">載入中…</div></div>
 <script src="/config/config.js?v=20261207"></script>
-<script src="/js/tt_result.js?v=20261224"></script>
+<script src="/js/tt_result.js?v=20261224c"></script>
 <script>
 (async function () {
     const root = document.getElementById('matchResult');
@@ -36,18 +37,40 @@
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return ((await r.json()).values || []).slice(1);
     };
+    // 讀取失敗回 null（保留畫面、下次再試），這場沒有排陣回 undefined
+    const lineupOf = () => fetch('/api/lineup').then(x => x.json()).then(r => (r.status === 'success' ? r.games[gameId] : null)).catch(() => null);
+    // LIVE 每 20 秒更新一次；切到別的 App 就停。打完會從公開狀態消失，重新整理就是正式賽果
+    let shown = null, meta = null;
+    const show = g => {
+        if (JSON.stringify(g) === shown) return;
+        shown = JSON.stringify(g);
+        renderTTResult({ ...meta, lineup: true, live: !!g.live }, g.sets);
+    };
+    const poll = async () => {
+        if (document.visibilityState !== 'visible') return;
+        const g = await lineupOf();
+        if (g === null) return;
+        if (g && g.sets && (g.live || !JSON.parse(shown).live)) show(g);
+        else location.reload();
+    };
     try {
         const [results, awards] = await Promise.all([read('results!A:I'), read('awards!A:H')]);
         // results：日期, 遊戲編號, SET, 項目, 主隊, 主隊選手, 客隊, 客隊選手, 勝方
         const rows = results.filter(r => String(r[1] || '').trim().toUpperCase() === gameId);
         if (!rows.length) {
             // 還沒有賽果：兩隊都排好陣就顯示公開的排陣
-            const [r, sched] = await Promise.all([fetch('/api/lineup').then(x => x.json()).catch(() => ({})), read('schedule!A:G')]);
-            const lineup = ((r.games || {})[gameId] || {}).sets;
+            const [lineup, sched] = await Promise.all([lineupOf(), read('schedule!A:G')]);
             const g = sched.find(x => String(x[0] || '').trim() === gameId);
-            if (!lineup || !g) return msg(gameId + ' 的賽果還沒登錄');
+            if (!lineup || !lineup.sets || !g) return msg(gameId + ' 的賽果還沒登錄');
             document.title = gameId + ' 排陣：' + g[6] + ' vs. ' + g[2] + ' | TTDarts';
-            return renderTTResult({ lineup: true, date: g[1], venue: ttVenue(g[6]), home: g[6], away: g[2] }, lineup);
+            meta = { date: g[1], venue: ttVenue(g[6]), home: g[6], away: g[2] };
+            show(lineup);
+            const hours = (Date.now() - new Date(g[1] + ' 00:00:00 +0800')) / 3600000;
+            if (lineup.live || (hours >= 20 && hours < 30)) {
+                setInterval(poll, 20000);
+                document.addEventListener('visibilitychange', poll);
+            }
+            return;
         }
         const split = v => String(v || '').split('、').map(x => x.trim()).filter(Boolean);
         const home = rows[0][4], away = rows[0][6];

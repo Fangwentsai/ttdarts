@@ -22,7 +22,10 @@
 
     /** { G13: { home, away, sets? } }；讀不到就當作還沒有人排 */
     window.ttLineups = function (refresh) {
-        if (!lineupsPromise || refresh) lineupsPromise = api('/api/lineup').then(r => (r.status === 'success' && r.games) || {});
+        if (!lineupsPromise || refresh) {
+            const last = lineupsPromise || Promise.resolve({});
+            lineupsPromise = api('/api/lineup').then(r => (r.status === 'success' ? r.games : last)); // 失敗就沿用上次的
+        }
         return lineupsPromise;
     };
     const captain = () => mePromise || (mePromise = api('/api/captain').then(r =>
@@ -53,7 +56,7 @@
         const open = games.filter(g => {
             const start = startOf(g.date), now = Date.now();
             return (g.homeTeam === me.team || g.awayTeam === me.team) && !(g.homeScore && g.awayScore)
-                && now >= start - OPEN_DAYS * DAY && now < start + DAY;
+                && now >= start - OPEN_DAYS * DAY && now < start + (g.homeTeam === me.team ? 1.5 : 1) * DAY;
         });
         if (!open.length) return;
         const status = await window.ttLineups();
@@ -66,6 +69,12 @@
         if (!cell) return;
         const side = game.homeTeam === me.team ? 'home' : 'away';
         const done = st && st[side], published = st && st.home && st.away;
+        // 比賽日 20:00 起，主場改成記分（js/live.js）
+        if (side === 'home' && Date.now() >= startOf(game.date) + 20 * 3600000) {
+            cell.replaceChildren(el('button', { type: 'button', className: 'lineup-btn score-btn', textContent: '記分', onclick: e => { e.stopPropagation(); openScoring(game); } }));
+            return;
+        }
+        if (st && st.live) return; // 客隊看 LIVE，由 live.js 顯示
         cell.replaceChildren(el('button', {
             type: 'button', className: `lineup-btn${done ? ' done' : ''}`,
             textContent: published ? '看排陣' : done ? '已排陣' : '排陣',
@@ -73,7 +82,19 @@
         }));
     }
 
+    /** { 暱稱: { level, rating, female } }，給 LineupRules.check 用 */
+    function playerInfo(team, roster, ratings, full) {
+        const info = {};
+        roster.forEach(n => {
+            const r = ((ratings.teams || {})[team] || {})[n] || {};
+            const p = (((full.teams || {})[team] || {}).players || []).find(x => x.nick === n) || {};
+            info[n] = { level: Number(r.level) || 0, rating: Number(r.webrate) || 0, female: p.gender === 'F' };
+        });
+        return info;
+    }
+
     window.openPublished = openPublished;
+    window.ttUI = { api, el, startOf, openPublished, playerInfo };
     function openPublished(gameId) {
         showMatchDetails(`game_result/${SEASONS[CURRENT_SEASON].resultDir}/g${gameId.slice(1)}.html`);
     }
@@ -100,12 +121,7 @@
         if (saved.published) { close(); window.ttLineups(true); return openPublished(game.gameNumber); }
 
         const roster = players[me.team];
-        const info = {};
-        roster.forEach(n => {
-            const r = ((ratings.teams || {})[me.team] || {})[n] || {};
-            const p = (((full.teams || {})[me.team] || {}).players || []).find(x => x.nick === n) || {};
-            info[n] = { level: Number(r.level) || 0, rating: Number(r.webrate) || 0, female: p.gender === 'F' };
-        });
+        const info = playerInfo(me.team, roster, ratings, full);
 
         // 沒存檔就關掉也不會白排：草稿留在這支手機
         const draftKey = `lineup:${game.gameNumber}:${me.team}`;

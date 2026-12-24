@@ -76,7 +76,7 @@
             const resp = await fetch('/api/analyze-scoresheet', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
+                body: JSON.stringify({ ...payload, password: window.__adminPass || '' }),
             });
             if (resp.status !== 429 || attempt >= CLIENT_MAX_RETRIES) {
                 return resp;

@@ -308,7 +308,7 @@ Gemini 的原始辨識率並不差（甚至略優於人工），**但信心分�
    ↓
 顯示「上傳分紙照片」按鈕
    ↓
-前端壓縮圖片 → POST /api/analyze-scoresheet
+前端壓縮圖片 → POST /api/analyze-scoresheet（帶後台密碼，伺服器驗過才辨識）
    ↓                （附帶兩隊名單當候選清單）
 Vercel Serverless Function
    ├─ 從環境變數取得 GEMINI_API_KEY（金鑰永不進瀏覽器）
@@ -603,3 +603,9 @@ const ocrPending   = {};    // { 'away-3': true }  黃色未確認
 | `data/player.json` | 當季各隊名單（比對用的候選清單） |
 | `api/shopee-products.js` | Serverless function 的參考範例 |
 | `HEALTH_CHECK.md` | 安全性待辦（admin 密碼、API key） |
+
+### 辨識 API 要驗後台密碼（2026-12-24）
+
+原本 `/api/analyze-scoresheet` 沒有驗證，知道網址的人不必登入後台就能一直送照片，用掉 OpenAI 額度。
+現在跟 `/api/save-game` 共用 `api/_lib/admin-auth.js`：請求要帶 `password`，不對就回 403，而且在處理圖片、呼叫模型之前就擋下。
+前端由 `js/admin-ocr.js` 自動帶登入時的密碼；自己寫腳本測試這支 API 時也要帶。

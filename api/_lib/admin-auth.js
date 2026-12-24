@@ -3,7 +3,7 @@
  *
  * 目前只有一組共用密碼（環境變數 ADMIN_PASSWORD）。
  * 之後要換成 Google 登入、依隊長／副隊長分權限時，改這一支就好，
- * 呼叫端（api/save-game.js）只看回傳的 ok。
+ * 呼叫端（api/save-game.js、api/analyze-scoresheet.js）只看回傳的 ok。
  */
 const crypto = require('crypto');
 

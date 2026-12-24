@@ -35,5 +35,5 @@
 @media (max-width: 560px) { .lineup-box { height: 100vh; height: 100dvh; border-radius: 0; } }
 
 /* preview 隊名下方的「已排陣」 */
-.mp-lineup { display: flex; gap: 64px; padding: 0 6px; }
-.mp-lineup span { flex: 1; text-align: center; font-size: 12px; font-weight: 700; color: #f0d48a; }
+.mp-team-box:has(.mp-lineup) { flex-direction: column; }
+.mp-lineup { margin-top: 2px; font-size: 11px; line-height: 1.2; font-weight: 700; color: #f0d48a; }

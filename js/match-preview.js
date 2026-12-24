@@ -265,8 +265,7 @@
             openPublished(gameId);
             return;
         }
-        const lineupHtml = (lineup.home || lineup.away)
-            ? `<div class="mp-lineup"><span>${lineup.home ? '已排陣' : ''}</span><span>${lineup.away ? '已排陣' : ''}</span></div>` : '';
+        const badge = ready => (ready ? '<span class="mp-lineup">已排陣</span>' : '');
 
         const team1Players = players[team1] || [];
         const team2Players = players[team2] || [];
@@ -276,11 +275,10 @@
             <div class="mp-header">
                 <button class="mp-close" onclick="closeMatchPreview()">✕</button>
                 <div class="mp-vs-row">
-                    <div class="mp-team-box team1"><span class="mp-team-title">${team1}</span></div>
+                    <div class="mp-team-box team1"><span class="mp-team-title">${team1}</span>${badge(lineup.home)}</div>
                     <div class="mp-vs-center"><span class="mp-preview-label">PREVIEW</span><span class="mp-vs-badge">VS</span></div>
-                    <div class="mp-team-box team2"><span class="mp-team-title">${team2}</span></div>
+                    <div class="mp-team-box team2"><span class="mp-team-title">${team2}</span>${badge(lineup.away)}</div>
                 </div>
-                ${lineupHtml}
             </div>
             <div class="mp-body">
                 ${renderTeamTable(team1, team1Players, statsMap, 'home', ratings)}

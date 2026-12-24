@@ -1517,3 +1517,11 @@ body {
 #captainList h3 { margin: 18px 0 4px; font-size: 16px; }
 #captainList h3:first-child { margin-top: 0; }
 .captain-empty { color: #666; font-size: 14px; padding: 8px 0; }
+
+/* 登入畫面的字 */
+.login-container, .login-container input, .login-container select, .login-container button { font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; }
+#loginChoices .header { margin-bottom: 0; }
+#loginChoices .header h1 { margin-bottom: 8px; color: #101a2c; font-size: 28px; font-weight: 700; letter-spacing: 2px; margin-right: -2px; }
+#loginChoices .header p { color: #5b6475; font-size: 15px; letter-spacing: 1px; margin-right: -1px; }
+#loginChoices .line-btn { font-size: 16px; font-weight: 600; letter-spacing: .5px; }
+#captainPanel h2 { font-size: 24px; font-weight: 700; letter-spacing: 1px; }

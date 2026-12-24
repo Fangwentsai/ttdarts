@@ -68,9 +68,12 @@ async function reviewProfile({ bio, webp }) {
                 }
             }
         });
+        const u = data.usage || {};
+        const usage = { in: u.prompt_tokens, cached: (u.prompt_tokens_details || {}).cached_tokens, out: u.completion_tokens };
+        console.log('review-profile usage:', JSON.stringify(usage));
         const answer = JSON.parse(data.choices[0].message.content);
         const reasons = keys.filter(k => answer[k] !== false).map(k => CHECKS[k][0]);
-        return reasons.length ? { verdict: 'hold', reasons } : { verdict: 'pass' };
+        return reasons.length ? { verdict: 'hold', reasons, usage } : { verdict: 'pass', usage };
     } catch (err) {
         console.error('review-profile error:', err.message);
         return hold('自動審核沒有完成');

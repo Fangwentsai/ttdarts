@@ -2,7 +2,7 @@
  * 條通排陣規則（見 pages/rule.html）。前端排陣畫面和 api/lineup.js 共用同一份。
  *
  * errors   一定不能存：人數不對、同一局重複、不在名單、超過 8 局
- * warnings 跟等級或 Rating 有關：我們手上的 Rating 可能比鳳凰舊，只提醒、不擋
+ * warnings 跟等級或 Rating 有關：Rating 是報名時填的，可能已經變動，只提醒、不擋
  */
 (function (root) {
     const PLAYERS = { 1: 1, 2: 1, 3: 2, 4: 1, 5: 1, 6: 2, 7: 4, 8: 1, 9: 2, 10: 2, 11: 1, 12: 1, 13: 2, 14: 2, 15: 4 };
@@ -29,8 +29,10 @@
             const cap = RATING_CAP[set];
             const people = names.map(n => info[n] || {});
             if (cap && names.length === PLAYERS[set] && !(set === LADIES_SET && people.every(p => p.female))) {
-                const sum = people.reduce((s, p) => s + (Number(p.rating) || 0), 0);
-                if (sum > cap + 0.001) warnings.push(`SET${set} Rating ${names.length > 1 ? '合計 ' : ''}${sum.toFixed(2)}，上限 ${cap}`);
+                // 沒有 Rating 就用等級算：19 級至少是 19.00，超過上限就一定超過
+                const guess = people.some(p => !Number(p.rating) && p.level);
+                const sum = people.reduce((s, p) => s + (Number(p.rating) || Number(p.level) || 0), 0);
+                if (sum > cap + 0.001) warnings.push(`SET${set} Rating ${names.length > 1 ? '合計 ' : ''}${guess ? '至少 ' : ''}${sum.toFixed(2)}，上限 ${cap}${guess ? '（沒有 Rating 的人用等級算）' : ''}`);
             }
         });
         Object.keys(played).forEach(n => {

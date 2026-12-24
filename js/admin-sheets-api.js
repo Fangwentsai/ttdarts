@@ -18,8 +18,28 @@ const SHEETS_CONFIG = {
     RESULT_SHEET_ID: '1gXWx_QRm_MZkLvrnecBi0x5QpL2XmsoXZXPGYbUD_nc'    // 寫入比賽結果
 };
 
-// Google Apps Script URL (用於保存資料)
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwc0hluYss4hWb4dDGzSi9sQy4Cy8eEtuPN4C5pa4eLq2FE1J5PKQZAEFWoTGpfAthsmg/exec';
+/**
+ * 後台所有寫入的唯一出口：帶登入時的密碼，交給 /api/save-game 驗證後轉寫試算表。
+ * 密碼只放在記憶體（window.__adminPass），重新整理就要重新登入。
+ * 任何失敗都回 { status: 'error', message }，呼叫端只要看 status。
+ */
+async function postToAdminApi(payload) {
+    try {
+        const r = await fetch('/api/save-game', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: window.__adminPass || '', payload })
+        });
+        const text = await r.text();
+        try {
+            return JSON.parse(text);
+        } catch (e) {
+            return { status: 'error', message: `伺服器回應異常（HTTP ${r.status}）` };
+        }
+    } catch (err) {
+        return { status: 'error', message: '連線失敗，請檢查網路' };
+    }
+}
 
 /** 開啟除錯日誌（發布模式下關閉以維持控制台乾淨） */
 const ENABLE_SHEETS_DEBUG_LOGS = false;
@@ -333,68 +353,10 @@ function getStaticGames(targetDates) {
  * 保存比賽資料到 Google Sheets
  */
 async function saveGameDataToSheets(gameData) {
-    try {
-        console.log('📡 開始保存資料到 Google Sheets...');
-        console.log('🎮 比賽資料:', gameData);
-        
-        const response = await fetch(SCRIPT_URL, {
-            method: 'POST',
-            mode: 'cors',
-            headers: {
-                'Content-Type': 'text/plain',
-            },
-            body: JSON.stringify(gameData)
-        });
-        
-        console.log('📊 伺服器回應狀態:', response.status, response.statusText);
-        
-        if (response.ok) {
-            const resultText = await response.text();
-            console.log('📄 伺服器回應內容:', resultText);
-            
-            try {
-                const result = JSON.parse(resultText);
-                if (result.status === 'success') {
-                    console.log('✅ 保存成功:', result);
-                    return {
-                        success: true,
-                        data: result
-                    };
-                } else {
-                    throw new Error(result.message || '保存失敗');
-                }
-            } catch (parseError) {
-                console.error('❌ 解析回應失敗:', parseError);
-                
-                // 如果無法解析 JSON，但狀態碼是 200，可能還是成功了
-                if (resultText.includes('success') || resultText.includes('成功') || resultText.includes('"status":"success"')) {
-                    console.log('✅ 保存可能成功（基於回應內容判斷）');
-                    return {
-                        success: true,
-                        message: '保存完成'
-                    };
-                } else {
-                    throw new Error('伺服器回應格式錯誤：' + resultText.substring(0, 100));
-                }
-            }
-        } else {
-            const errorText = await response.text();
-            console.error('❌ HTTP 錯誤:', response.status, errorText);
-            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-        }
-        
-    } catch (error) {
-        console.error('❌ 保存到 Google Sheets 失敗:', error);
-        
-        return {
-            success: false,
-            error: error.message,
-            details: {
-                type: error.name,
-                message: error.message
-            }
-        };
-    }
+    const result = await postToAdminApi(gameData);
+    if (result.status === 'success') return { success: true, data: result };
+    console.error('❌ 保存到 Google Sheets 失敗:', result.message);
+    return { success: false, error: result.message || '保存失敗' };
 }
 
 /**
@@ -458,6 +420,5 @@ window.SheetsAPI = {
     saveGameDataToSheets,
     testSheetsConnection,
     getSheetsList,
-    SHEETS_CONFIG,
-    SCRIPT_URL
+    SHEETS_CONFIG
 }; 

@@ -3,7 +3,11 @@
  *
  * 部署方式：在 TT 試算表裡「擴充功能 → Apps Script」，把整份貼上，
  * 「部署 → 新增部署作業 → 網頁應用程式」，執行身分選「我」、存取權選「所有人」。
- * 拿到的 /exec 網址填到網站 js/admin-sheets-api.js 的 SCRIPT_URL。
+ * 拿到的 /exec 網址填到 Vercel 環境變數 GAS_URL（不要寫進網站程式）。
+ *
+ * 密鑰：「專案設定 → 指令碼屬性」加 WRITE_SECRET，值跟 Vercel 的 GAS_SECRET 相同。
+ * 沒設定或不相符一律拒絕寫入。
+ * 改完程式要「部署 → 管理部署作業 → 編輯 → 新版本」才會生效，網址不變。
  *
  * 只處理條通的 15 局制。
  *
@@ -56,8 +60,12 @@ function doGet() {
 function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
+    // 守門：只收 Vercel 代理（api/save-game.js）帶正確密鑰的請求
+    var SECRET = PropertiesService.getScriptProperties().getProperty('WRITE_SECRET');
+    if (!SECRET || !data || data.secret !== SECRET) return json({ status: 'error', message: 'unauthorized' });
     // 後台每次拍照辨識都會送一份原始結果過來，記到 ocr_log，之後可以跟正確答案比對
     if (data.action === 'logOcrResult') return json(logOcr(data));
+    if (data.action) return json({ status: 'error', message: '不支援的動作：' + data.action });
     var lock = LockService.getScriptLock();
     lock.waitLock(20000);
     try {

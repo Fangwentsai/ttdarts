@@ -23,11 +23,6 @@
         
         <form id="loginForm">
             <div class="form-group">
-                <label for="username">帳號</label>
-                <input type="text" id="username" name="username" class="form-control" required>
-            </div>
-            
-            <div class="form-group">
                 <label for="password">密碼</label>
                 <input type="password" id="password" name="password" class="form-control" required>
             </div>
@@ -35,7 +30,7 @@
             <button type="submit" class="btn btn-primary login-btn">登入</button>
             
             <div class="error-message" id="errorMessage">
-                帳號或密碼錯誤！
+                密碼錯誤！
             </div>
         </form>
     </div>
@@ -249,17 +244,17 @@
 
     <!-- 引入外部 JavaScript 模組 -->
     <script src="../config/config.js?v=20261207"></script>
-    <script src="../js/admin-sheets-api.js?v=20261208"></script>
+    <script src="../js/admin-sheets-api.js?v=20261224"></script>
     <script src="../js/admin-ui.js"></script>
     <script src="../js/tt_result.js?v=20261207"></script>
     <script src="../js/preview_generator.js?v=20261207"></script>
     <script src="../js/github-api.js"></script>
     
     <!-- 主要業務邏輯 -->
-    <script src="../js/admin-main.js?v=20261208"></script>
+    <script src="../js/admin-main.js?v=20261224"></script>
     <script src="../js/scoresheet-camera.js"></script>
-    <script src="../js/admin-ocr.js?v=20261209"></script>
-    <script src="../js/admin-bind-card.js"></script>
+    <script src="../js/admin-ocr.js?v=20261224"></script>
+    <script src="../js/admin-bind-card.js?v=20261224"></script>
 
     <!-- 新增隊員功能 -->
     <script>
@@ -493,24 +488,16 @@
         playerJsonData[team].push(name);
         const newJson = JSON.stringify(playerJsonData, null, 2);
 
-        // 透過 GAS 寫回 GitHub
-        const GAS_URL = 'https://script.google.com/macros/s/AKfycbwc0hluYss4hWb4dDGzSi9sQy4Cy8eEtuPN4C5pa4eLq2FE1J5PKQZAEFWoTGpfAthsmg/exec';
-
         try {
-            // 發送 POST 至 GAS (使用 mode: 'no-cors' 徹底消除 Google echo 302/404 代理伺服器的 Console 警告)
-            await fetch(GAS_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'text/plain' },
-                body: JSON.stringify({
-                    action: 'uploadToGitHub',
-                    filePath: 'data/player.json',
-                    content: newJson,
-                    commitMessage: `➕ 新增選手 ${name} 至 ${team}`,
-                    teamName: team,
-                    playerName: name
-                })
+            const result = await postToAdminApi({
+                action: 'uploadToGitHub',
+                filePath: 'data/player.json',
+                content: newJson,
+                commitMessage: `➕ 新增選手 ${name} 至 ${team}`,
+                teamName: team,
+                playerName: name
             });
+            if (result.status !== 'success') throw new Error(result.message || '寫入失敗');
 
             // 寫入成功提示與畫面更新
             alert(`✅ 成功將「${name}」加入「${team}」！`);
@@ -526,8 +513,8 @@
             // 即時動態更新下方名單，並醒目標示剛新增的隊員！
             updateTeamRosterView(team, name);
         } catch (e) {
-            console.error('GAS POST Error:', e);
-            alert(`❌ 網路錯誤，請稍後再試。`);
+            console.error('新增隊員失敗:', e);
+            alert(`❌ 新增失敗：${e.message}`);
             playerJsonData[team].pop();
         } finally {
             btn.textContent = '送出';

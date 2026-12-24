@@ -36,9 +36,15 @@
 3. 填自我介紹：80 字以內、最多三行
 4. 通過 Cloudflare Turnstile 真人驗證後送出
 
-後端 `api/submit-profile.js` 再檢查一次（驗證 Turnstile、確認選手在名單裡、用 sharp 重新轉檔、擋電話和 LINE ID），然後在 GitHub **開一個 PR，不會直接上線**。
+後端 `api/submit-profile.js` 再檢查一次（驗證 Turnstile、確認選手在名單裡、用 sharp 重新轉檔、擋電話和 LINE ID），再把照片和簡介交給 OpenAI 審（`api/_lib/review-profile.js`），然後在 GitHub 開一個 PR：
 
-### 審核與上線（主辦或阿修）
+- **第一次填寫而且審過**：自動 Merge，約 2 分鐘後上線
+- **要人確認**：要更新已上線的資料、同一人有另一筆待審、內容有疑慮、OpenAI 出錯。PR 會留著，內文寫原因
+- **明顯色情或暴力**：直接退件，不會開 PR
+
+OpenAI 只看內容妥不妥當，不能確認照片是不是本人。
+
+### 要人確認的 PR（主辦或阿修）
 
 1. 到 GitHub 的 Pull requests，標題是「選手資料：隊名 暱稱」，內文有照片和簡介
 2. 確認是本人、內容沒問題 → Merge；有問題 → Close
@@ -52,6 +58,7 @@
 |---|---|
 | `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile 的 secret key |
 | `GITHUB_TOKEN` | fine-grained token，只限 Fangwentsai/ttdarts，Contents 與 Pull requests 讀寫 |
+| `OPENAI_API_KEY` | 跟分紙辨識共用。沒有設定的話，全部留給人審 |
 
 Turnstile 的 site key 是公開值，寫在 `pages/profile.html` 的 `TURNSTILE_SITE_KEY`。
 

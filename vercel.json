@@ -56,6 +56,12 @@
     },
     "api/save-game.js": {
       "maxDuration": 60
+    },
+    "api/review-pending.js": {
+      "maxDuration": 60
+    },
+    "api/submit-profile.js": {
+      "maxDuration": 60
     }
   }
 }

@@ -6,8 +6,9 @@
  *   2. 確認「隊名|暱稱」真的在 data/player.json 名單裡
  *   3. 照片用 sharp 重新解碼、縮到寬 720、轉 webp——順便去掉 EXIF（GPS 等），
  *      也確保上傳的真的是圖片
- *   4. 在 GitHub 開一個 PR，等主辦或阿修審核後 merge，再部署上線。
- *      送出不會直接上線，冒名或惡搞的內容在審核時擋掉。
+ *   4. OpenAI 審照片和簡介（api/_lib/review-profile.js），明顯色情或暴力直接退件
+ *   5. 在 GitHub 開一個 PR。第一次填寫而且審過的自動 merge 上線；
+ *      要蓋掉已上線的資料、有疑慮、審核出錯，都留著等主辦或阿修決定。
  *
  * 每位選手一個檔案（data/profiles/<id>.json、images/players/<id>.webp），
  * id = sha256("隊名|暱稱") 前 12 碼。多筆 PR 同時開著也不會互相衝突。
@@ -15,10 +16,12 @@
  * 環境變數（主辦自己在 Vercel 設定，不要寫進 repo）：
  *   TURNSTILE_SECRET_KEY  Cloudflare Turnstile 的 secret key
  *   GITHUB_TOKEN          fine-grained token，只限本 repo，Contents + Pull requests 讀寫
+ *   OPENAI_API_KEY        跟分紙辨識共用；沒有設定就全部留給人審
  */
 
 const crypto = require('crypto');
 const sharp = require('sharp');
+const { reviewProfile } = require('./_lib/review-profile');
 
 const REPO = 'Fangwentsai/ttdarts';
 const BASE_BRANCH = 'main';
@@ -71,6 +74,17 @@ async function putFile(branch, path, contentBase64, message) {
     if (existing.ok && existing.data.sha) body.sha = existing.data.sha;
     const r = await gh(`/contents/${encodeURI(path)}`, { method: 'PUT', body: JSON.stringify(body) });
     if (!r.ok) throw new Error(`寫入 ${path} 失敗（${r.status}）`);
+}
+
+// 剛開的 PR，GitHub 要幾秒才算得出能不能合併，所以多試幾次。合併不了就留給人處理
+async function mergePr(number, sha) {
+    for (let i = 0; i < 4; i++) {
+        if (i) await new Promise(done => setTimeout(done, 2000));
+        const r = await gh(`/pulls/${number}/merge`, { method: 'PUT', body: JSON.stringify({ sha, merge_method: 'squash' }) });
+        if (r.ok && r.data.merged) return true;
+        if (r.status !== 405 && r.status !== 409) break;
+    }
+    return false;
 }
 
 module.exports = async (req, res) => {
@@ -134,6 +148,9 @@ module.exports = async (req, res) => {
         }
 
         const id = profileId(team, nick);
+        const review = await reviewProfile({ bio: cleanBio, webp });
+        if (review.verdict === 'reject') return res.status(400).json({ error: '照片或簡介的內容不適合放在網站上，請換一份再送出' });
+
         const branch = `profile/${id}-${Date.now()}`;
         const imagePath = `images/players/${id}.webp`;
         const jsonPath = `data/profiles/${id}.json`;
@@ -146,13 +163,19 @@ module.exports = async (req, res) => {
         });
         if (!newRef.ok) throw new Error('建立分支失敗');
 
+        // 只有第一次填寫才自動上線，避免有人冒名蓋掉別人的資料
+        const old = await gh(`/contents/${encodeURI(jsonPath)}?ref=${BASE_BRANCH}`);
+        const open = await gh('/pulls?state=open&per_page=100');
+        const reasons = [...(review.reasons || [])];
+        if (old.status !== 404) reasons.push('這位選手已經有資料，要更新請確認是本人');
+        if (!open.ok || open.data.length >= 100 || open.data.some(p => p.head.ref.startsWith(`profile/${id}-`))) reasons.push('這位選手還有另一筆待審');
+
         // 沒傳新照片時保留原本的照片
         let avatar = null;
         if (webp) {
             await putFile(branch, imagePath, webp.toString('base64'), `選手照片：${team} ${nick}`);
             avatar = `../${imagePath}`;
         } else {
-            const old = await gh(`/contents/${encodeURI(jsonPath)}?ref=${BASE_BRANCH}`);
             if (old.ok) {
                 try {
                     avatar = JSON.parse(Buffer.from(old.data.content, 'base64').toString('utf8')).avatar || null;
@@ -180,7 +203,9 @@ module.exports = async (req, res) => {
             webp ? `**照片**：\n\n![照片](https://raw.githubusercontent.com/${REPO}/${branch}/${imagePath})` : '**照片**：未更新',
             '',
             '---',
-            '由選手自助表單送出。確認是本人、內容沒問題再 Merge，Merge 後需要部署才會上線。'
+            reasons.length ? `**要人確認**：${reasons.join('、')}` : '自動審核通過，會自動上線。',
+            '',
+            '由選手自助表單送出。要人確認的，看過沒問題再 Merge，Merge 後會自動部署。'
         ].join('\n');
 
         const pr = await gh('/pulls', {
@@ -189,7 +214,8 @@ module.exports = async (req, res) => {
         });
         if (!pr.ok) throw new Error('建立審核請求失敗');
 
-        return res.status(200).json({ ok: true });
+        const live = !reasons.length && await mergePr(pr.data.number, pr.data.head.sha);
+        return res.status(200).json({ ok: true, live });
     } catch (err) {
         console.error('submit-profile error:', err);
         return res.status(500).json({ error: '送出失敗，請稍後再試' });

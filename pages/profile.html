@@ -123,16 +123,15 @@
 
             <div class="card">
                 <div class="cf-turnstile" id="cfBox"></div>
-                <p class="notice">照片和簡介會公開在 TTDarts 網站的選手頁上，送出即代表同意公開。送出後需經主辦審核才會上線；想撤下或修改，再填一次或聯絡主辦。</p>
-                <button type="submit" id="submitBtn">送出審核</button>
+                <p class="notice">照片和簡介會公開在 TTDarts 網站的選手頁上，送出即代表同意公開。照片和簡介會先交給 OpenAI 自動審核，有疑慮的由主辦確認；想撤下或修改，請聯絡主辦或再填一次。</p>
+                <button type="submit" id="submitBtn">送出</button>
                 <div id="submitMsg" class="msg"></div>
             </div>
         </form>
 
         <div id="doneBox" class="card done" hidden>
             <h2>收到了，謝謝！</h2>
-            <p>主辦確認後會更新到你的選手頁，可能需要幾天，請耐心等候。</p>
-            <p>想修改的話，重新填一次就可以。</p>
+            <p id="doneText"></p>
         </div>
     </main>
 
@@ -257,7 +256,7 @@
 
             submitBtn.disabled = true;
             submitMsg.className = 'msg';
-            submitMsg.textContent = '送出中…';
+            submitMsg.textContent = '審核中，大約 20 秒，請不要關閉…';
             try {
                 const r = await fetch('/api/submit-profile', {
                     method: 'POST',
@@ -273,6 +272,9 @@
                 const data = await r.json().catch(() => ({}));
                 if (!r.ok) throw new Error(data.error || '送出失敗，請稍後再試');
                 document.getElementById('profileForm').hidden = true;
+                document.getElementById('doneText').textContent = data.live
+                    ? '審核通過，大約 2 分鐘後會出現在你的選手頁。之後要修改，再填一次，由主辦確認後更新。'
+                    : '這份資料需要主辦確認，確認後會更新到你的選手頁。';
                 document.getElementById('doneBox').hidden = false;
                 window.scrollTo(0, 0);
             } catch (err) {

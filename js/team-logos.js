@@ -14,7 +14,7 @@
  */
 const TEAM_LOGOS = {
     'BAR ACE夜間飛行': { file: 'bar-ace', y: 52, bg: '#0b0d12' },
-    'Dally Bar': { file: 'dally-bar', y: 39, bg: '#6f7672' },
+    'Dally Bar': { file: 'dally-bar', y: 37, bg: '#6f7672' },
     '夜露思哭': { file: 'yelu', y: 25, bg: '#05060f' },
     '普拉斯狼': { file: 'pluswolf', y: 31, bg: '#fff' },
     '蜜蜂讚讚讚': { file: 'mifeng', y: 41, bg: '#0e0d0c' },

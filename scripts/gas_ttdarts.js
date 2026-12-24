@@ -64,11 +64,22 @@ function doPost(e) {
     var SECRET = PropertiesService.getScriptProperties().getProperty('WRITE_SECRET');
     if (!SECRET || !data || data.secret !== SECRET) return json({ status: 'error', message: 'unauthorized' });
     // 後台每次拍照辨識都會送一份原始結果過來，記到 ocr_log，之後可以跟正確答案比對
-    if (data.action === 'logOcrResult') return json(logOcr(data));
-    if (data.action) return json({ status: 'error', message: '不支援的動作：' + data.action });
+    if (data.action === 'logOcrResult') {
+      if (data.captain) requireCaptain(data.captain);
+      return json(logOcr(data));
+    }
+    if (data.action === 'captainStatus') return json({ status: 'success', member: getCaptain(data.sub) });
+    if (data.action === 'captainList') return json({ status: 'success', members: listCaptains() });
+    if (data.action && data.action !== 'captainApply' && data.action !== 'captainDecide') {
+      return json({ status: 'error', message: '不支援的動作：' + data.action });
+    }
     var lock = LockService.getScriptLock();
     lock.waitLock(20000);
     try {
+      if (data.action === 'captainApply') return json(captainApply(data));
+      if (data.action === 'captainDecide') return json(captainDecide(data));
+      // 檢查和寫入在同一把鎖裡，兩隊同時送出時只有先到的會成功
+      if (data.captain) checkCaptainCanSave(data);
       return json(saveGame(data));
     } finally {
       lock.releaseLock();
@@ -168,6 +179,92 @@ function logOcr(d) {
   // 單一儲存格上限 50000 字
   sheet.appendRow([d.timestamp || new Date().toISOString(), d.gameCode || '', d.homeTeam || '', d.awayTeam || '', text.slice(0, 49000)]);
   return { status: 'success' };
+}
+
+// ===== 隊長／副隊長權限 =====
+// 名單存在指令碼屬性（只有擁有這份 Apps Script 的人看得到），不寫進試算表，因為網站會公開讀試算表。
+// 每人一筆：captain:<LINE 使用者代號> → { name, team, role, nick, status: 'pending' | 'approved', at }
+var CAPTAIN_PREFIX = 'captain:';
+var MAX_PENDING = 50;
+
+function captainKey(sub) {
+  if (!/^U[0-9a-f]{32}$/.test(String(sub || ''))) throw new Error('使用者代號格式錯誤');
+  return CAPTAIN_PREFIX + sub;
+}
+
+function getCaptain(sub) {
+  var raw = PropertiesService.getScriptProperties().getProperty(captainKey(sub));
+  return raw ? JSON.parse(raw) : null;
+}
+
+function listCaptains() {
+  var all = PropertiesService.getScriptProperties().getProperties();
+  return Object.keys(all).filter(function (k) { return k.indexOf(CAPTAIN_PREFIX) === 0; }).map(function (k) {
+    var m = JSON.parse(all[k]);
+    m.sub = k.slice(CAPTAIN_PREFIX.length);
+    return m;
+  });
+}
+
+function requireCaptain(sub) {
+  var m = getCaptain(sub);
+  if (!m || m.status !== 'approved') throw new Error('你的隊長權限還沒核准，或已被移除');
+  return m;
+}
+
+function captainApply(d) {
+  var old = getCaptain(d.sub);
+  if (old && old.status === 'approved') throw new Error('你已經是 ' + old.team + ' ' + old.role + '，要更改請聯絡主辦');
+  var pending = listCaptains().filter(function (m) { return m.status === 'pending'; }).length;
+  if (!old && pending >= MAX_PENDING) throw new Error('待審核的申請太多，請聯絡主辦');
+  var member = {
+    name: String(d.name || '').slice(0, 40), team: d.team, role: d.role, nick: d.nick, status: 'pending',
+    at: Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd HH:mm')
+  };
+  PropertiesService.getScriptProperties().setProperty(captainKey(d.sub), JSON.stringify(member));
+  return { status: 'success', member: member };
+}
+
+// decision: 'approve' 核准、'remove' 拒絕申請或移除權限
+function captainDecide(d) {
+  var props = PropertiesService.getScriptProperties();
+  var member = getCaptain(d.sub);
+  if (!member) throw new Error('找不到這筆申請，請重新整理');
+  if (d.decision === 'remove') {
+    props.deleteProperty(captainKey(d.sub));
+  } else if (d.decision === 'approve') {
+    // 主辦看到的內容和現在的不同（對方剛改過申請），就不要核准
+    if (member.team !== d.team || member.nick !== d.nick || member.role !== d.role) throw new Error('申請內容已變更，請重新整理再確認');
+    member.status = 'approved';
+    props.setProperty(captainKey(d.sub), JSON.stringify(member));
+  } else {
+    throw new Error('不支援的決定');
+  }
+  return { status: 'success', members: listCaptains() };
+}
+
+// 隊長只能登錄：自己隊的、日期已到的、賽程表上還沒有比分的場次
+function checkCaptainCanSave(d) {
+  validate(d);
+  var m = requireCaptain(d.captain);
+  if (m.team !== d.homeTeam && m.team !== d.awayTeam) throw new Error('只能登錄自己隊（' + m.team + '）的比賽');
+
+  var ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+  var sched = ss.getSheetByName('schedule');
+  // A 編號, B 日期, C 客隊, D 客分, E vs, F 主分, G 主隊（用畫面上的文字，跟網站讀到的一致）
+  var rows = sched.getRange(2, 1, Math.max(sched.getLastRow() - 1, 1), 7).getDisplayValues();
+  var row = rows.filter(function (r) { return r[0].trim() === d.gameId; })[0];
+  if (!row) throw new Error('賽程表找不到 ' + d.gameId);
+  if (row[2].trim() !== d.awayTeam || row[6].trim() !== d.homeTeam) throw new Error('主客隊跟賽程表不一致，請重新整理');
+  if (monthDay(row[1]) !== monthDay(d.gameDate)) throw new Error('比賽日期跟賽程表不一致，請重新整理');
+  if (new Date(d.gameDate.replace(/-/g, '/') + ' 00:00:00 +0800') > new Date()) throw new Error('比賽日還沒到，不能登錄');
+  if (row[3].trim() !== '' || row[5].trim() !== '') throw new Error(d.gameId + ' 已經登錄過了，要修改請聯絡主辦');
+}
+
+// '2026/12/08'、'12/8' 都變成 '12/8'
+function monthDay(s) {
+  var p = String(s).trim().split(/[\/-]/);
+  return Number(p[p.length - 2]) + '/' + Number(p[p.length - 1]);
 }
 
 function validate(d) {

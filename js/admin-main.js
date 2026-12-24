@@ -114,6 +114,7 @@ function initializeLogin() {
         btn.disabled = false;
 
         if (result.status === 'success') {
+            window.__captain = null; // 用密碼登入就是主辦，不套用隊長畫面
             showAdminDashboard();
         } else {
             window.__adminPass = '';
@@ -133,7 +134,10 @@ function showLoginError(message) {
 }
 
 function showAdminDashboard() {
-    document.body.className = 'admin-mode';
+    const captain = window.__captain;
+    document.body.className = captain ? 'admin-mode captain-mode' : 'admin-mode';
+    document.getElementById('dashboardTitle').textContent = captain ? `${captain.team} ${captain.role}` : '比賽管理系統';
+    showSection('match');
     document.getElementById('loginContainer').style.display = 'none';
     document.getElementById('adminDashboard').style.display = 'block';
     
@@ -157,6 +161,7 @@ function logout() {
     document.getElementById('adminDashboard').style.display = 'none';
     
     // 清空表單
+    if (window.__captain) captainLogout();
     window.__adminPass = '';
     document.getElementById('password').value = '';
     
@@ -1083,6 +1088,11 @@ async function saveToTTGas(payload) {
         let msg = `✅ 比賽資料已保存！\n\n比賽：${result.gameId}\n比分：主 ${result.score.home} : 客 ${result.score.away}`;
         if (result.warning) msg += `\n\n⚠️ ${result.warning}`;
         await showCustomAlert(msg, result.warning ? 'warning' : 'success');
+        // 隊長存完這場就不能再改，回到選單
+        if (window.__captain) {
+            resetGameSelection();
+            loadGames();
+        }
     } catch (error) {
         console.error('❌ 保存失敗:', error);
         await showCustomAlert(`❌ 保存失敗：${error.message}\n\n資料還在畫面上，可以再按一次保存。`, 'error');

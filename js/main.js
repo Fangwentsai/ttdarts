@@ -1154,6 +1154,7 @@ function displayMatches(matches) {
 }
 
 async function loadMatches() {
+    if (window.initUserNav) initUserNav();
     try {
         debugLog('開始從 Google Sheets 載入比賽數據...');
         const sheetId = CONFIG[`SEASON${CURRENT_SEASON}`].SHEET_ID;

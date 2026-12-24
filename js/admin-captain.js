@@ -39,9 +39,18 @@ function captainPanel(...children) {
 
 const switchAccount = () => el('button', { type: 'button', className: 'captain-link', textContent: '登出 LINE', onclick: captainLogout });
 
+/** 首頁選單顯示的名字（js/lineup.js 的 paintUser 讀這個） */
+function rememberUser(user, member) {
+    try {
+        if (user) localStorage.setItem('ttUser', JSON.stringify({ name: (member && member.nick) || user.name || '已登入', ok: !!member && member.status === 'approved' }));
+        else localStorage.removeItem('ttUser');
+    } catch (e) { /* 無痕模式不記 */ }
+}
+
 async function captainLogout() {
     const r = await captainApi({ action: 'logout' });
     if (r.status !== 'success') return alert(r.message);
+    rememberUser(null);
     captainPanel();
 }
 
@@ -63,7 +72,7 @@ async function initCaptain() {
         }
         return;
     }
-    if (!r.user) return captainPanel();
+    if (!r.user) { rememberUser(null); return captainPanel(); }
     showCaptain(r.user, r.member);
 }
 
@@ -84,6 +93,7 @@ function startCloseCountdown() {
 }
 
 function showCaptain(user, member) {
+    rememberUser(user, member);
     if (member && member.status === 'approved') {
         // 隊長在網站的賽程頁排陣，不進後台
         location.replace('/#scheduleS1');

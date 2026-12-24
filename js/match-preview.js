@@ -220,10 +220,13 @@
     }
 
     // ========== 主要函數：開啟預覽 ==========
-    window.openMatchPreview = async function (team1, team2) {
+    window.openMatchPreview = async function (team1, team2, gameId) {
         console.log(`🔍 開啟比賽預覽: ${team1} vs ${team2}`);
         ensureCss();
         ensureModalDom();
+
+        // team1 是主隊。兩隊都排好就直接看公開的排陣，只有一隊好就在隊名下標「已排陣」
+        const lineupPromise = (gameId && typeof ttLineups === 'function') ? ttLineups() : Promise.resolve({});
 
         const card = document.getElementById('matchPreviewCard');
         const overlay = document.getElementById('matchPreviewOverlay');
@@ -249,11 +252,21 @@
         overlay.classList.add('visible');
         document.body.style.overflow = 'hidden';
 
-        const [players, statsMap, ratings] = await Promise.all([
+        const [lineups, players, statsMap, ratings] = await Promise.all([
+            lineupPromise,
             fetchPlayerJson(),
             fetchPersonalStats(),
             fetchRatings()
         ]);
+
+        const lineup = lineups[gameId] || {};
+        if (lineup.sets) {
+            closeMatchPreview();
+            openPublished(gameId);
+            return;
+        }
+        const lineupHtml = (lineup.home || lineup.away)
+            ? `<div class="mp-lineup"><span>${lineup.home ? '已排陣' : ''}</span><span>${lineup.away ? '已排陣' : ''}</span></div>` : '';
 
         const team1Players = players[team1] || [];
         const team2Players = players[team2] || [];
@@ -267,6 +280,7 @@
                     <div class="mp-vs-center"><span class="mp-preview-label">PREVIEW</span><span class="mp-vs-badge">VS</span></div>
                     <div class="mp-team-box team2"><span class="mp-team-title">${team2}</span></div>
                 </div>
+                ${lineupHtml}
             </div>
             <div class="mp-body">
                 ${renderTeamTable(team1, team1Players, statsMap, 'home', ratings)}

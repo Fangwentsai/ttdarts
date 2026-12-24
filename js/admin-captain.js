@@ -88,16 +88,15 @@ function startCloseCountdown() {
 
 function showCaptain(user, member) {
     if (member && member.status === 'approved') {
-        window.__captain = member;
-        captainPanel();
-        showAdminDashboard();
+        // 隊長在網站的賽程頁排陣，不進後台
+        location.replace('/#scheduleS1');
         return;
     }
     if (member) {
         captainPanel(
             el('h2', { textContent: '等待主辦核准' }),
             el('p', { textContent: `${member.team} ${member.role} ${member.nick}` }),
-            el('p', { textContent: '核准後再用 LINE 登入，就能登錄自己隊的比賽。' }),
+            el('p', { textContent: '核准後再用 LINE 登入，就能在賽程頁排陣。' }),
             el('button', { type: 'button', className: 'btn login-btn', textContent: '重新整理', onclick: initCaptain }),
             el('button', { type: 'button', className: 'captain-link', textContent: '修改申請', onclick: () => showApplyForm(user, member) }),
             switchAccount()
@@ -144,7 +143,7 @@ async function showApplyForm(user, old = {}) {
     };
     captainPanel(
         el('h2', { textContent: '申請隊長權限' }),
-        el('p', { textContent: `${user.name}，請選擇你的隊伍和身分。主辦核准後，就能登錄自己隊的比賽。` }),
+        el('p', { textContent: `${user.name}，請選擇你的隊伍和身分。主辦核准後，就能在賽程頁排陣。` }),
         form, switchAccount()
     );
 }

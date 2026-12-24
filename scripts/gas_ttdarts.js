@@ -70,7 +70,9 @@ function doPost(e) {
     }
     if (data.action === 'captainStatus') return json({ status: 'success', member: getCaptain(data.sub) });
     if (data.action === 'captainList') return json({ status: 'success', members: listCaptains() });
-    if (data.action && data.action !== 'captainApply' && data.action !== 'captainDecide') {
+    if (data.action === 'lineupPublic') return json({ status: 'success', games: publicLineups() });
+    if (data.action === 'lineupMine') return json(lineupMine(data));
+    if (data.action && ['captainApply', 'captainDecide', 'lineupSave'].indexOf(data.action) < 0) {
       return json({ status: 'error', message: '不支援的動作：' + data.action });
     }
     var lock = LockService.getScriptLock();
@@ -78,6 +80,7 @@ function doPost(e) {
     try {
       if (data.action === 'captainApply') return json(captainApply(data));
       if (data.action === 'captainDecide') return json(captainDecide(data));
+      if (data.action === 'lineupSave') return json(lineupSave(data));
       // 檢查和寫入在同一把鎖裡，兩隊同時送出時只有先到的會成功
       if (data.captain) checkCaptainCanSave(data);
       return json(saveGame(data));
@@ -248,17 +251,90 @@ function checkCaptainCanSave(d) {
   validate(d);
   var m = requireCaptain(d.captain);
   if (m.team !== d.homeTeam && m.team !== d.awayTeam) throw new Error('只能登錄自己隊（' + m.team + '）的比賽');
+  var g = findGame(d.gameId);
+  if (g.away !== d.awayTeam || g.home !== d.homeTeam) throw new Error('主客隊跟賽程表不一致，請重新整理');
+  if (monthDay(g.date) !== monthDay(d.gameDate)) throw new Error('比賽日期跟賽程表不一致，請重新整理');
+  if (dayStart(d.gameDate) > new Date()) throw new Error('比賽日還沒到，不能登錄');
+  if (g.scored) throw new Error(d.gameId + ' 已經登錄過了，要修改請聯絡主辦');
+}
 
+// 從賽程表找一場比賽
+function findGame(gameId) {
   var ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
   var sched = ss.getSheetByName('schedule');
   // A 編號, B 日期, C 客隊, D 客分, E vs, F 主分, G 主隊（用畫面上的文字，跟網站讀到的一致）
   var rows = sched.getRange(2, 1, Math.max(sched.getLastRow() - 1, 1), 7).getDisplayValues();
-  var row = rows.filter(function (r) { return r[0].trim() === d.gameId; })[0];
-  if (!row) throw new Error('賽程表找不到 ' + d.gameId);
-  if (row[2].trim() !== d.awayTeam || row[6].trim() !== d.homeTeam) throw new Error('主客隊跟賽程表不一致，請重新整理');
-  if (monthDay(row[1]) !== monthDay(d.gameDate)) throw new Error('比賽日期跟賽程表不一致，請重新整理');
-  if (new Date(d.gameDate.replace(/-/g, '/') + ' 00:00:00 +0800') > new Date()) throw new Error('比賽日還沒到，不能登錄');
-  if (row[3].trim() !== '' || row[5].trim() !== '') throw new Error(d.gameId + ' 已經登錄過了，要修改請聯絡主辦');
+  var row = rows.filter(function (r) { return r[0].trim() === gameId; })[0];
+  if (!row) throw new Error('賽程表找不到 ' + gameId);
+  return { date: row[1].trim(), away: row[2].trim(), home: row[6].trim(), scored: row[3].trim() !== '' || row[5].trim() !== '' };
+}
+
+// 台灣時間當天 00:00。賽程表的日期有年份（2026/12/29）
+function dayStart(s) {
+  var t = new Date(String(s).replace(/-/g, '/') + ' 00:00:00 +0800');
+  if (!/^\d{4}\D/.test(s) || isNaN(t.getTime())) throw new Error('賽程表日期格式錯誤：' + s);
+  return t;
+}
+
+// ===== 賽前排陣 =====
+// 存在指令碼屬性 lineup:<場次> → { date, home: { sets, by, at }, away: {...} }
+// 兩隊都存好才對外公開；公開後就不能再改。沒公開前的內容不能寫進試算表，網站和任何人都讀得到。
+var LINEUP_PREFIX = 'lineup:';
+var LINEUP_DAYS = 5;   // 比賽日前 5 天開放
+var DAY_MS = 86400000;
+
+function getLineup(gameId) {
+  var raw = PropertiesService.getScriptProperties().getProperty(LINEUP_PREFIX + gameId);
+  return raw ? JSON.parse(raw) : {};
+}
+
+function lineupSide(m, g) {
+  if (m.team === g.home) return 'home';
+  if (m.team === g.away) return 'away';
+  throw new Error('只能排自己隊（' + m.team + '）的比賽');
+}
+
+function lineupMine(d) {
+  var m = requireCaptain(d.captain);
+  var side = lineupSide(m, findGame(d.gameId));
+  var l = getLineup(d.gameId);
+  return {
+    status: 'success', side: side, mine: l[side] || null,
+    otherReady: !!l[side === 'home' ? 'away' : 'home'], published: !!(l.home && l.away)
+  };
+}
+
+function lineupSave(d) {
+  var m = requireCaptain(d.captain);
+  if (m.team !== d.team) throw new Error('你的隊伍已變更，請重新登入');
+  var g = findGame(d.gameId);
+  var side = lineupSide(m, g);
+  var start = dayStart(g.date).getTime(), now = Date.now();
+  if (now < start - LINEUP_DAYS * DAY_MS) throw new Error('比賽前 ' + LINEUP_DAYS + ' 天才開放排陣');
+  if (g.scored || now >= start + DAY_MS) throw new Error('這場比賽已經結束，不能再排陣');
+
+  var l = getLineup(d.gameId);
+  if (l.home && l.away) throw new Error('排陣已經公開，不能再改');
+  // 對手已經存好，這一存就會公開：要隊長明確同意（對手可能在他編輯時才存好）
+  if (l[side === 'home' ? 'away' : 'home'] && !d.confirmPublish) return { status: 'confirm', message: '對手已經排好，存檔後會立刻公開' };
+  l.date = g.date;
+  l[side] = { sets: d.sets, by: m.nick, at: Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd HH:mm') };
+  PropertiesService.getScriptProperties().setProperty(LINEUP_PREFIX + d.gameId, JSON.stringify(l));
+  return { status: 'success', published: !!(l.home && l.away) };
+}
+
+// 給所有訪客看的：只說哪隊存好了，兩隊都好才附上內容
+function publicLineups() {
+  var all = PropertiesService.getScriptProperties().getProperties(), out = {};
+  Object.keys(all).forEach(function (k) {
+    if (k.indexOf(LINEUP_PREFIX) !== 0) return;
+    var l = JSON.parse(all[k]);
+    if (Date.now() > dayStart(l.date).getTime() + 3 * DAY_MS) return; // 打完的看賽果就好
+    var g = { home: !!l.home, away: !!l.away };
+    if (g.home && g.away) g.sets = l.home.sets.map(function (names, i) { return { set: i + 1, home: names, away: l.away.sets[i] }; });
+    out[k.slice(LINEUP_PREFIX.length)] = g;
+  });
+  return out;
 }
 
 // '2026/12/08'、'12/8' 都變成 '12/8'

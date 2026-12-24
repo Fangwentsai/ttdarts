@@ -18,7 +18,7 @@
     -->
     <div class="container" id="matchResult"><div class="tt-msg">載入中…</div></div>
 <script src="/config/config.js?v=20261207"></script>
-<script src="/js/tt_result.js?v=20261223"></script>
+<script src="/js/tt_result.js?v=20261224"></script>
 <script>
 (async function () {
     const root = document.getElementById('matchResult');
@@ -40,7 +40,15 @@
         const [results, awards] = await Promise.all([read('results!A:I'), read('awards!A:H')]);
         // results：日期, 遊戲編號, SET, 項目, 主隊, 主隊選手, 客隊, 客隊選手, 勝方
         const rows = results.filter(r => String(r[1] || '').trim().toUpperCase() === gameId);
-        if (!rows.length) return msg(gameId + ' 的賽果還沒登錄');
+        if (!rows.length) {
+            // 還沒有賽果：兩隊都排好陣就顯示公開的排陣
+            const [r, sched] = await Promise.all([fetch('/api/lineup').then(x => x.json()).catch(() => ({})), read('schedule!A:G')]);
+            const lineup = ((r.games || {})[gameId] || {}).sets;
+            const g = sched.find(x => String(x[0] || '').trim() === gameId);
+            if (!lineup || !g) return msg(gameId + ' 的賽果還沒登錄');
+            document.title = gameId + ' 排陣：' + g[6] + ' vs. ' + g[2] + ' | TTDarts';
+            return renderTTResult({ lineup: true, date: g[1], venue: ttVenue(g[6]), home: g[6], away: g[2] }, lineup);
+        }
         const split = v => String(v || '').split('、').map(x => x.trim()).filter(Boolean);
         const home = rows[0][4], away = rows[0][6];
         const sets = rows.map(r => ({ set: Number(r[2]), home: split(r[5]), away: split(r[7]), winner: r[8] === home ? 'home' : 'away' }))

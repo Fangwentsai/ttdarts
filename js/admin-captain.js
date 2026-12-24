@@ -5,7 +5,7 @@
  */
 const LOGIN_MESSAGES = {
     cancel: '你取消了 LINE 登入。',
-    expired: '登入逾時或換了瀏覽器，請在同一個瀏覽器再按一次「用 LINE 登入」。',
+    expired: '登入逾時或換了瀏覽器，請在同一個瀏覽器再按一次「LINE 登入」。',
     failed: 'LINE 登入失敗，請再試一次。',
     setup: 'LINE 登入還沒設定完成，請聯絡主辦。'
 };
@@ -103,7 +103,7 @@ function showCaptain(user, member) {
         captainPanel(
             el('h2', { textContent: '等待主辦核准' }),
             el('p', { textContent: `${member.team} ${member.role} ${member.nick}` }),
-            el('p', { textContent: '核准後再用 LINE 登入，就能在賽程頁排陣。' }),
+            el('p', { textContent: '核准後重新登入，即可排陣與記分。' }),
             el('button', { type: 'button', className: 'btn login-btn', textContent: '重新整理', onclick: initCaptain }),
             el('button', { type: 'button', className: 'captain-link', textContent: '修改申請', onclick: () => showApplyForm(user, member) }),
             switchAccount()
@@ -150,7 +150,7 @@ async function showApplyForm(user, old = {}) {
     };
     captainPanel(
         el('h2', { textContent: '申請隊長權限' }),
-        el('p', { textContent: `${user.name}，請選擇你的隊伍和身分。主辦核准後，就能在賽程頁排陣。` }),
+        el('p', { textContent: `${user.name}，請選擇隊伍和身分，主辦核准後即可使用。` }),
         form,
         switchAccount()
     );

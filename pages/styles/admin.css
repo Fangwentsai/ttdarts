@@ -1483,7 +1483,7 @@ body {
 .admin-login summary { width: fit-content; margin: 0 auto; padding: 10px; color: #666; font-size: 13px; cursor: pointer; list-style: none; }
 .admin-login summary::-webkit-details-marker { display: none; }
 .admin-login[open] summary { margin-bottom: 12px; }
-@media (max-width: 480px) { .login-mode .login-container { min-height: 100vh; min-height: 100dvh; max-width: none; border-radius: 0; padding: 96px 32px 32px; box-shadow: none; } }
+@media (max-width: 480px) { .login-mode .login-container { padding: 32px 24px; } }
 #captainPanel { display: none; }
 #captainPanel h2 { font-size: 20px; color: #101a2c; margin-bottom: 10px; }
 #captainPanel .close-note { color: #101a2c; font-weight: 600; }
@@ -1517,3 +1517,16 @@ body {
 #captainList h3 { margin: 18px 0 4px; font-size: 16px; }
 #captainList h3:first-child { margin-top: 0; }
 .captain-empty { color: #666; font-size: 14px; padding: 8px 0; }
+
+/* 登入畫面的 logo 和字 */
+.login-logo { display: none; width: 176px; height: auto; margin-bottom: 24px; }
+.login-mode .login-logo { display: block; }
+.login-mode { flex-direction: column; padding: 32px 20px; }
+.login-container, .login-container input, .login-container select, .login-container button { font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; }
+#loginChoices .header { margin-bottom: 0; }
+#loginChoices .header h1 { margin-bottom: 8px; color: #101a2c; font-size: 28px; font-weight: 700; letter-spacing: 2px; margin-right: -2px; }
+#loginChoices .header p { color: #5b6475; font-size: 15px; letter-spacing: 1px; margin-right: -1px; }
+#loginChoices .line-btn { font-size: 16px; font-weight: 600; letter-spacing: .5px; }
+#captainPanel h2 { font-size: 24px; font-weight: 700; letter-spacing: 1px; }
+#loginChoices .line-btn { margin-top: 32px; }
+#loginChoices .admin-login { margin-top: 32px; }

@@ -1303,7 +1303,7 @@ function renderAwardBoard(people, classOf, ranked, esc) {
                 .map(r => ({ team: r[0], name: r[1], n: Math.round(Number(r[6]) / Number(r[8]) * 1000) / 10 }))
                 .sort((a, b) => b.n - a.n), 'n').filter(x => x.rank <= AWARD_TOP_N);
             const rows = list.length
-                ? list.map(x => `<tr><td>${x.rank}</td><td>${esc(x.team)}</td><td>${esc(x.name)}</td><td>${x.n}%</td></tr>`).join('')
+                ? list.map(x => `<tr><td>${x.rank}</td><td>${esc(x.team)}</td><td>${playerLinkHtml(x.name, x.team, esc(x.name))}</td><td>${x.n}%</td></tr>`).join('')
                 : '<tr><td colspan="4">尚無紀錄</td></tr>';
             return `<table class="ranking-table"><tr><th>排名</th><th>隊名</th><th>姓名</th><th>勝率</th></tr>${rows}</table>`;
         }
@@ -1311,7 +1311,7 @@ function renderAwardBoard(people, classOf, ranked, esc) {
             .map(r => ({ team: r[0], name: r[1], n: Number(r[award.col]) }))
             .sort((a, b) => b.n - a.n), 'n').filter(x => x.rank <= AWARD_TOP_N);
         const rows = list.length
-            ? list.map(x => `<tr><td>${x.rank}</td><td>${esc(x.team)}</td><td>${esc(x.name)}</td><td>${x.n}</td></tr>`).join('')
+            ? list.map(x => `<tr><td>${x.rank}</td><td>${esc(x.team)}</td><td>${playerLinkHtml(x.name, x.team, esc(x.name))}</td><td>${x.n}</td></tr>`).join('')
             : '<tr><td colspan="4">尚無紀錄</td></tr>';
         return `<table class="ranking-table"><tr><th>排名</th><th>隊名</th><th>姓名</th><th>${award.unit === '局' ? '局數' : award.unit === '勝' ? '勝場' : '次數'}</th></tr>${rows}</table>`;
     };
@@ -2095,10 +2095,12 @@ async function loadScheduleData(page) {
 // 顯示比賽詳情 — 使用 fetch + inject（不使用 iframe，解決手機滾動與關閉問題）
 // 排行榜表格裡的姓名做成可點擊連結，點下去用跟比賽詳情一樣的 iframe
 // 彈窗（showMatchDetails）開啟 player.html，顯示該選手的跨屆生涯成績。
-function playerLinkHtml(name, team) {
+function playerLinkHtml(name, team, label = name) {
     if (!name) return '';
-    const url = `pages/player.html?name=${encodeURIComponent(name)}&team=${encodeURIComponent(team || '')}`;
-    return `<span class="player-link" onclick="showMatchDetails('${url}')">${name}</span>`;
+    // encodeURIComponent 不處理單引號，會截斷 onclick 裡的字串
+    const enc = v => encodeURIComponent(v || '').replace(/'/g, '%27');
+    const url = `pages/player.html?name=${enc(name)}&team=${enc(team)}`;
+    return `<span class="player-link" onclick="showMatchDetails('${url}')">${label}</span>`;
 }
 
 function showMatchDetails(gameUrl) {

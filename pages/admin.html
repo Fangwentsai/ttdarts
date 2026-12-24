@@ -8,7 +8,7 @@
     <meta name="robots" content="noindex, nofollow">
     
     <!-- 外部 CSS 檔案 -->
-    <link rel="stylesheet" href="styles/admin.css">
+    <link rel="stylesheet" href="styles/admin.css?v=20261224">
     
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,9 +21,18 @@
             <p>比賽管理系統</p>
         </div>
         
+        <!-- 隊長申請／等待核准，由 js/admin-captain.js 產生 -->
+        <div id="captainPanel"></div>
+
+        <div id="loginChoices">
+        <a class="line-btn" href="/api/line-login">用 LINE 登入</a>
+        <p class="login-note">隊長、副隊長請用這個</p>
+        <div class="error-message" id="lineMessage"></div>
+        <div class="login-divider"></div>
+
         <form id="loginForm">
             <div class="form-group">
-                <label for="password">密碼</label>
+                <label for="password">主辦密碼</label>
                 <input type="password" id="password" name="password" class="form-control" required>
             </div>
             
@@ -33,12 +42,13 @@
                 密碼錯誤！
             </div>
         </form>
+        </div>
     </div>
 
     <!-- 管理後台 -->
     <div class="admin-dashboard" id="adminDashboard">
         <div class="admin-header">
-            <h1>比賽管理系統</h1>
+            <h1 id="dashboardTitle">比賽管理系統</h1>
             <button class="btn btn-secondary logout-btn" onclick="logout()">登出</button>
         </div>
         
@@ -48,6 +58,7 @@
             <!-- 第一屆不開放各隊自行新增隊員（要加人請聯絡管理者）；要恢復就把這行註解拿掉 -->
             <!-- <button class="fn-btn fn-btn-add" id="btnAddPlayer" onclick="showSection('player')">➕ 新增隊員</button> -->
             <button class="fn-btn fn-btn-bind" id="btnBindCard" onclick="showSection('bind')">🎴 綁定卡片<br />(Beta)</button>
+            <button class="fn-btn" id="btnCaptains" onclick="showSection('captains')">👥 隊長權限</button>
         </div>
 
         <div class="admin-content">
@@ -193,6 +204,16 @@
                 </div>
             </div>
 
+            <!-- 隊長權限區塊（主辦用） -->
+            <div id="captainsSection" style="display: none;">
+                <div class="add-player-panel">
+                    <div class="add-player-header">
+                        <h2>👥 隊長權限</h2>
+                    </div>
+                    <div class="add-player-body" id="captainList"></div>
+                </div>
+            </div>
+
             <!-- 綁定卡片區塊 -->
             <div id="bindSection" style="display: none;">
                 <div class="add-player-panel">
@@ -244,17 +265,18 @@
 
     <!-- 引入外部 JavaScript 模組 -->
     <script src="../config/config.js?v=20261207"></script>
-    <script src="../js/admin-sheets-api.js?v=20261224"></script>
+    <script src="../js/admin-sheets-api.js?v=20261224c"></script>
     <script src="../js/admin-ui.js"></script>
     <script src="../js/tt_result.js?v=20261207"></script>
     <script src="../js/preview_generator.js?v=20261207"></script>
     <script src="../js/github-api.js"></script>
     
     <!-- 主要業務邏輯 -->
-    <script src="../js/admin-main.js?v=20261224"></script>
+    <script src="../js/admin-main.js?v=20261224c"></script>
     <script src="../js/scoresheet-camera.js"></script>
     <script src="../js/admin-ocr.js?v=20261224b"></script>
     <script src="../js/admin-bind-card.js?v=20261224"></script>
+    <script src="../js/admin-captain.js?v=20261224"></script>
 
     <!-- 新增隊員功能 -->
     <script>
@@ -342,6 +364,10 @@
         document.getElementById('matchSection').style.display = (section === 'match') ? 'block' : 'none';
         document.getElementById('playerSection').style.display = (section === 'player') ? 'block' : 'none';
         document.getElementById('bindSection').style.display = (section === 'bind') ? 'block' : 'none';
+
+        document.getElementById('captainsSection').style.display = (section === 'captains') ? 'block' : 'none';
+        document.getElementById('btnCaptains').classList.toggle('active', section === 'captains');
+        if (section === 'captains') initCaptainAdmin();
 
         const btnMatch = document.getElementById('btnMatchSection');
         const btnAdd = document.getElementById('btnAddPlayer');

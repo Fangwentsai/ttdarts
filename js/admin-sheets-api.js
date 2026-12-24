@@ -78,7 +78,12 @@ async function loadGames() {
         
         // 從 Google Sheets 載入比賽資料
         debugLog('📡 開始呼叫Google Sheets API...');
-        const games = await loadGamesFromSheet(targetDates);
+        let games = await loadGamesFromSheet(targetDates);
+        // 隊長只看得到自己隊、日期已到、還沒登錄的場次（伺服器寫入時會再檢查一次）
+        const captain = window.__captain;
+        if (captain) {
+            games = games.filter(g => (g.home === captain.team || g.away === captain.team) && !g.hasScore && g.dateObj <= today);
+        }
         debugLog(`📊 API回傳 ${games.length} 場比賽:`, games);
         
         const select = document.getElementById('gameSelect');
@@ -88,7 +93,7 @@ async function loadGames() {
             debugLog('⚠️ 沒有找到比賽，使用備用資料或檢查API');
             const option = document.createElement('option');
             option.value = '';
-            option.textContent = '目前沒有可用的比賽';
+            option.textContent = captain ? '目前沒有需要登錄的比賽' : '目前沒有可用的比賽';
             option.disabled = true;
             select.appendChild(option);
         } else {
@@ -248,7 +253,8 @@ function parseGamesData(values, targetDates) {
                         date: gameDate,
                         dateObj: parseGameDate(gameDate),
                         away: awayTeam,
-                        home: homeTeam
+                        home: homeTeam,
+                        hasScore: !!(String(row[3] || '').trim() || String(row[5] || '').trim())
                     });
                     debugLog(`✅ 加入比賽: ${gameId} - ${awayTeam} vs ${homeTeam} (${gameDate})`);
                 }

@@ -45,6 +45,9 @@
     "api/analyze-scoresheet.js": {
       "maxDuration": 60
     },
+    "api/captain.js": {
+      "maxDuration": 60
+    },
     "api/save-game.js": {
       "maxDuration": 60
     }

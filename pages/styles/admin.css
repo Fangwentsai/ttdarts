@@ -1453,3 +1453,53 @@ body {
 .awards-table td.ocr-warn, .awards-table tr.ocr-warn td:first-child { background: #fff3cd; }
 .awards-table td.ocr-miss, .awards-table tr.ocr-miss td:first-child { background: #f8d7da; }
 @media (max-width: 768px) { .awards-tables { grid-template-columns: 1fr; } }
+
+/* ===== 隊長 LINE 登入與核准 ===== */
+.line-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: #06c755;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+}
+.line-btn:hover { background: #05b34c; }
+.login-note { margin-top: 10px; color: #666; font-size: 13px; text-align: center; }
+.login-divider { margin: 26px 0 18px; border-top: 1px solid #e0e0e0; }
+#captainPanel { display: none; }
+#captainPanel h2 { font-size: 20px; color: #101a2c; margin-bottom: 10px; }
+#captainPanel p { color: #444; line-height: 1.6; margin-bottom: 16px; overflow-wrap: anywhere; }
+.captain-link {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border: 0;
+    background: none;
+    color: #555;
+    font-size: 14px;
+    cursor: pointer;
+}
+.captain-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e9ecef;
+}
+.captain-who { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.captain-who b, .captain-who span { display: block; }
+.captain-who span { margin-top: 3px; color: #666; font-size: 13px; }
+.captain-acts { display: flex; gap: 8px; }
+.captain-act { padding: 10px 16px; border: 1px solid #ced4da; border-radius: 8px; background: #fff; color: #333; font-size: 14px; font-weight: 600; cursor: pointer; }
+.captain-act.ok { background: #101a2c; border-color: #101a2c; color: #fff; }
+#captainList h3 { margin: 18px 0 4px; font-size: 16px; }
+#captainList h3:first-child { margin-top: 0; }
+.captain-empty { color: #666; font-size: 14px; padding: 8px 0; }
+body.captain-mode #btnBindCard, body.captain-mode #btnCaptains, body.captain-mode .function-nav { display: none; }

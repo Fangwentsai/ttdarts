@@ -134,7 +134,7 @@
 .match .match-teams .vs{grid-column:3}
 .match .match-teams .team2 .score{grid-column:4}
 /* 斜向淡出遮罩：上窄下寬、左右對稱，邊緣漸層融進卡片；寬度上限讓比分和店名不會被壓到 */
-.match .team-logo{--s:calc(var(--h) * 2);--end:calc(100% - var(--h) * .29);--fade:linear-gradient(var(--dir),#000 calc(var(--end) - var(--h) * .4),transparent var(--end));position:absolute;top:0;width:min(37%,var(--s));height:100%;overflow:hidden;opacity:.82;filter:saturate(.75);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+.match .team-logo{--s:calc(var(--h) * 2);--end:calc(100% - var(--h) * .29);--fade:linear-gradient(var(--dir),#000 calc(var(--end) - var(--h) * .4),transparent var(--end));position:absolute;top:0;width:min(37%,var(--s));height:100%;overflow:hidden;opacity:.95;filter:saturate(.75);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
 .match .team1 .team-logo{left:0;--dir:73deg;--shift:calc(var(--h) * -.13)}
 .match .team2 .team-logo{right:0;--dir:-73deg;--shift:calc(var(--h) * .13)}
 .match .team-logo img{--w:calc(var(--h) * var(--zoom));position:absolute;width:var(--w);height:var(--w);max-width:none;left:calc(50% - var(--w) / 2 + var(--shift));top:calc(var(--h) / 2 - var(--w) * var(--y) / 100)}

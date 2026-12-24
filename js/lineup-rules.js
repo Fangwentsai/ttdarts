@@ -29,8 +29,10 @@
             const cap = RATING_CAP[set];
             const people = names.map(n => info[n] || {});
             if (cap && names.length === PLAYERS[set] && !(set === LADIES_SET && people.every(p => p.female))) {
-                const sum = people.reduce((s, p) => s + (Number(p.rating) || 0), 0);
-                if (sum > cap + 0.001) warnings.push(`SET${set} Rating ${names.length > 1 ? '合計 ' : ''}${sum.toFixed(2)}，上限 ${cap}`);
+                // 沒有 Rating 就用等級算：19 級至少是 19.00，超過上限就一定超過
+                const guess = people.some(p => !Number(p.rating) && p.level);
+                const sum = people.reduce((s, p) => s + (Number(p.rating) || Number(p.level) || 0), 0);
+                if (sum > cap + 0.001) warnings.push(`SET${set} Rating ${names.length > 1 ? '合計 ' : ''}${guess ? '至少 ' : ''}${sum.toFixed(2)}，上限 ${cap}${guess ? '（沒有 Rating 的人用等級算）' : ''}`);
             }
         });
         Object.keys(played).forEach(n => {

@@ -57,9 +57,6 @@
     "api/save-game.js": {
       "maxDuration": 60
     },
-    "api/portrait-test.js": {
-      "maxDuration": 300
-    },
     "api/submit-profile.js": {
       "maxDuration": 60
     }

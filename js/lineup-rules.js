@@ -2,7 +2,7 @@
  * 條通排陣規則（見 pages/rule.html）。前端排陣畫面和 api/lineup.js 共用同一份。
  *
  * errors   一定不能存：人數不對、同一局重複、不在名單、超過 8 局
- * warnings 跟等級或 Rating 有關：我們手上的 Rating 可能比鳳凰舊，只提醒、不擋
+ * warnings 跟等級或 Rating 有關：Rating 是報名時填的，可能已經變動，只提醒、不擋
  */
 (function (root) {
     const PLAYERS = { 1: 1, 2: 1, 3: 2, 4: 1, 5: 1, 6: 2, 7: 4, 8: 1, 9: 2, 10: 2, 11: 1, 12: 1, 13: 2, 14: 2, 15: 4 };

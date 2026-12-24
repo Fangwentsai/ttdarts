@@ -161,13 +161,17 @@
         }));
     }
 
+    // Rating 用報名表填的（data/roster.json），例如 19.36、'BBB13 13.04'。
+    // phoenix_ratings.json 的 webrate 是鳳凰第 16 屆的舊數字，不能拿來檢查。只填等級的人回 0，改用等級算
+    const formRating = v => Number((String(v == null ? '' : v).match(/\d+\.\d+/) || [0])[0]);
+
     /** { 暱稱: { level, rating, female } }，給 LineupRules.check 用 */
     function playerInfo(team, roster, ratings, full) {
         const info = {};
         roster.forEach(n => {
             const r = ((ratings.teams || {})[team] || {})[n] || {};
             const p = (((full.teams || {})[team] || {}).players || []).find(x => x.nick === n) || {};
-            info[n] = { level: Number(r.level) || 0, rating: Number(r.webrate) || 0, female: p.gender === 'F' };
+            info[n] = { level: Number(r.level) || 0, rating: formRating(p.rating), female: p.gender === 'F' };
         });
         return info;
     }

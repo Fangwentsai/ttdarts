@@ -1,11 +1,13 @@
 /**
  * 後台身分驗證（伺服器端）
  *
- * 目前只有一組共用密碼（環境變數 ADMIN_PASSWORD）。
- * 之後要換成 Google 登入、依隊長／副隊長分權限時，改這一支就好，
- * 呼叫端（api/save-game.js、api/analyze-scoresheet.js）只看回傳的 ok。
+ * 兩種身分：
+ *   主辦  帶後台密碼（環境變數 ADMIN_PASSWORD），全部場次都能登錄、修改
+ *   隊長  用 LINE 登入的 cookie，只能登錄自己隊、還沒有比分的場次
+ *         （是否核准、場次對不對，由 GAS 在寫入當下檢查）
  */
 const crypto = require('crypto');
+const { readSession } = require('./session');
 
 // 先雜湊成固定長度再比對，長度不同也不會提早結束而洩漏資訊
 const digest = (s) => crypto.createHash('sha256').update(String(s)).digest();
@@ -16,4 +18,12 @@ function verifyAdmin(password) {
     return { ok: crypto.timingSafeEqual(digest(password), digest(expected)) };
 }
 
-module.exports = { verifyAdmin };
+/** 有帶密碼就只看密碼，沒帶才看隊長登入。回傳 { kind: 'admin' } / { kind: 'captain', user } / null */
+function identify(req) {
+    const { password } = req.body || {};
+    if (password) return verifyAdmin(password).ok ? { kind: 'admin' } : null;
+    const user = readSession(req);
+    return user ? { kind: 'captain', user } : null;
+}
+
+module.exports = { verifyAdmin, identify };

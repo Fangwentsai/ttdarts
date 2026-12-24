@@ -17,7 +17,8 @@
  *     發現①（先攻/勝負讀反）的源頭修正，不是事後修補
  */
 
-const { verifyAdmin } = require('./_lib/admin-auth');
+const { identify } = require('./_lib/admin-auth');
+const { callGas } = require('./_lib/gas');
 const { deskewScoresheet } = require('./_lib/deskew');
 const { readCheckboxes } = require('./_lib/checkbox-reader');
 
@@ -56,13 +57,21 @@ module.exports = async (req, res) => {
         return res.status(405).json({ error: 'Method not allowed' });
     }
 
-    // 辨識會花 API 額度，先驗後台密碼再做任何處理
+    // 辨識會花 API 額度，先確認是主辦或核准過的隊長再做任何處理
     if (!process.env.ADMIN_PASSWORD) {
         return res.status(500).json({ error: '伺服器尚未設定完成，請聯絡主辦' });
     }
-    if (!verifyAdmin((req.body || {}).password).ok) {
+    const who = identify(req);
+    if (!who) {
         await new Promise(r => setTimeout(r, WRONG_PASSWORD_DELAY_MS));
         return res.status(403).json({ error: '登入已失效，請重新登入後台再辨識' });
+    }
+    if (who.kind === 'captain') {
+        // 任何人都能用 LINE 登入，要主辦核准過的隊長才能用掉辨識額度
+        const { result } = await callGas({ action: 'captainStatus', sub: who.user.sub });
+        if (!result.member || result.member.status !== 'approved') {
+            return res.status(403).json({ error: result.status === 'success' ? '你的隊長權限還沒核准' : result.message });
+        }
     }
 
     // 有 OPENAI_API_KEY 就走 OpenAI（gpt-6-luna），否則用 Gemini

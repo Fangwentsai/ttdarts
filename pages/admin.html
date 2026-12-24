@@ -57,8 +57,8 @@
             <button class="btn btn-secondary logout-btn" onclick="logout()">登出</button>
         </div>
         
-        <!-- 功能按鈕列 -->
-        <div class="function-nav">
+        <!-- 功能按鈕列：平常只開放審核，整列隱藏。網址加 ?tools=1 才會出現（js/admin-main.js） -->
+        <div class="function-nav" id="functionNav" style="display: none;">
             <button class="fn-btn fn-btn-match active" id="btnMatchSection" onclick="showSection('match')">🎯 比賽登錄</button>
             <!-- 第一屆不開放各隊自行新增隊員（要加人請聯絡管理者）；要恢復就把這行註解拿掉 -->
             <!-- <button class="fn-btn fn-btn-add" id="btnAddPlayer" onclick="showSection('player')">➕ 新增隊員</button> -->
@@ -277,7 +277,7 @@
     <script src="../js/github-api.js"></script>
     
     <!-- 主要業務邏輯 -->
-    <script src="../js/admin-main.js?v=20261224d"></script>
+    <script src="../js/admin-main.js?v=20261224e"></script>
     <script src="../js/scoresheet-camera.js"></script>
     <script src="../js/admin-ocr.js?v=20261224b"></script>
     <script src="../js/admin-bind-card.js?v=20261224"></script>

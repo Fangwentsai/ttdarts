@@ -134,11 +134,15 @@ function showLoginError(message) {
 
 function showAdminDashboard() {
     document.body.className = 'admin-mode';
-    showSection('match');
+    // 後台目前只用來審核隊長。要登錄或更正賽果、綁定卡片，用 admin.html?tools=1 打開
+    const tools = new URLSearchParams(location.search).has('tools');
+    document.getElementById('functionNav').style.display = tools ? '' : 'none';
+    showSection(tools ? 'match' : 'captains');
     document.getElementById('loginContainer').style.display = 'none';
     document.getElementById('adminDashboard').style.display = 'block';
     
-    // 載入比賽資料
+    // 載入比賽資料（只有比賽登錄用得到）
+    if (!tools) return;
     if (typeof window.SheetsAPI !== 'undefined') {
         window.SheetsAPI.loadGames();
     } else {

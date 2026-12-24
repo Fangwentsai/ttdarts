@@ -3,7 +3,6 @@
  *
  *   GET                       → { status, user, member }；沒登入 user 是 null
  *   POST { action: 'apply', team, role, nick } → 送出申請，等主辦核准
- *   POST { action: 'apply', role: '管理員' }     → 主辦自己申請，不屬於任何隊伍
  *   POST { action: 'logout' } → 登出
  *
  * 核准、移除由主辦在後台做，走 /api/save-game（要後台密碼）。
@@ -34,11 +33,6 @@ module.exports = async (req, res) => {
     }
     if (action !== 'apply') return fail(res, 400, '不支援的動作');
     if (!user) return fail(res, 401, '請先用 LINE 登入');
-    // 不屬於任何隊伍，所以就算核准了也動不到正式的排陣和記分；測試模式要另外設成管理員才能用
-    if (role === '管理員') {
-        const { httpStatus, result } = await callGas({ action: 'captainApply', sub: user.sub, name: user.name, team: '主辦', role, nick: String(user.name || '主辦').slice(0, 40) });
-        return res.status(httpStatus).json(result);
-    }
     if (typeof team !== 'string' || !Object.hasOwn(roster, team) || !roster[team].includes(nick)) {
         return fail(res, 400, '請選擇隊伍和你的暱稱');
     }

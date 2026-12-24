@@ -63,14 +63,17 @@ function doPost(e) {
     // 守門：只收 Vercel 代理（api/save-game.js）帶正確密鑰的請求
     var SECRET = PropertiesService.getScriptProperties().getProperty('WRITE_SECRET');
     if (!SECRET || !data || data.secret !== SECRET) return json({ status: 'error', message: 'unauthorized' });
+    TEST = data.test === true ? 'test:' : '';
+    TEST_TEAM = data.team;
     // 後台每次拍照辨識都會送一份原始結果過來，記到 ocr_log，之後可以跟正確答案比對
     if (data.action === 'logOcrResult') return json(logOcr(data));
     if (data.action === 'captainStatus') return json({ status: 'success', member: getCaptain(data.sub) });
     if (data.action === 'captainList') return json({ status: 'success', members: listCaptains() });
+    if (TEST && data.action === 'lineupPublic') requireCaptain(data.captain); // 測試資料只給管理員看
     if (data.action === 'lineupPublic') return json({ status: 'success', games: publicLineups() });
     if (data.action === 'lineupMine') return json(lineupMine(data));
     if (data.action === 'liveGet') return json(liveGet(data));
-    if (data.action && ['captainApply', 'captainDecide', 'lineupSave', 'liveSave', 'liveFinish'].indexOf(data.action) < 0) {
+    if (data.action && ['captainApply', 'captainDecide', 'lineupSave', 'liveSave', 'liveFinish', 'testClear'].indexOf(data.action) < 0) {
       return json({ status: 'error', message: '不支援的動作：' + data.action });
     }
     var lock = LockService.getScriptLock();
@@ -81,6 +84,7 @@ function doPost(e) {
       if (data.action === 'lineupSave') return json(lineupSave(data));
       if (data.action === 'liveSave') return json(liveSave(data));
       if (data.action === 'liveFinish') return json(liveFinish(data));
+      if (data.action === 'testClear') return json(testClear(data));
       return json(saveGame(data));
     } finally {
       lock.releaseLock();
@@ -189,7 +193,11 @@ function logOcr(d) {
 // 名單存在指令碼屬性（只有擁有這份 Apps Script 的人看得到），不寫進試算表，因為網站會公開讀試算表。
 // 每人一筆：captain:<LINE 使用者代號> → { name, team, role, nick, status: 'pending' | 'approved', at }
 var CAPTAIN_PREFIX = 'captain:';
+// 管理員（member.admin，只能由主辦在後台設定）可以用測試模式操作任何一場、任何一隊、不限時間。
+// 測試資料存在 test:lineup:、test:live:，跟正式的分開；送出也不寫試算表。每次請求由 doPost 重設。
+var TEST = '', TEST_TEAM = '';
 var MAX_PENDING = 50;
+var MAX_ADMINS = 3;
 
 function captainKey(sub) {
   if (!/^U[0-9a-f]{32}$/.test(String(sub || ''))) throw new Error('使用者代號格式錯誤');
@@ -213,6 +221,10 @@ function listCaptains() {
 function requireCaptain(sub) {
   var m = getCaptain(sub);
   if (!m || m.status !== 'approved') throw new Error('你的隊長權限還沒核准，或已被移除');
+  if (TEST) {
+    if (!m.admin) throw new Error('只有管理員可以用測試模式');
+    m.team = TEST_TEAM;
+  }
   return m;
 }
 
@@ -229,7 +241,7 @@ function captainApply(d) {
   return { status: 'success', member: member };
 }
 
-// decision: 'approve' 核准、'remove' 拒絕申請或移除權限
+// decision: 'approve' 核准、'remove' 拒絕申請或移除權限、'admin'／'unadmin' 設定或取消管理員
 function captainDecide(d) {
   var props = PropertiesService.getScriptProperties();
   var member = getCaptain(d.sub);
@@ -240,6 +252,13 @@ function captainDecide(d) {
     // 主辦看到的內容和現在的不同（對方剛改過申請），就不要核准
     if (member.team !== d.team || member.nick !== d.nick || member.role !== d.role) throw new Error('申請內容已變更，請重新整理再確認');
     member.status = 'approved';
+    props.setProperty(captainKey(d.sub), JSON.stringify(member));
+  } else if (d.decision === 'admin' || d.decision === 'unadmin') {
+    if (member.status !== 'approved') throw new Error('要先核准才能設為管理員');
+    if (d.decision === 'admin' && !member.admin && listCaptains().filter(function (m) { return m.admin; }).length >= MAX_ADMINS) {
+      throw new Error('管理員最多 ' + MAX_ADMINS + ' 位，請先取消其中一位');
+    }
+    member.admin = d.decision === 'admin';
     props.setProperty(captainKey(d.sub), JSON.stringify(member));
   } else {
     throw new Error('不支援的決定');
@@ -273,7 +292,7 @@ var LINEUP_DAYS = 5;   // 比賽日前 5 天開放
 var DAY_MS = 86400000;
 
 function getLineup(gameId) {
-  var raw = PropertiesService.getScriptProperties().getProperty(LINEUP_PREFIX + gameId);
+  var raw = PropertiesService.getScriptProperties().getProperty(TEST + LINEUP_PREFIX + gameId);
   return raw ? JSON.parse(raw) : {};
 }
 
@@ -299,8 +318,8 @@ function lineupSave(d) {
   var g = findGame(d.gameId);
   var side = lineupSide(m, g);
   var start = dayStart(g.date).getTime(), now = Date.now();
-  if (now < start - LINEUP_DAYS * DAY_MS) throw new Error('比賽前 ' + LINEUP_DAYS + ' 天才開放排陣');
-  if (g.scored || now >= start + DAY_MS) throw new Error('這場比賽已經結束，不能再排陣');
+  if (!TEST && now < start - LINEUP_DAYS * DAY_MS) throw new Error('比賽前 ' + LINEUP_DAYS + ' 天才開放排陣');
+  if (!TEST && (g.scored || now >= start + DAY_MS)) throw new Error('這場比賽已經結束，不能再排陣');
   if (getLive(d.gameId)) throw new Error('主場已經開始記分，不能再排陣');
 
   var l = getLineup(d.gameId);
@@ -309,7 +328,7 @@ function lineupSave(d) {
   if (l[side === 'home' ? 'away' : 'home'] && !d.confirmPublish) return { status: 'confirm', message: '對手已經排好，存檔後會立刻公開' };
   l.date = g.date;
   l[side] = { sets: d.sets, by: m.nick, at: Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd HH:mm') };
-  PropertiesService.getScriptProperties().setProperty(LINEUP_PREFIX + d.gameId, JSON.stringify(l));
+  PropertiesService.getScriptProperties().setProperty(TEST + LINEUP_PREFIX + d.gameId, JSON.stringify(l));
   return { status: 'success', published: !!(l.home && l.away) };
 }
 
@@ -317,19 +336,19 @@ function lineupSave(d) {
 function publicLineups() {
   var all = PropertiesService.getScriptProperties().getProperties(), out = {};
   Object.keys(all).forEach(function (k) {
-    if (k.indexOf(LINEUP_PREFIX) !== 0) return;
+    if (k.indexOf(TEST + LINEUP_PREFIX) !== 0) return;
     var l = JSON.parse(all[k]);
-    if (Date.now() > dayStart(l.date).getTime() + 3 * DAY_MS) return; // 打完的看賽果就好
+    if (!TEST && Date.now() > dayStart(l.date).getTime() + 3 * DAY_MS) return; // 打完的看賽果就好
     var g = { home: !!l.home, away: !!l.away };
     if (g.home && g.away) g.sets = l.home.sets.map(function (names, i) { return { set: i + 1, home: names, away: l.away.sets[i] }; });
-    out[k.slice(LINEUP_PREFIX.length)] = g;
+    out[k.slice((TEST + LINEUP_PREFIX).length)] = g;
   });
   // 主場點了第一局的勝方之後才算 LIVE；在那之前的換人不公開
   Object.keys(all).forEach(function (k) {
-    if (k.indexOf(LIVE_PREFIX) !== 0) return;
+    if (k.indexOf(TEST + LIVE_PREFIX) !== 0) return;
     var l = JSON.parse(all[k]);
-    if (!l.started || Date.now() > dayStart(l.date).getTime() + 2 * DAY_MS) return;
-    var id = k.slice(LIVE_PREFIX.length);
+    if (!l.started || (!TEST && Date.now() > dayStart(l.date).getTime() + 2 * DAY_MS)) return;
+    var id = k.slice((TEST + LIVE_PREFIX).length);
     out[id] = { home: true, away: true, live: true, sets: l.sets };
   });
   return out;
@@ -345,12 +364,12 @@ var LIVE_UNTIL_HOUR = 36;         // 到隔天中午
 var SET_PLAYERS = { 1: 1, 2: 1, 3: 2, 4: 1, 5: 1, 6: 2, 7: 4, 8: 1, 9: 2, 10: 2, 11: 1, 12: 1, 13: 2, 14: 2, 15: 4 };
 
 function getLive(gameId) {
-  var raw = PropertiesService.getScriptProperties().getProperty(LIVE_PREFIX + gameId);
+  var raw = PropertiesService.getScriptProperties().getProperty(TEST + LIVE_PREFIX + gameId);
   return raw ? JSON.parse(raw) : null;
 }
 
 function putLive(gameId, l) {
-  PropertiesService.getScriptProperties().setProperty(LIVE_PREFIX + gameId, JSON.stringify(l));
+  PropertiesService.getScriptProperties().setProperty(TEST + LIVE_PREFIX + gameId, JSON.stringify(l));
 }
 
 // 檢查身分和時間，回傳目前的記分狀態；還沒開始記就用排陣當底
@@ -358,15 +377,17 @@ function openLive(d) {
   var m = requireCaptain(d.captain);
   var g = findGame(d.gameId);
   if (m.team !== g.home) throw new Error('只有主場（' + g.home + '）的隊長、副隊長可以記分');
-  if (g.scored) throw new Error('這場比賽已經有正式賽果，要更正請聯絡主辦');
   var hours = (Date.now() - dayStart(g.date).getTime()) / 3600000;
-  if (hours < LIVE_FROM_HOUR) throw new Error('比賽當天 ' + LIVE_FROM_HOUR + ':00 開放記分');
-  if (hours >= LIVE_UNTIL_HOUR) throw new Error('記分時間已過，請聯絡主辦登錄');
+  if (!TEST) {
+    if (g.scored) throw new Error('這場比賽已經有正式賽果，要更正請聯絡主辦');
+    if (hours < LIVE_FROM_HOUR) throw new Error('比賽當天 ' + LIVE_FROM_HOUR + ':00 開放記分');
+    if (hours >= LIVE_UNTIL_HOUR) throw new Error('記分時間已過，請聯絡主辦登錄');
+  }
   var live = getLive(d.gameId);
   if (live) return live;
 
   var l = getLineup(d.gameId);
-  if (!(l.home && l.away) && hours < LIVE_UNPUBLISHED_HOUR) throw new Error('兩隊排陣還沒公開，20:30 起可以直接記分');
+  if (!TEST && !(l.home && l.away) && hours < LIVE_UNPUBLISHED_HOUR) throw new Error('兩隊排陣還沒公開，20:30 起可以直接記分');
   var sets = [];
   for (var i = 0; i < TOTAL_SETS; i++) {
     sets.push({ set: i + 1, home: l.home ? l.home.sets[i] : [], away: l.away ? l.away.sets[i] : [], winner: null });
@@ -420,7 +441,20 @@ function liveFinish(d) {
     });
   });
   // saveGame 會檢查 15 局都有勝方
-  return saveGame({ gameId: d.gameId, gameDate: live.date, homeTeam: live.home, awayTeam: live.away, sets: live.sets, awards: awards });
+  var game = { gameId: d.gameId, gameDate: live.date, homeTeam: live.home, awayTeam: live.away, sets: live.sets, awards: awards };
+  if (!TEST) return saveGame(game);
+  validate(game);
+  return testClear(d);
+}
+
+// 清掉管理員在這一場的測試資料，不會動到正式的
+function testClear(d) {
+  if (!TEST) throw new Error('只能清除測試資料');
+  requireCaptain(d.captain);
+  var props = PropertiesService.getScriptProperties();
+  props.deleteProperty(TEST + LINEUP_PREFIX + d.gameId);
+  props.deleteProperty(TEST + LIVE_PREFIX + d.gameId);
+  return { status: 'success', test: true };
 }
 
 function validate(d) {

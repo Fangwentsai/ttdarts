@@ -71,3 +71,7 @@
 .award-table th:first-child { width: 34%; text-align: left; font-size: 14px; color: #101a2c; overflow-wrap: anywhere; }
 .award-table td { padding: 4px; }
 .award-table input { width: 100%; height: 42px; box-sizing: border-box; border: 1px solid #ced4da; border-radius: 6px; background: #fff; color: #101a2c; font-size: 16px; text-align: center; }
+
+/* 管理員測試模式 */
+.test-menu { display: grid; gap: 10px; padding: 16px; }
+.test-menu button { min-height: 50px; border: 1px solid #ced4da; border-radius: 8px; background: #fff; color: #101a2c; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }

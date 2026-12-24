@@ -51,8 +51,10 @@
         if (hint && !document.querySelector('.lineup-bar')) {
             hint.before(el('div', { className: 'lineup-bar' },
                 el('span', { textContent: `${me.team} ${me.role} ${me.nick}` }),
+                ...(me.admin ? [el('button', { type: 'button', textContent: testMode() ? '結束測試' : '測試模式', onclick: () => { sessionStorage.setItem('ttTest', testMode() ? '' : '1'); location.reload(); } })] : []),
                 el('button', { type: 'button', textContent: '登出', onclick: async () => { await api('/api/captain', { action: 'logout' }); location.reload(); } })));
         }
+        if (me.admin && testMode()) return games.forEach(paintTest);
         const open = games.filter(g => {
             const start = startOf(g.date), now = Date.now();
             return (g.homeTeam === me.team || g.awayTeam === me.team) && !(g.homeScore && g.awayScore)
@@ -62,6 +64,38 @@
         const status = await window.ttLineups();
         open.forEach(g => paintButton(g, me, status[g.gameNumber]));
     };
+
+    // ===== 管理員測試模式：每一場都能操作，資料跟正式的分開，訪客看不到 =====
+    const testMode = () => sessionStorage.getItem('ttTest') === '1';
+    const asTest = (game, team) => (game.test ? { test: true, team } : {});
+
+    function paintTest(g) {
+        const cell = document.querySelector(`tr[data-game="${g.gameNumber}"] .score-cell`);
+        if (cell) cell.replaceChildren(el('button', { type: 'button', className: 'lineup-btn score-btn', textContent: '測試', onclick: e => { e.stopPropagation(); testMenu({ ...g, test: true }); } }));
+    }
+
+    function testMenu(game) {
+        const overlay = el('div', { className: 'lineup-overlay' });
+        const close = () => { overlay.remove(); document.body.style.overflow = ''; };
+        const item = (text, go) => el('button', { type: 'button', textContent: text, onclick: () => { close(); go(); } });
+        overlay.append(el('div', { className: 'lineup-box', role: 'dialog', ariaLabel: '測試' },
+            el('div', { className: 'lineup-head' },
+                el('button', { type: 'button', className: 'lineup-close', ariaLabel: '關閉', textContent: '✕', onclick: close }),
+                el('b', { textContent: `測試 ${game.gameNumber}` }),
+                el('span', { textContent: `${game.date}・${game.homeTeam} 對 ${game.awayTeam}` }),
+                el('span', { className: 'lineup-other', textContent: '訪客看不到，也不會計入排名' })),
+            el('div', { className: 'test-menu' },
+                item(`主隊排陣（${game.homeTeam}）`, () => openEditor(game, { team: game.homeTeam })),
+                item(`客隊排陣（${game.awayTeam}）`, () => openEditor(game, { team: game.awayTeam })),
+                item('主場記分', () => openScoring(game)),
+                item('訪客會看到的畫面', () => openPublished(game.gameNumber, true)),
+                item('清除這場的測試資料', async () => {
+                    const r = await api('/api/lineup', { action: 'clear', gameId: game.gameNumber, ...asTest(game, game.homeTeam) });
+                    alert(r.status === 'success' ? '已清除' : r.message);
+                }))));
+        document.body.append(overlay);
+        document.body.style.overflow = 'hidden';
+    }
 
     function paintButton(game, me, st) {
         const row = document.querySelector(`tr[data-game="${game.gameNumber}"]`);
@@ -95,8 +129,8 @@
 
     window.openPublished = openPublished;
     window.ttUI = { api, el, startOf, openPublished, playerInfo };
-    function openPublished(gameId) {
-        showMatchDetails(`game_result/${SEASONS[CURRENT_SEASON].resultDir}/g${gameId.slice(1)}.html`);
+    function openPublished(gameId, test) {
+        showMatchDetails(`game_result/${SEASONS[CURRENT_SEASON].resultDir}/g${gameId.slice(1)}.html${test ? '?test=1' : ''}`);
     }
 
     // ===== 排陣畫面 =====
@@ -109,7 +143,7 @@
         const close = () => { overlay.remove(); document.body.style.overflow = ''; };
 
         const [saved, players, ratings, full] = await Promise.all([
-            api('/api/lineup', { action: 'mine', gameId: game.gameNumber }),
+            api('/api/lineup', { action: 'mine', gameId: game.gameNumber, ...asTest(game, me.team) }),
             fetch('data/player.json').then(r => r.json()),
             fetch('data/phoenix_ratings.json').then(r => r.json()),
             fetch('data/roster.json').then(r => r.json())
@@ -118,13 +152,13 @@
             box.replaceChildren(el('p', { className: 'lineup-loading', textContent: saved.message }), el('button', { type: 'button', className: 'lineup-save', textContent: '關閉', onclick: close }));
             return;
         }
-        if (saved.published) { close(); window.ttLineups(true); return openPublished(game.gameNumber); }
+        if (saved.published) { close(); if (!game.test) window.ttLineups(true); return openPublished(game.gameNumber, game.test); }
 
         const roster = players[me.team];
         const info = playerInfo(me.team, roster, ratings, full);
 
         // 沒存檔就關掉也不會白排：草稿留在這支手機
-        const draftKey = `lineup:${game.gameNumber}:${me.team}`;
+        const draftKey = `${game.test ? 'test:' : ''}lineup:${game.gameNumber}:${me.team}`;
         const empty = () => Array.from({ length: LineupRules.SETS }, () => []);
         let sets = empty(), isDraft = false, current = 0;
         try {
@@ -144,7 +178,13 @@
                 el('b', { textContent: me.team }),
                 el('span', { textContent: `${game.gameNumber}・${game.date}・${game.homeTeam === me.team ? '主場' : '客場'}對 ${opponent}` }),
                 el('span', { className: 'lineup-other', textContent: saved.otherReady ? '對手已排陣，你存檔後會立刻公開' : '對手還沒排陣' })),
-            list, el('div', { className: 'lineup-foot' }, notes, save));
+            list, el('div', { className: 'lineup-foot' }, notes, save,
+                ...(game.test ? [el('button', { type: 'button', className: 'score-back', textContent: '自動排滿（測試用）', onclick: () => {
+                    let k = 0;
+                    sets = sets.map((x, i) => Array.from({ length: LineupRules.PLAYERS[i + 1] }, () => roster[k++ % roster.length]));
+                    current = -1;
+                    changed();
+                } })] : [])));
 
         const changed = () => {
             try { localStorage.setItem(draftKey, JSON.stringify(sets)); } catch (e) { /* 無痕模式沒有草稿 */ }
@@ -203,14 +243,14 @@
             if (!confirm(text)) return;
             save.disabled = true;
             save.textContent = '存檔中...';
-            const r = await api('/api/lineup', { action: 'save', gameId: game.gameNumber, sets, confirmPublish: !!publish });
+            const r = await api('/api/lineup', { action: 'save', gameId: game.gameNumber, sets, confirmPublish: !!publish, ...asTest(game, me.team) });
             if (r.status === 'confirm') { draw(); return submit([], true); } // 編輯時對手剛好存檔
             if (r.status !== 'success') { draw(); return alert(r.message); }
             try { localStorage.removeItem(draftKey); } catch (e) { /* 沒有草稿 */ }
             close();
             // 公開狀態有 20 秒快取，這裡直接用剛存的結果更新按鈕
             const side = game.homeTeam === me.team ? 'home' : 'away';
-            paintButton(game, me, { [side]: true, [side === 'home' ? 'away' : 'home']: r.published });
+            if (!game.test) paintButton(game, me, { [side]: true, [side === 'home' ? 'away' : 'home']: r.published });
             alert(r.published ? '已存檔，雙方排陣公開了。' : '已存檔。對手排好後會自動公開。');
         }
         draw();

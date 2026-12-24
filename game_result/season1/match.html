@@ -37,8 +37,9 @@
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return ((await r.json()).values || []).slice(1);
     };
+    const test = qs.has('test'); // 管理員測試模式：看測試的排陣和 LIVE，不看正式賽果
     // 讀取失敗回 null（保留畫面、下次再試），這場沒有排陣回 undefined
-    const lineupOf = () => fetch('/api/lineup').then(x => x.json()).then(r => (r.status === 'success' ? r.games[gameId] : null)).catch(() => null);
+    const lineupOf = () => fetch('/api/lineup' + (test ? '?test=1' : ''), { cache: test ? 'no-store' : 'default' }).then(x => x.json()).then(r => (r.status === 'success' ? r.games[gameId] : null)).catch(() => null);
     // LIVE 每 20 秒更新一次；切到別的 App 就停。打完會從公開狀態消失，重新整理就是正式賽果
     let shown = null, meta = null;
     const show = g => {
@@ -57,11 +58,11 @@
         const [results, awards] = await Promise.all([read('results!A:I'), read('awards!A:H')]);
         // results：日期, 遊戲編號, SET, 項目, 主隊, 主隊選手, 客隊, 客隊選手, 勝方
         const rows = results.filter(r => String(r[1] || '').trim().toUpperCase() === gameId);
-        if (!rows.length) {
+        if (!rows.length || test) {
             // 還沒有賽果：兩隊都排好陣就顯示公開的排陣
             const [lineup, sched] = await Promise.all([lineupOf(), read('schedule!A:G')]);
             const g = sched.find(x => String(x[0] || '').trim() === gameId);
-            if (!lineup || !lineup.sets || !g) return msg(gameId + ' 的賽果還沒登錄');
+            if (!lineup || !lineup.sets || !g) return msg(test ? '測試的兩隊都還沒排好，或沒有登入管理員' : gameId + ' 的賽果還沒登錄');
             document.title = gameId + ' 排陣：' + g[6] + ' vs. ' + g[2] + ' | TTDarts';
             meta = { date: g[1], venue: ttVenue(g[6]), home: g[6], away: g[2] };
             show(lineup);

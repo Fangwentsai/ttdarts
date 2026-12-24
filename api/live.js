@@ -22,9 +22,9 @@ module.exports = async (req, res) => {
     const user = readSession(req);
     if (!user) return fail(res, 401, '請先用 LINE 登入');
 
-    const { action, gameId, set, winner, side, names, awards } = req.body || {};
+    const { action, gameId, set, winner, side, names, awards, test, team } = req.body || {};
     if (!/^G\d{1,3}$/.test(gameId || '')) return fail(res, 400, '場次格式錯誤');
-    const base = { captain: user.sub, gameId };
+    const base = { captain: user.sub, gameId, ...(test === true ? { test: true, team } : {}) }; // 管理員測試模式，GAS 會檢查
     let payload;
 
     if (action === 'get') {

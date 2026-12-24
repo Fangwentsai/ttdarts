@@ -157,12 +157,12 @@ function renderMembers(members) {
             });
             return el('div', { className: 'captain-row' },
                 el('div', { className: 'captain-who' },
-                    el('b', { textContent: `${m.team}　${m.nick}` }),
+                    el('b', { textContent: `${m.team}　${m.nick}${m.admin ? '（管理員）' : ''}` }),
                     el('span', { textContent: `${m.role}｜LINE 名稱：${m.name || '（沒有名稱）'}｜${m.at}` })),
                 el('div', { className: 'captain-acts' },
                     ...(status === 'pending'
                         ? [button('核准', 'approve', 'ok'), button('拒絕', 'remove', '')]
-                        : [button('移除權限', 'remove', '')])));
+                        : [m.admin ? button('取消管理員', 'unadmin', '') : button('設為管理員', 'admin', ''), button('移除權限', 'remove', '')])));
         });
     const block = (title, list, empty) => [
         el('h3', { textContent: `${title}（${list.length}）` }),

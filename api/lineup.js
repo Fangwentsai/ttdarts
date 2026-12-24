@@ -7,6 +7,10 @@
  *   POST { action: 'mine', gameId }    → 隊長看自己隊存過的排陣
  *   POST { action: 'save', gameId, sets, confirmPublish } → 存排陣
  *
+ *   POST { action: 'clear', gameId, test: true } → 清掉這一場的測試資料
+ *
+ * 管理員測試模式：GET ?test=1，POST 帶 test: true 和 team。資料跟正式的分開，權限由 GAS 檢查。
+ *
  * 還沒公開的排陣只存在 GAS 指令碼屬性，不寫進試算表（試算表是公開的）。
  * 隊伍、場次、開放時間、能不能再改，都由 GAS 在鎖裡檢查。
  */
@@ -21,6 +25,12 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     if (!process.env.GAS_URL || !process.env.GAS_SECRET) return fail(res, 500, '伺服器尚未設定完成');
 
+    if (req.method === 'GET' && (req.query || {}).test) {
+        const admin = readSession(req);
+        if (!admin) return fail(res, 401, '請先用 LINE 登入');
+        const { httpStatus, result } = await callGas({ action: 'lineupPublic', captain: admin.sub, test: true });
+        return res.status(httpStatus).json(result);
+    }
     if (req.method === 'GET') {
         const { httpStatus, result } = await callGas({ action: 'lineupPublic' });
         // 只快取成功的結果，擋住大量訪客同時打到 GAS
@@ -31,11 +41,16 @@ module.exports = async (req, res) => {
 
     const user = readSession(req);
     if (!user) return fail(res, 401, '請先用 LINE 登入');
-    const { action, gameId, sets, confirmPublish } = req.body || {};
+    const { action, gameId, sets, confirmPublish, test, team } = req.body || {};
+    const mode = test === true ? { test: true, team } : {};
     if (!/^G\d{1,3}$/.test(gameId || '')) return fail(res, 400, '場次格式錯誤');
 
     if (action === 'mine') {
-        const { httpStatus, result } = await callGas({ action: 'lineupMine', captain: user.sub, gameId });
+        const { httpStatus, result } = await callGas({ action: 'lineupMine', captain: user.sub, gameId, ...mode });
+        return res.status(httpStatus).json(result);
+    }
+    if (action === 'clear') {
+        const { httpStatus, result } = await callGas({ action: 'testClear', captain: user.sub, gameId, ...mode });
         return res.status(httpStatus).json(result);
     }
     if (action !== 'save') return fail(res, 400, '不支援的動作');
@@ -43,11 +58,12 @@ module.exports = async (req, res) => {
     const { result: me } = await callGas({ action: 'captainStatus', sub: user.sub });
     if (me.status !== 'success') return fail(res, 502, me.message);
     if (!me.member || me.member.status !== 'approved') return fail(res, 403, '你的隊長權限還沒核准');
-    const { errors } = check(sets, roster[me.member.team] || []);
+    const saveTeam = mode.test ? String(team) : me.member.team;
+    const { errors } = check(sets, Object.hasOwn(roster, saveTeam) ? roster[saveTeam] : []);
     if (errors.length) return fail(res, 400, errors.join('\n'));
 
     const { httpStatus, result } = await callGas({
-        action: 'lineupSave', captain: user.sub, team: me.member.team, gameId, sets, confirmPublish: confirmPublish === true
+        action: 'lineupSave', captain: user.sub, team: saveTeam, gameId, sets, confirmPublish: confirmPublish === true, ...mode
     });
     return res.status(httpStatus).json(result);
 };

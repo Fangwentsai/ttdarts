@@ -58,7 +58,7 @@
         document.body.append(overlay);
         document.body.style.overflow = 'hidden';
         const close = () => { overlay.remove(); document.body.style.overflow = ''; if (onClose) onClose(); };
-        const call = body => api('/api/live', { gameId: game.gameNumber, ...body });
+        const call = body => api('/api/live', { gameId: game.gameNumber, ...body, ...(game.test ? { test: true, team: game.homeTeam } : {}) });
 
         const [got, players, ratings, full] = await Promise.all([
             call({ action: 'get' }),
@@ -81,7 +81,8 @@
         box.replaceChildren(
             el('div', { className: 'lineup-head score-head' },
                 el('button', { type: 'button', className: 'lineup-close', ariaLabel: '關閉', textContent: '✕', onclick: close }),
-                el('div', { className: 'score-line' }, el('span', { textContent: team.home }), score, el('span', { textContent: team.away })), note),
+                el('div', { className: 'score-line' }, el('span', { textContent: team.home }), score, el('span', { textContent: team.away })), note,
+                ...(game.test ? [el('span', { className: 'score-note', textContent: '測試中，訪客看不到' })] : [])),
             body, foot);
 
         /** 先改畫面再存檔；一筆一筆照順序存，失敗就還原成伺服器上的狀態 */
@@ -199,7 +200,7 @@
                 .map(a => ({ name: a.name, tb: a.tb || 0, hat: a.hat || 0, wh: a.wh || 0, bed: a.bed || 0 }));
             const list = { home: rows('home'), away: rows('away') };
             const lines = [...list.home, ...list.away].map(a => `${a.name}：${KEYS.filter(([k]) => a[k]).map(([k, l]) => `${l} ${a[k]}`).join('、')}`);
-            if (!confirm(`${team.home} ${wins(live.sets, 'home')} : ${wins(live.sets, 'away')} ${team.away}\n\n特殊獎：${lines.length ? `\n${lines.join('\n')}` : '無'}\n\n送出後會計入排名，要更正請聯絡主辦。確定送出？`)) return;
+            if (!confirm(`${team.home} ${wins(live.sets, 'home')} : ${wins(live.sets, 'away')} ${team.away}\n\n特殊獎：${lines.length ? `\n${lines.join('\n')}` : '無'}\n\n送出後會計入排名，要更正請聯絡主辦。確定送出？${game.test ? '\n（測試：不會真的寫入）' : ''}`)) return;
             btn.disabled = true;
             btn.textContent = '送出中...';
             const r = await call({ action: 'finish', awards: list });
@@ -208,7 +209,7 @@
                 btn.textContent = '送出正式賽果';
                 return alert(r.message);
             }
-            alert('已送出，正式賽果和排名都更新了。');
+            alert(game.test ? '測試完成，沒有寫入賽果，這場的測試資料也清掉了。' : '已送出，正式賽果和排名都更新了。');
             location.reload();
         }
 

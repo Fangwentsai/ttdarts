@@ -224,4 +224,3 @@ module.exports = async (req, res) => {
 
 module.exports.profileId = profileId;
 module.exports.findContactInfo = findContactInfo;
-Object.assign(module.exports, { gh, mergePr, REPO });

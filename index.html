@@ -125,9 +125,9 @@
 /* 隊徽是墊在卡片裡的大圖，超出的部分由卡片外框裁掉（設定在 js/team-logos.js） */
 .match{--h:66px;--cx:64px;position:relative;overflow:hidden;height:var(--h);box-sizing:border-box}
 .match .match-header{position:absolute;top:3px;left:3px;right:3px;margin:0;z-index:1}
-.match .match-teams{height:100%}
+.match .match-teams{height:calc(100% - 12px)}
 .match .match-code,.match .match-venue{font-size:10.5px;line-height:1.3;background:rgba(255,255,255,.85);border-radius:5px;padding:0 4px}
-.match .match-venue{color:#555}
+.match .match-venue{position:absolute;left:50%;top:calc(var(--h) - 23px);transform:translateX(-50%);background:none;padding:0;color:#666;white-space:nowrap}
 .match .vs{margin-top:0}
 .match .match-teams .team1 .score,.match .match-teams .team2 .score,.match .vs{position:relative;z-index:1}
 .match .match-teams .team1 .score{grid-column:2}

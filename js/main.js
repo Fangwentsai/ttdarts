@@ -765,14 +765,14 @@ function generateMatchesHTML(matches) {
                 <div class="match ${clickableClass}${isPlayoff ? ' playoff-match' : ''}" ${dataAttr}>
                     <div class="match-header">
                         <span class="match-code">${match.gameCode}</span>
-                        <span class="match-venue">${match.venue ? `地點：${match.venue}` : ''}</span>
+                        <span class="match-venue${showPreview ? ' venue-big' : ''}">${match.venue ? `<b>HOME</b> <span>${match.venue}</span>` : ''}</span>
                     </div>
                     <div class="match-teams">
                         <div class="team team1">
                             ${teamLogoHtml(match.team2)}
                             <div class="score${+match.score2 < +match.score1 ? ' score-lose' : ''}">${match.score2 || ''}</div>
                         </div>
-                        <div class="vs"><span class="vs-label${showPreview ? ' vs-big' : ''}">vs</span></div>
+                        <div class="vs">${showPreview && match.venue ? '' : `<span class="vs-label${showPreview ? ' vs-big' : ''}">vs</span>`}</div>
                         <div class="team team2">
                             ${teamLogoHtml(match.team1)}
                             <div class="score${+match.score1 < +match.score2 ? ' score-lose' : ''}">${match.score1 || ''}</div>

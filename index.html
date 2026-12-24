@@ -134,6 +134,12 @@
 .match .match-teams .team1 .score{grid-column:2}
 .match .match-teams .vs{grid-column:3}
 .match .match-teams .team2 .score{grid-column:4}
+/* 店名：打完的場次在比分下面一行「HOME 店名」；還沒打的放在卡片正中間，HOME 在上、店名在下 */
+.match .match-venue b{font-size:9px;letter-spacing:1px;color:#6f7685}
+.match .venue-big{top:calc(var(--h) / 2 - 4px);transform:translate(-50%,-50%);text-align:center}
+.match .venue-big b,.match .venue-big span{display:block;line-height:1.3}
+.match .venue-big b{font-size:9.5px;letter-spacing:1.5px;margin-right:-1.5px}
+.match .venue-big span{font-size:15px;font-weight:700;color:#13192b}
 /* 斜向淡出遮罩：上窄下寬、左右對稱，邊緣漸層融進卡片；寬度上限讓比分和店名不會被壓到 */
 .match .team-logo{--s:calc(var(--h) * 2);--end:calc(100% - var(--h) * .29);--fade:linear-gradient(var(--dir),#000 calc(var(--end) - var(--h) * .4),transparent var(--end));position:absolute;top:0;width:min(37%,var(--s));height:100%;overflow:hidden;opacity:.95;filter:saturate(.75);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
 .match .team1 .team-logo{left:0;--dir:73deg;--shift:calc(var(--h) * -.13)}
@@ -329,7 +335,7 @@
     <!-- 賽季設定必須先於 main.js 載入（defer 會依序執行）-->
     <script src="config/config.js?v=20261207" defer></script>
     <script src="js/team-logos.js?v=20261224" defer></script>
-    <script src="js/main.js?v=20261224b" defer></script>
+    <script src="js/main.js?v=20261224c" defer></script>
     <script src="js/match-preview.js?v=20261208" defer></script>
     <script src="js/news-groups.js?v=20261207" defer></script>
     <script src="js/shopee-carousel.js?v=20261207" defer></script>

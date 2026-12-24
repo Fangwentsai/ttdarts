@@ -122,14 +122,23 @@
 .match .match-teams .team-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .match .match-teams .score{font-size:inherit;font-weight:bold;color:#101a2c;text-align:center;margin:0}
 .match .match-teams .score.score-lose{color:#7a8496}
-/* 隊名位置放裁切過的隊徽（設定在 js/team-logos.js） */
-.match{--h:44px}
-.match .team-crop{position:relative;overflow:hidden;border-radius:6px;height:var(--h);width:calc(var(--h) * 2.2);max-width:100%}
-.match .team1 .team-crop{order:1;justify-self:start}
-.match .team2 .team-crop{order:5;justify-self:end}
-.match .team-crop img{--s:calc(var(--h) * var(--zoom));position:absolute;width:var(--s);height:var(--s);max-width:none;left:calc(50% - var(--s) * var(--x) / 100);top:calc(var(--h) / 2 - var(--s) * var(--y) / 100)}
-@media (max-width:600px){.match{--h:36px}.match .match-teams{grid-template-columns:minmax(0,1fr) 26px 44px 26px minmax(0,1fr)}}
-@media (max-width:350px){.match{--h:30px}}
+/* 隊徽是墊在卡片裡的大圖，超出的部分由卡片外框裁掉（設定在 js/team-logos.js） */
+.match{--h:66px;--cx:64px;--cx-whole:76px;position:relative;overflow:hidden;height:var(--h);box-sizing:border-box}
+.match .match-header{position:absolute;top:3px;left:3px;right:3px;margin:0;z-index:1}
+.match .match-teams{height:100%}
+.match .match-code,.match .match-venue{font-size:10.5px;line-height:1.3;background:rgba(255,255,255,.85);border-radius:5px;padding:0 4px}
+.match .match-venue{color:#555}
+.match .vs{margin-top:0}
+.match .match-teams .team1 .score,.match .match-teams .team2 .score,.match .vs{position:relative;z-index:1}
+.match .match-teams .team1 .score{grid-column:2}
+.match .match-teams .vs{grid-column:3}
+.match .match-teams .team2 .score{grid-column:4}
+.match .team-logo{--s:calc(var(--h) * var(--zoom));position:absolute;width:var(--s);height:var(--s);max-width:none;top:calc(var(--h) / 2 - var(--s) * var(--y) / 100)}
+.match .team-logo.whole{--cx:var(--cx-whole)}
+.match .team1 .team-logo{left:calc(var(--cx) - var(--s) / 2)}
+.match .team2 .team-logo{right:calc(var(--cx) - var(--s) / 2)}
+@media (max-width:600px){.match{--h:56px;--cx:50px;--cx-whole:62px}.match .match-teams{grid-template-columns:minmax(0,1fr) 26px 44px 26px minmax(0,1fr)}}
+@media (max-width:350px){.match{--h:52px;--cx:32px;--cx-whole:46px}}
 .overlay.active { display: block }
         .hamburger-btn.active { background: transparent }
         .hamburger-btn.active .hamburger-line:nth-child(1) { transform: translateY(9px) rotate(45deg) }

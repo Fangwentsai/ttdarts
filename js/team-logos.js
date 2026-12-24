@@ -16,7 +16,7 @@ const TEAM_LOGOS = {
     '蜜蜂讚讚讚': { file: 'mifeng', zoom: 2, y: 45 },
     'One9夭夭隊': { file: 'one9-yaoyao', zoom: 1, y: 50 },
     'One9奈奈隊': { file: 'one9-nainai', zoom: 1, y: 50 },
-    '普力獅': { file: 'pulishi', zoom: 1, y: 50 },
+    '普力獅': { file: 'pulishi', zoom: 2, y: 25 },
     '老地方棒棒': { file: 'laodifang', zoom: 1, y: 50 }
 };
 

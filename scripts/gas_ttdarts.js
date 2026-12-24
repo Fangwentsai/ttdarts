@@ -198,6 +198,7 @@ var CAPTAIN_PREFIX = 'captain:';
 var TEST = '', TEST_TEAM = '';
 var MAX_PENDING = 50;
 var MAX_ADMINS = 3;
+var MAX_VICE = 2;   // 每隊副隊長人數
 
 function captainKey(sub) {
   if (!/^U[0-9a-f]{32}$/.test(String(sub || ''))) throw new Error('使用者代號格式錯誤');
@@ -228,9 +229,17 @@ function requireCaptain(sub) {
   return m;
 }
 
+// 管理員不佔名額，他們的隊伍只是申請時選的
+function checkVice(sub, team, role) {
+  if (role !== '副隊長') return;
+  var n = listCaptains().filter(function (m) { return m.sub !== sub && m.status === 'approved' && !m.admin && m.team === team && m.role === role; }).length;
+  if (n >= MAX_VICE) throw new Error(team + ' 已經有 ' + MAX_VICE + ' 位副隊長，要換人請先移除其中一位');
+}
+
 function captainApply(d) {
   var old = getCaptain(d.sub);
   if (old && old.status === 'approved') throw new Error('你已經是 ' + old.team + ' ' + old.role + '，要更改請聯絡主辦');
+  checkVice(d.sub, d.team, d.role);
   var pending = listCaptains().filter(function (m) { return m.status === 'pending'; }).length;
   if (!old && pending >= MAX_PENDING) throw new Error('待審核的申請太多，請聯絡主辦');
   var member = {
@@ -251,6 +260,7 @@ function captainDecide(d) {
   } else if (d.decision === 'approve') {
     // 主辦看到的內容和現在的不同（對方剛改過申請），就不要核准
     if (member.team !== d.team || member.nick !== d.nick || member.role !== d.role) throw new Error('申請內容已變更，請重新整理再確認');
+    checkVice(d.sub, member.team, member.role);
     member.status = 'approved';
     props.setProperty(captainKey(d.sub), JSON.stringify(member));
   } else if (d.decision === 'admin' || d.decision === 'unadmin') {

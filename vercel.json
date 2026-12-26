@@ -13,6 +13,10 @@
   ],
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
       "source": "/game_result/:season(season\\d+)/:game([gG]\\d+).html",
       "destination": "/game_result/:season/match.html"
     }

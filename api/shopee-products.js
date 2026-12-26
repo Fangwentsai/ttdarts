@@ -139,6 +139,37 @@ async function getShopProducts(shopName, limit = 6) {
 }
 
 /**
+ * 用賣場編號抓整個賣場的商品（一頁 50 件，最多 6 頁）。
+ * 中途失敗就回傳已經抓到的；一件都沒有時由呼叫端退回關鍵字搜尋。
+ */
+async function getProductsByShopId(shopId) {
+    const all = new Map();
+    for (let page = 1; page <= 6; page++) {
+        let nodes = [];
+        try {
+            const data = await callShopeeAPI('/graphql', {
+                query: `{
+                    productOfferV2(shopId: ${shopId}, page: ${page}, limit: 50) {
+                        nodes {
+                            itemId productName productLink offerLink imageUrl
+                            priceMin priceDiscountRate sales commissionRate ratingStar shopName
+                        }
+                    }
+                }`
+            });
+            if (data?.errors) throw new Error(JSON.stringify(data.errors));
+            nodes = data?.data?.productOfferV2?.nodes || [];
+        } catch (e) {
+            console.error(`❌ 賣場 ${shopId} 第 ${page} 頁失敗:`, e.message);
+        }
+        const before = all.size;
+        nodes.forEach(n => all.set(String(n.itemId), n));
+        if (nodes.length < 50 || all.size === before) break;
+    }
+    return [...all.values()];
+}
+
+/**
  * 用 subIds 產生真正會被蝦皮分潤後台記錄的追蹤短連結
  *
  * 之前直接在 offerLink 後面手動接 ?sub_id1=index 完全沒用——蝦皮後台的
@@ -185,7 +216,7 @@ module.exports = async function handler(req, res) {
     }
     
     try {
-        const { mode = '', keyword = '飛鏢', shop = '', limit = '6', itemIds = '', shopId = '', productUrls = '' } = req.query;
+        const { mode = '', keyword = '飛鏢', shop = '', limit = '6', seller = '', itemIds = '', shopId = '', productUrls = '' } = req.query;
 
         // ===== mode=images_by_name：用精準商品名稱查詢 imageUrl =====
         const modeFlag = mode === 'images_by_name' || mode === 'images'; // fallback
@@ -298,8 +329,12 @@ module.exports = async function handler(req, res) {
         let data;
         let nodes = [];
 
+        // 有賣場編號就抓整個賣場
+        const wholeShop = /^\d{1,15}$/.test(shopId) ? await getProductsByShopId(shopId) : [];
+        nodes = wholeShop;
+
         // 優先使用賣場搜尋
-        if (shop) {
+        if (nodes.length === 0 && shop) {
             console.log(`🏪 搜尋賣場: ${shop}`);
             data = await getShopProducts(shop, fetchLimit);
             console.log(`🏪 shopOfferV2 回傳:`, JSON.stringify(data, null, 2).substring(0, 1000));
@@ -356,14 +391,11 @@ module.exports = async function handler(req, res) {
             !excludeKeywords.some(kw => p.name.includes(kw))
         );
 
-        // 特價中的商品優先於沒打折的（不打折的商品接在後面補滿，不會因為
-        // 篩選特價而讓版位開天窗）。這支 API 的回應會被快取 1 小時（見下方
-        // Cache-Control），洗牌若放在這裡，同一小時內所有訪客會看到同一組
-        // 被快取住的順序——真正的「每個訪客看到不同順序」交給前端
-        // js/shopee-carousel.js 拿到這批候選名單後自己洗牌決定顯示順序。
-        const onSale = products.filter(p => p.discount).sort((a, b) => b.sold - a.sold);
-        const rest = products.filter(p => !p.discount).sort((a, b) => b.sold - a.sold);
-        products = [...onSale, ...rest];
+        // 蝦皮只能用關鍵字搜尋，會混進名字相近的其他賣場；指定 seller 就只留該賣場
+        if (seller) products = products.filter(p => p.shopName.startsWith(seller));
+
+        // 依銷量由高到低；銷量相同時特價中的排前面
+        products.sort((a, b) => b.sold - a.sold || (b.discount ? 1 : 0) - (a.discount ? 1 : 0));
 
         // 篩選/多抓的候選只是排序用，最後還是照原本請求的數量回傳
         products = products.slice(0, limitNum);
@@ -394,7 +426,7 @@ module.exports = async function handler(req, res) {
         return res.status(200).json({
             products,
             count: products.length,
-            source: shop ? `shop:${shop}` : `keyword:${keyword}`,
+            source: wholeShop.length ? `shopId:${shopId}（共 ${wholeShop.length} 件）` : shop ? `shop:${shop}` : `keyword:${keyword}`,
             actualShops: actualShops,
             // 這支函式真正被執行、重新去抓蝦皮資料的時間點。如果 Vercel 邊緣
             // 快取有生效，同一小時內連續打這支 API 應該會看到一模一樣的

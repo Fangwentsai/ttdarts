@@ -185,7 +185,7 @@ module.exports = async function handler(req, res) {
     }
     
     try {
-        const { mode = '', keyword = '飛鏢', shop = '', limit = '6', itemIds = '', shopId = '', productUrls = '' } = req.query;
+        const { mode = '', keyword = '飛鏢', shop = '', limit = '6', seller = '', itemIds = '', shopId = '', productUrls = '' } = req.query;
 
         // ===== mode=images_by_name：用精準商品名稱查詢 imageUrl =====
         const modeFlag = mode === 'images_by_name' || mode === 'images'; // fallback
@@ -355,6 +355,9 @@ module.exports = async function handler(req, res) {
         products = products.filter(p =>
             !excludeKeywords.some(kw => p.name.includes(kw))
         );
+
+        // 蝦皮只能用關鍵字搜尋，會混進名字相近的其他賣場；指定 seller 就只留該賣場
+        if (seller) products = products.filter(p => p.shopName.startsWith(seller));
 
         // 特價中的商品優先於沒打折的（不打折的商品接在後面補滿，不會因為
         // 篩選特價而讓版位開天窗）。這支 API 的回應會被快取 1 小時（見下方

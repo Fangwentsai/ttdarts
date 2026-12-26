@@ -6,75 +6,6 @@
 (function() {
     'use strict';
 
-    // ========== 生成 SVG 佔位圖 ==========
-    function createPlaceholderImage(text, bgColor = '#EE4D2D') {
-        return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect fill='${bgColor.replace('#', '%23')}' width='100' height='100'/%3E%3Ctext x='50' y='55' text-anchor='middle' fill='white' font-size='12' font-family='sans-serif'%3E${encodeURIComponent(text)}%3C/text%3E%3C/svg%3E`;
-    }
-
-    // ========== 假資料（API 失敗時使用）==========
-    const mockProducts = [
-        {
-            id: 1,
-            name: '【AA飛鏢】軟式鏢頭 50入 耐用防斷',
-            price: 149,
-            originalPrice: 250,
-            discount: 40,
-            image: createPlaceholderImage('鏢頭', '#EE4D2D'),
-            sold: 2341,
-            url: 'https://shopee.tw/aadarts'
-        },
-        {
-            id: 2,
-            name: '【AA飛鏢】硬殼收納盒 可放6支鏢',
-            price: 399,
-            originalPrice: 599,
-            discount: 33,
-            image: createPlaceholderImage('收納盒', '#FF6633'),
-            sold: 567,
-            url: 'https://shopee.tw/aadarts'
-        },
-        {
-            id: 3,
-            name: '【AA飛鏢】標準尾翼 100片裝 多色可選',
-            price: 199,
-            originalPrice: 350,
-            discount: 43,
-            image: createPlaceholderImage('尾翼', '#FF8844'),
-            sold: 856,
-            url: 'https://shopee.tw/aadarts'
-        },
-        {
-            id: 4,
-            name: '【AA飛鏢】專業鋁合金鏢桿 輕量化設計',
-            price: 299,
-            originalPrice: 450,
-            discount: 33,
-            image: createPlaceholderImage('鏢桿', '#EE4D2D'),
-            sold: 1234,
-            url: 'https://shopee.tw/aadarts'
-        },
-        {
-            id: 5,
-            name: '【AA飛鏢】18吋練習靶 靜音款',
-            price: 899,
-            originalPrice: 1299,
-            discount: 31,
-            image: createPlaceholderImage('練習靶', '#FF6633'),
-            sold: 423,
-            url: 'https://shopee.tw/aadarts'
-        },
-        {
-            id: 6,
-            name: '【AA飛鏢】入門飛鏢組 3支裝',
-            price: 599,
-            originalPrice: 899,
-            discount: 33,
-            image: createPlaceholderImage('飛鏢組', '#FF8844'),
-            sold: 789,
-            url: 'https://shopee.tw/aadarts'
-        }
-    ];
-
     // ========== 輪播設定 ==========
     const config = {
         itemsPerView: 2,
@@ -102,13 +33,10 @@
                 console.log('✅ Shopee 輪播初始化完成');
             })
             .catch(error => {
-                console.warn('⚠️ API 獲取失敗，使用假資料:', error);
-                products = mockProducts;
-                renderCarousel();
-                setupEventListeners();
-                if (config.enableAutoPlay) {
-                    startAutoPlay();
-                }
+                // 抓不到真商品就整塊收起來，不顯示假商品
+                console.warn('⚠️ Shopee 商品獲取失敗，隱藏輪播:', error.message);
+                const section = document.getElementById('shopee-carousel');
+                if (section) section.style.display = 'none';
             });
     }
 
@@ -123,39 +51,14 @@
     }
 
     // ========== 從 API 獲取商品 ==========
+    // 只放「S-DARTS TAIWAN」賣場的商品。順序由每個訪客的瀏覽器各自洗牌，
+    // API 回應快取 1 小時。
     async function fetchProducts() {
-        try {
-            // 調用 Vercel API Route，改抓「蝦皮直營_生活超市」賣場商品（抓15筆）
-            // 飛鏢周邊點擊率太低（近一個月僅 9 次點擊），改試日用消耗品。
-            // 賣場網址（shopee.tw/shop/50662979）餵給 shopOfferV2 查不到結果（試過
-            // 數字ID、賣場短連結、網路上找到的 vanity slug 都一樣落空，可能官方直營
-            // 賣場沒開放這個查詢），改用賣場名稱本身當關鍵字查，反而能精準命中同一個
-            // 賣場、且都是銷量 8~28 萬筆的爆款。
-            const response = await fetch('/api/shopee-products?keyword=%E8%9D%A6%E7%9A%AE%E7%9B%B4%E7%87%9F&limit=30');
-            
-            if (!response.ok) {
-                throw new Error(`API 請求失敗: ${response.status}`);
-            }
-            
-            const data = await response.json();
-            
-            if (data.products && data.products.length > 0) {
-                console.log('✅ 成功從 Shopee API 獲取商品:', data.products.length, '件');
-                console.log('📊 來源:', data.source);
-                // fetchedAt 沒變代表吃到快取（同一小時內大家看到同一批候選商品資料，
-                // 只是顯示順序在瀏覽器端各自洗牌）；每次都不一樣代表其實還是即時抓。
-                console.log('🕒 資料抓取時間:', data.fetchedAt);
-                // API 回應在後端會被快取 1 小時（省重複打蝦皮 API，同時避免特價
-                // 過期還掛著太久），代表同一小時內拿到的候選名單是固定的——
-                // 洗牌交給這裡做，讓每個訪客自己看到不同的顯示順序。
-                return shuffleArray(data.products);
-            }
-            
-            throw new Error('沒有獲取到商品');
-        } catch (error) {
-            console.warn('⚠️ Shopee API 獲取失敗，使用假資料:', error.message);
-            return mockProducts;
-        }
+        const response = await fetch('/api/shopee-products?keyword=S-DARTS&seller=S-DARTS&limit=50');
+        if (!response.ok) throw new Error(`API 請求失敗: ${response.status}`);
+        const data = await response.json();
+        if (!data.products || !data.products.length) throw new Error('沒有獲取到商品');
+        return shuffleArray(data.products);
     }
 
     // ========== 渲染輪播 ==========
@@ -212,7 +115,7 @@
 
         const soldText = product.sold >= 1000 
             ? `${(product.sold / 1000).toFixed(1)}k 已售` 
-            : `${product.sold} 已售`;
+            : (product.sold ? `${product.sold} 已售` : 'S-DARTS');
 
         // sub_id 追蹤已經在後端用 generateShortLink mutation 產生時就帶進去了
         // （直接在網址後面手動接 ?sub_id1=index 蝦皮後台不會認，點擊報告的

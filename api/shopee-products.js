@@ -394,21 +394,8 @@ module.exports = async function handler(req, res) {
         // 蝦皮只能用關鍵字搜尋，會混進名字相近的其他賣場；指定 seller 就只留該賣場
         if (seller) products = products.filter(p => p.shopName.startsWith(seller));
 
-        // 特價中的商品優先於沒打折的（不打折的商品接在後面補滿，不會因為
-        // 篩選特價而讓版位開天窗）。這支 API 的回應會被快取 1 小時（見下方
-        // Cache-Control），洗牌若放在這裡，同一小時內所有訪客會看到同一組
-        // 被快取住的順序——真正的「每個訪客看到不同順序」交給前端
-        // js/shopee-carousel.js 拿到這批候選名單後自己洗牌決定顯示順序。
-        const onSale = products.filter(p => p.discount).sort((a, b) => b.sold - a.sold);
-        const rest = products.filter(p => !p.discount).sort((a, b) => b.sold - a.sold);
-        products = [...onSale, ...rest];
-        // 整個賣場的商品可能比版位多：每次重抓（約一小時）隨機換一批，讓全部商品輪流出現
-        if (wholeShop.length > limitNum) {
-            for (let i = products.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [products[i], products[j]] = [products[j], products[i]];
-            }
-        }
+        // 依銷量由高到低；銷量相同時特價中的排前面
+        products.sort((a, b) => b.sold - a.sold || (b.discount ? 1 : 0) - (a.discount ? 1 : 0));
 
         // 篩選/多抓的候選只是排序用，最後還是照原本請求的數量回傳
         products = products.slice(0, limitNum);

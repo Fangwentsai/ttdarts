@@ -84,7 +84,7 @@
         // scripts/phoenix_fetch.js 的 profileHidden），那就不要顯示那兩項——
         // 印成 0 會被誤讀成「這個人 PPD 是 0」。
         const detail = (r.ppd && r.mpr) ? `　PPD ${r.ppd}　MPR ${r.mpr}` : '';
-        return `<img class="mp-lv" src="${base}images/rating30/${r.level}.webp" alt="Lv${r.level}" title="${r.card}　rating ${r.webrate}${detail}" loading="lazy">`;
+        return `<img class="mp-lv" src="${base}images/rating30/${r.level}.webp" alt="Lv${r.level}" title="${r.card}　${r.webrate ? 'rating ' + r.webrate : '等級 ' + r.level}${detail}" loading="lazy">`;
     }
 
     // ========== 撈取 player.json ==========

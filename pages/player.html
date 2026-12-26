@@ -430,7 +430,7 @@
             return tr;
         }
 
-        // 在 data/phoenix_ratings.json（scripts/phoenix_fetch.js 定期更新）裡
+        // 在 data/phoenix_ratings.json（等級與 Rating 都以報名表為準）裡
         // 找這個人的鳳凰數據。這份資料是用「目前隊伍＋暱稱」綁定 cSeq 查出來
         // 的現成表，前端不用處理 cSeq，只要拿這個生涯身分「打過的隊伍」＋
         // 目前顯示名字去對就好；同名不同人的風險比對戰績合併小很多（畢竟只是
@@ -455,11 +455,12 @@
             if (rec.level) {
                 iconEl.src = `../images/rating30/${rec.level}.webp`;
                 iconEl.alt = `Lv${rec.level}`;
-                iconEl.title = `${rec.card}　rating ${rec.webrate}`;
+                iconEl.title = `${rec.card}　${rec.webrate ? 'rating ' + rec.webrate : '等級 ' + rec.level}`;
                 iconEl.hidden = false;
             }
             const statsEl = document.getElementById('phoenixStats');
-            const parts = [`Rating ${rec.webrate}`];
+            // webrate 是報名表填的 Rating；只填等級的人沒有小數，就寫等級
+            const parts = [rec.webrate ? `Rating ${rec.webrate}` : `等級 ${rec.level}`];
             if (rec.ppd && rec.mpr) parts.push(`PPD ${rec.ppd}`, `MPR ${rec.mpr}`);
             statsEl.textContent = parts.join('　');
             statsEl.hidden = false;

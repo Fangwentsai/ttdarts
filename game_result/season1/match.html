@@ -85,7 +85,12 @@
             const side = r[2] === home ? 'home' : (r[2] === away ? 'away' : null);
             if (side) aw[side].push({ name: r[3], hat: +r[4] || 0, wh: +r[5] || 0, bed: +r[6] || 0, tb: +r[7] || 0 });
         });
+        const wins = side => sets.filter(x => x.winner === side).length;
         document.title = gameId + ' 賽果：' + home + ' vs. ' + away + ' | TTDarts';
+        // 搜尋引擎用：每場各自的說明與標準網址（大小寫、?g= 都歸到同一個）
+        const head = (tag, attrs) => document.head.appendChild(Object.assign(document.createElement(tag), attrs));
+        head('meta', { name: 'description', content: 'TTDarts 條通飛鏢聯賽 ' + rows[0][0] + ' ' + gameId + ' 賽果：' + home + ' ' + wins('home') + ' 比 ' + wins('away') + ' ' + away + '，每局選手與特殊獎紀錄。' });
+        head('link', { rel: 'canonical', href: 'https://ttdarts.com/game_result/' + season.resultDir + '/' + gameId.toLowerCase() + '.html' });
         renderTTResult({ date: rows[0][0], venue: ttVenue(home), home, away, types, linkPlayers: true }, sets, aw);
     } catch (e) {
         console.error(e);

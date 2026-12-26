@@ -110,3 +110,6 @@ function getSeason(seasonOrConfig) {
 }
 
 console.log(`CONFIG 已載入，共 ${Object.keys(SEASONS).length} 屆，當季為第 ${CURRENT_SEASON} 屆`);
+
+// 給 api/sitemap.js 在伺服器端讀取；瀏覽器沒有 module，不受影響
+if (typeof module !== 'undefined') module.exports = { SEASONS, CURRENT_SEASON };

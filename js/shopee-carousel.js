@@ -51,10 +51,11 @@
     }
 
     // ========== 從 API 獲取商品 ==========
-    // 只放「S-DARTS TAIWAN」賣場的商品。順序由每個訪客的瀏覽器各自洗牌，
+    // 只放「S-DARTS TAIWAN」賣場（shopee.tw/sdarts7644，編號 80736174）的商品；
+    // 用編號抓不到時，後端會退回關鍵字搜尋。順序由每個訪客的瀏覽器各自洗牌，
     // API 回應快取 1 小時。
     async function fetchProducts() {
-        const response = await fetch('/api/shopee-products?keyword=S-DARTS&seller=S-DARTS&limit=50');
+        const response = await fetch('/api/shopee-products?shopId=80736174&keyword=S-DARTS&seller=S-DARTS&limit=50');
         if (!response.ok) throw new Error(`API 請求失敗: ${response.status}`);
         const data = await response.json();
         if (!data.products || !data.products.length) throw new Error('沒有獲取到商品');

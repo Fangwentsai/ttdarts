@@ -386,7 +386,7 @@ module.exports = async function handler(req, res) {
         });
 
         // 過濾掉不想要的商品
-        const excludeKeywords = ['原廠公鏢', '公鏢組'];
+        const excludeKeywords = ['原廠公鏢', '公鏢組', 'nodpod'];
         products = products.filter(p =>
             !excludeKeywords.some(kw => p.name.includes(kw))
         );

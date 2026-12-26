@@ -13,6 +13,15 @@ body{margin:0;background:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,"P
 #root .team-card{margin:0;border-radius:0;border:none;box-shadow:none}
 #root .team-card summary{cursor:default}
 #root .team-arrow{display:none}
+#root .team-name{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+.team-record{font-size:.95rem;font-weight:600;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* 手機：縮小一點，讓最長的「BAR ACE夜間飛行」和勝敗排在同一行 */
+@media (max-width:400px){
+#root .team-card summary{padding:12px;gap:10px}
+#root .team-logo{width:64px;height:64px}
+#root .team-name{font-size:1.1rem;column-gap:8px}
+.team-record{font-size:.8rem}
+}
 .tp-label{display:block;text-align:center;background:#101A2C;color:#D4A845;font-size:.75rem;letter-spacing:.3em;padding:8px 0 0}
 .tp-msg{padding:40px;text-align:center;color:#999}
 </style>
@@ -20,7 +29,25 @@ body{margin:0;background:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,"P
 <body>
 <span class="tp-label">TEAM</span>
 <div id="root"><div class="tp-msg">載入中...</div></div>
+<script src="config/config.js?v=20261226"></script>
 <script>
+// 隊名後面加本季勝敗。讀不到就不顯示，不影響隊伍頁
+async function showRecord(nameEl) {
+    try {
+        const s = SEASONS[CURRENT_SEASON], team = nameEl.textContent.trim();
+        const r = await fetch('https://sheets.googleapis.com/v4/spreadsheets/' + s.sheetId + '/values/schedule!' + s.rankRange + '?key=' + s.apiKey);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        // 排名, 隊伍名稱, 勝, 敗, …
+        const row = ((await r.json()).values || []).find(x => String(x[1] || '').trim() === team);
+        if (!row) return;
+        const el = document.createElement('span');
+        el.className = 'team-record';
+        el.textContent = (Number(row[2]) || 0) + 'W - ' + (Number(row[3]) || 0) + 'L';
+        nameEl.appendChild(el);
+    } catch (e) {
+        console.warn('勝敗讀取失敗', e.message);
+    }
+}
 (async () => {
     const root = document.getElementById('root');
     const id = new URLSearchParams(location.search).get('id') || '';
@@ -35,6 +62,7 @@ body{margin:0;background:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,"P
         root.innerHTML = '';
         root.appendChild(document.adoptNode(wrap));
         document.title = card.querySelector('.team-name').textContent + ' | TTDarts';
+        showRecord(card.querySelector('.team-name'));
         // 卡片固定展開
         card.querySelector('summary').addEventListener('click', e => e.preventDefault());
         // 點選手：在同一個視窗切到個人頁

@@ -210,7 +210,7 @@
         <div class="player-header-text">
             <a id="backToResult" class="back-link" href="#" hidden>← 返回賽果</a>
             <h1><img id="phoenixLevelIcon" class="phoenix-level-icon" hidden alt=""><span id="playerName">選手成績表</span></h1>
-            <div class="subtitle">TTDarts・個人生涯成績</div>
+            <div class="subtitle" id="playerSubtitle">TTDarts・個人生涯成績</div>
             <div id="playerBio" class="player-bio" hidden></div>
             <div id="phoenixStats" class="phoenix-stats" hidden></div>
         </div>
@@ -300,6 +300,12 @@
         const { playerKey, displayName } = resolveIdentity(clickedName, clickedTeam);
         const playerName = displayName || clickedName;
 
+        // 標籤和分頁標題帶上隊名，同名的選手才分得出來
+        if (clickedTeam && clickedName) {
+            document.getElementById('playerSubtitle').textContent = `TTDarts・${clickedTeam}・個人生涯成績`;
+            document.title = `${playerName}（${clickedTeam}）| TTDarts`;
+        }
+
         // 從賽果頁點名字進來的，給一個返回鍵（彈窗裡沒有瀏覽器的上一頁）
         if (/^https?:\/\/[^/]+\/game_result\//.test(document.referrer) && document.referrer.startsWith(location.origin)) {
             const back = document.getElementById('backToResult');
@@ -360,8 +366,13 @@
                 // 每一列都用自己的「姓名＋隊伍」重新判斷生涯身分，只留下跟我們
                 // 要找的這個人同一個身分的列——不能只比對姓名字串，不然像
                 // 同名不同人的即時資料會被誤抓進另一個人的頁面。
+                // 同名的人很多（小黑、Will），所以有指定隊伍就只看那一隊的那一列；
+                // 改名或換隊過的人由 player_aliases.js 處理。
+                const sameTeam = r => (r[0] || '').trim() === clickedTeam && (r[1] || '').trim() === clickedName;
+                const byTeam = !targetPlayerKey.startsWith('__alias__') && rows.some(sameTeam);
                 return rows
                     .filter(r => {
+                        if (byTeam) return sameTeam(r);
                         const rowName = (r[1] || '').trim();
                         const rowTeam = (r[0] || '').trim();
                         if (!rowName) return false;
@@ -434,19 +445,17 @@
         // 找這個人的鳳凰數據。這份資料是用「目前隊伍＋暱稱」綁定 cSeq 查出來
         // 的現成表，前端不用處理 cSeq，只要拿這個生涯身分「打過的隊伍」＋
         // 目前顯示名字去對就好；同名不同人的風險比對戰績合併小很多（畢竟只是
-        // 多顯示一個等級圖示，不是合併數據），對不到隊伍才退而求其次整站找
-        // 同名。
+        // 多顯示一個等級圖示，不是合併數據），對不到隊伍時，全站只有
+        // 一個人叫這名字才用。
         function findPhoenixRating(ratings, name, teamsUsed) {
             if (!ratings || !ratings.teams || !name) return null;
             for (const team of teamsUsed) {
                 const rec = ratings.teams[team] && ratings.teams[team][name];
                 if (rec) return rec;
             }
-            for (const team of Object.keys(ratings.teams)) {
-                const rec = ratings.teams[team][name];
-                if (rec) return rec;
-            }
-            return null;
+            // 對不到隊伍時，全站只有一個人叫這名字才用；有同名就不猜
+            const hits = Object.values(ratings.teams).map(t => t[name]).filter(Boolean);
+            return hits.length === 1 ? hits[0] : null;
         }
 
         function renderPhoenixStats(rec) {
@@ -499,7 +508,7 @@
                 .then(res => res.ok ? res.json() : null)
                 .then(ratings => {
                     if (!ratings) return;
-                    const teamsUsed = [];
+                    const teamsUsed = clickedTeam ? [clickedTeam] : [];
                     if (liveRows.length) teamsUsed.push(...liveRows.map(e => e.team));
                     if (bakedEntry) {
                         const nums = Object.keys(bakedEntry.seasons).map(Number).sort((a, b) => b - a);
@@ -568,7 +577,10 @@
                 let rec = h.players[`${clickedTeam}|${clickedName}`];
                 if (!rec) {
                     const hits = Object.values(h.players).filter(p => p.nick === clickedName);
-                    if (hits.length === 1) rec = hits[0];
+                    // 名單上還有別隊的同名選手，就不能拿別人的紀錄來顯示
+                    const ros = await fetch('../data/player.json').then(r => r.json()).catch(() => ({}));
+                    const sameName = Object.values(ros).filter(ns => ns.includes(clickedName)).length;
+                    if (hits.length === 1 && sameName <= 1) rec = hits[0];
                 }
                 if (!rec) return;
                 const body = document.getElementById('phxBody');

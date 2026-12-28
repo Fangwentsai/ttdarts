@@ -214,7 +214,7 @@
             const d = JSON.parse(localStorage.getItem(draftKey));
             if (Array.isArray(d) && d.length === LineupRules.SETS) { sets = d.map(x => x.filter(n => roster.includes(n))); isDraft = true; }
         } catch (e) { /* 草稿壞掉就不用 */ }
-        if (!isDraft && saved.mine) sets = saved.mine.sets.map(x => [...x]);
+        if (!isDraft && saved.mine) sets = saved.mine.sets.map(x => x.filter(n => roster.includes(n))); // 改過名的選手要重選
         current = Math.max(0, sets.findIndex((x, i) => x.length < LineupRules.PLAYERS[i + 1]));
 
         const opponent = game.homeTeam === me.team ? game.awayTeam : game.homeTeam;

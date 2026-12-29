@@ -83,8 +83,9 @@
         const cell = (text, cls = '') => { const td = document.createElement('td'); td.textContent = text; td.className = cls; return td; };
         const show = (v, digits) => v == null ? '－' : Number(v).toFixed(digits);
 
-        // 每筆和同一天（台北時間）第一筆的等級差；超過一級才算，剛好 1.00 不算
-        const dayOf = s => new Date(s).toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' });
+        // 每筆和同一天第一筆的等級差；超過一級才算，剛好 1.00 不算。
+        // 跟鳳凰結算一樣，一天從台北早上 9:00（UTC 1:00）到隔天 9:00
+        const dayOf = s => new Date(Date.parse(s) - 3600000).toISOString().slice(0, 10);
         function dayJump(records, r) {
             const first = records.filter(x => dayOf(x.checkedAt) === dayOf(r.checkedAt)).pop();
             const d = Number((r.webrate - first.webrate).toFixed(2));

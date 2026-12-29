@@ -16,10 +16,28 @@
  */
 const { readSession } = require('./_lib/session');
 const { callGas } = require('./_lib/gas');
-const { check } = require('../js/lineup-rules');
+const { check, CLOSE_TIME, CLOSE_MS } = require('../js/lineup-rules');
+const { SEASONS, CURRENT_SEASON } = require('../config/config.js');
 const roster = require('../data/player.json');
 
 const fail = (res, status, message) => res.status(status).json({ status: 'error', message });
+
+// 比賽日 21:05 截止。日期讀賽程表；讀不到就放行，交給 GAS 擋（當天 24:00）
+async function isClosed(gameId) {
+    try {
+        const s = SEASONS[CURRENT_SEASON];
+        const url = `https://sheets.googleapis.com/v4/spreadsheets/${s.sheetId}/values/schedule!A:B?key=${s.apiKey}`;
+        const r = await fetch(url, { headers: { Referer: 'https://ttdarts.com/' }, signal: AbortSignal.timeout(5000) });
+        if (!r.ok) throw new Error('Sheets HTTP ' + r.status);
+        const row = ((await r.json()).values || []).find(x => String(x[0]).trim() === gameId);
+        const m = String((row || [])[1] || '').trim().match(/^(\d{4})\D(\d{1,2})\D(\d{1,2})/);
+        if (!m) throw new Error('賽程表沒有日期');
+        return Date.now() >= Date.UTC(+m[1], m[2] - 1, +m[3], -8) + CLOSE_MS;
+    } catch (e) {
+        console.error('lineup isClosed', gameId, e.message);
+        return false;
+    }
+}
 
 module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
@@ -54,6 +72,8 @@ module.exports = async (req, res) => {
         return res.status(httpStatus).json(result);
     }
     if (action !== 'save') return fail(res, 400, '不支援的動作');
+
+    if (!mode.test && await isClosed(gameId)) return fail(res, 403, `排陣已在 ${CLOSE_TIME} 截止，不能再存`);
 
     const { result: me } = await callGas({ action: 'captainStatus', sub: user.sub });
     if (me.status !== 'success') return fail(res, 502, me.message);

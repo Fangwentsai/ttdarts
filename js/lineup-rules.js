@@ -9,6 +9,8 @@
     const RATING_CAP = { 1: 11.99, 4: 11.99, 6: 23.99, 9: 23.99, 11: 11.99, 14: 23.99 }; // 雙人是兩人相加
     const LADIES_SET = 4;   // 女子賽；排女生就不受 11.99 限制
     const MAX_SETS = 8, HIGH_LEVEL = 14, HIGH_MAX_SETS = 5, SETS = 15;
+    const CLOSE_TIME = '21:05';   // 比賽日幾點截止排陣（台北時間）
+    const CLOSE_MS = CLOSE_TIME.split(':').reduce((h, m) => h * 60 + Number(m), 0) * 60000;
 
     /**
      * sets: [[暱稱...] × 15]；roster: 該隊暱稱陣列
@@ -48,7 +50,7 @@
         return { errors, warnings, played };
     }
 
-    const api = { check, PLAYERS, RATING_CAP, SETS };
+    const api = { check, PLAYERS, RATING_CAP, SETS, CLOSE_TIME, CLOSE_MS };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.LineupRules = api;
 })(this);

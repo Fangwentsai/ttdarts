@@ -92,3 +92,14 @@
 .award-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px 0; color: #101a2c; font-size: 15px; }
 .award-bar span { flex: 1; color: #555; font-size: 12px; }
 .award-bar .swap-btn.on { border-color: #b3261e; color: #b3261e; font-weight: 700; }
+
+/* 管理員：延長排陣、修改賽果 */
+.mp-admin { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 10px; color: #fff; font-size: 13px; }
+.mp-admin button { padding: 8px 14px; border: 0; border-radius: 6px; background: #f0d48a; color: #101a2c; font: inherit; font-weight: 700; cursor: pointer; }
+.mp-admin button:disabled { opacity: .6; cursor: default; }
+.lineup-box { position: relative; }
+.leave-ask { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,.55); }
+.leave-ask > div { display: grid; gap: 10px; width: 100%; max-width: 300px; padding: 20px; border-radius: 12px; background: #fff; }
+.leave-ask p { margin: 0 0 6px; text-align: center; font-size: 16px; font-weight: 700; }
+.leave-ask button { min-height: 46px; border: 1px solid #ced4da; border-radius: 8px; background: #fff; color: #333; font: inherit; font-size: 15px; cursor: pointer; }
+.leave-ask button.ok { border-color: #101a2c; background: #101a2c; color: #fff; font-weight: 700; }

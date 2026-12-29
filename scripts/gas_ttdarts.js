@@ -73,7 +73,8 @@ function doPost(e) {
     if (data.action === 'lineupPublic') return json({ status: 'success', games: publicLineups() });
     if (data.action === 'lineupMine') return json(lineupMine(data));
     if (data.action === 'liveGet') return json(liveGet(data));
-    if (data.action && ['captainApply', 'captainDecide', 'lineupSave', 'liveSave', 'liveFinish', 'testClear'].indexOf(data.action) < 0) {
+    if (data.action === 'resultGet') return json(resultGet(data));
+    if (data.action && ['captainApply', 'captainDecide', 'lineupSave', 'lineupExtend', 'liveSave', 'liveFinish', 'resultSave', 'testClear'].indexOf(data.action) < 0) {
       return json({ status: 'error', message: '不支援的動作：' + data.action });
     }
     var lock = LockService.getScriptLock();
@@ -82,6 +83,8 @@ function doPost(e) {
       if (data.action === 'captainApply') return json(captainApply(data));
       if (data.action === 'captainDecide') return json(captainDecide(data));
       if (data.action === 'lineupSave') return json(lineupSave(data));
+      if (data.action === 'lineupExtend') return json(lineupExtend(data));
+      if (data.action === 'resultSave') return json(resultSave(data));
       if (data.action === 'liveSave') return json(liveSave(data));
       if (data.action === 'liveFinish') return json(liveFinish(data));
       if (data.action === 'testClear') return json(testClear(data));
@@ -229,6 +232,14 @@ function requireCaptain(sub) {
   return m;
 }
 
+// 正式資料的管理員功能（延長排陣、修改賽果），測試模式不能用
+function requireAdmin(sub) {
+  if (TEST) throw new Error('測試模式不能用這個功能');
+  var m = requireCaptain(sub);
+  if (!m.admin) throw new Error('只有管理員可以操作');
+  return m;
+}
+
 // 管理員不佔名額，他們的隊伍只是申請時選的
 function checkVice(sub, team, role) {
   if (role !== '副隊長') return;
@@ -295,15 +306,39 @@ function dayStart(s) {
 }
 
 // ===== 賽前排陣 =====
-// 存在指令碼屬性 lineup:<場次> → { date, home: { sets, by, at }, away: {...} }
+// 存在指令碼屬性 lineup:<場次> → { date, home: { sets, by, at }, away: {...}, until: 管理員延長到幾點（毫秒） }
 // 兩隊都存好才對外公開；公開後就不能再改。沒公開前的內容不能寫進試算表，網站和任何人都讀得到。
 var LINEUP_PREFIX = 'lineup:';
 var LINEUP_DAYS = 5;   // 比賽日前 5 天開放
 var DAY_MS = 86400000;
+var LINEUP_CLOSE_MS = (21 * 60 + 5) * 60000;  // 比賽日 21:05 截止，跟 js/lineup-rules.js 的 CLOSE_TIME 一致
+var LINEUP_EXTEND_MS = 30 * 60000;            // 管理員按一次延長 30 分鐘
 
 function getLineup(gameId) {
   var raw = PropertiesService.getScriptProperties().getProperty(TEST + LINEUP_PREFIX + gameId);
   return raw ? JSON.parse(raw) : {};
+}
+
+// 這場排陣收到什麼時候
+function lineupDeadline(l, start) {
+  return Math.max(start + LINEUP_CLOSE_MS, l.until || 0);
+}
+
+// 管理員延長排陣：從現在或原本的截止時間（取較晚的）再加 30 分鐘，最晚到當天 24:00
+function lineupExtend(d) {
+  requireAdmin(d.captain);
+  var g = findGame(d.gameId), start = dayStart(g.date).getTime(), now = Date.now();
+  if (g.scored || now >= start + DAY_MS) throw new Error('這場比賽已經結束，不能延長排陣');
+  if (now < start - LINEUP_DAYS * DAY_MS) throw new Error('這場還沒開放排陣');
+  if (getLive(d.gameId)) throw new Error('主場已經開始記分，不能延長排陣');
+  var l = getLineup(d.gameId);
+  if (l.home && l.away) throw new Error('兩隊都排好了，不用延長');
+  var old = lineupDeadline(l, start);
+  if (old >= start + DAY_MS) throw new Error('最晚只能延長到當天 24:00');
+  l.date = g.date;
+  l.until = Math.min(Math.max(now, old) + LINEUP_EXTEND_MS, start + DAY_MS);
+  PropertiesService.getScriptProperties().setProperty(LINEUP_PREFIX + d.gameId, JSON.stringify(l));
+  return { status: 'success', until: l.until };
 }
 
 function lineupSide(m, g) {
@@ -334,6 +369,7 @@ function lineupSave(d) {
 
   var l = getLineup(d.gameId);
   if (l.home && l.away) throw new Error('排陣已經公開，不能再改');
+  if (!TEST && now >= lineupDeadline(l, start)) throw new Error('排陣已經截止，要延長請聯絡管理員');
   // 對手已經存好，這一存就會公開：要隊長明確同意（對手可能在他編輯時才存好）
   if (l[side === 'home' ? 'away' : 'home'] && !d.confirmPublish) return { status: 'confirm', message: '對手已經排好，存檔後會立刻公開' };
   l.date = g.date;
@@ -350,6 +386,7 @@ function publicLineups() {
     var l = JSON.parse(all[k]);
     if (!TEST && Date.now() > dayStart(l.date).getTime() + 3 * DAY_MS) return; // 打完的看賽果就好
     var g = { home: !!l.home, away: !!l.away };
+    if (l.until) g.until = l.until;
     if (g.home && g.away) g.sets = l.home.sets.map(function (names, i) { return { set: i + 1, home: names, away: l.away.sets[i] }; });
     out[k.slice((TEST + LINEUP_PREFIX).length)] = g;
   });
@@ -398,6 +435,8 @@ function openLive(d) {
 
   var l = getLineup(d.gameId);
   if (!TEST && !(l.home && l.away) && hours < LIVE_UNPUBLISHED_HOUR) throw new Error('兩隊排陣還沒公開，20:30 起可以直接記分');
+  // 主場自己還能排陣時先不給看，不然會先看到對手的排陣再排
+  if (!TEST && l.away && !l.home && Date.now() < lineupDeadline(l, dayStart(g.date).getTime())) throw new Error('對手已經排好，請先排陣再記分');
   var sets = [];
   for (var i = 0; i < TOTAL_SETS; i++) {
     sets.push({ set: i + 1, home: l.home ? l.home.sets[i] : [], away: l.away ? l.away.sets[i] : [], winner: null });
@@ -478,6 +517,59 @@ function liveFinish(d) {
 function awardRows(live, side) {
   var all = (live.awards || {})[side] || {};
   return Object.keys(all).map(function (n) { return { name: n, tb: all[n].tb, hat: all[n].hat, wh: all[n].wh, bed: all[n].bed }; });
+}
+
+// ===== 管理員修改正式賽果 =====
+// 讀出來的格式跟記分一樣（live），前端共用同一個畫面。version 是寫入時間，存檔時拿來確認中間沒有別人改過
+function readResult(gameId) {
+  var ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+  var rowsOf = function (name, cols) {
+    var sheet = ss.getSheetByName(name);
+    return sheet.getRange(2, 1, Math.max(sheet.getLastRow() - 1, 1), cols).getDisplayValues()
+      .filter(function (r) { return r[1].trim() === gameId; });
+  };
+  var split = function (v) { return v.split('、').map(function (x) { return x.trim(); }).filter(Boolean); };
+  var rows = rowsOf('results', 10);
+  if (rows.length !== TOTAL_SETS) throw new Error(rows.length ? '這場的賽果不是 15 局，請直接看試算表' : '這場還沒有正式賽果');
+  var home = rows[0][4], away = rows[0][6], awards = { home: {}, away: {} };
+  rowsOf('awards', 8).forEach(function (r) {
+    var side = r[2] === home ? 'home' : (r[2] === away ? 'away' : null);
+    if (side) awards[side][r[3].trim()] = { hat: toInt(r[4]), wh: toInt(r[5]), bed: toInt(r[6]), tb: toInt(r[7]) };
+  });
+  return {
+    version: rows[0][9],
+    live: {
+      date: rows[0][0], home: home, away: away, started: true, awards: awards,
+      sets: rows.map(function (r) { return { set: Number(r[2]), home: split(r[5]), away: split(r[7]), winner: r[8] === home ? 'home' : 'away' }; })
+        .sort(function (a, b) { return a.set - b.set; })
+    }
+  };
+}
+
+function resultGet(d) {
+  requireAdmin(d.captain);
+  var r = readResult(d.gameId);
+  return { status: 'success', live: r.live, version: r.version };
+}
+
+// 隊伍和日期沿用原本的，只能改選手、勝方、特殊獎。名單由 api/result.js 核對
+function resultSave(d) {
+  var m = requireAdmin(d.captain), old = readResult(d.gameId);
+  if (d.version !== old.version) throw new Error('這場賽果剛剛有人改過，請重新整理再改');
+  var next = { sets: d.sets, awards: d.awards || {} }, awards = {};
+  ['home', 'away'].forEach(function (side) {
+    awards[side] = awardRows(next, side);
+    awards[side].forEach(function (a) {
+      if (!d.sets.some(function (s) { return s[side].indexOf(a.name) >= 0; })) throw new Error(a.name + ' 有特殊獎但這場沒有出賽，請先扣掉，或把人換回去');
+    });
+  });
+  var game = { gameId: d.gameId, gameDate: old.live.date, homeTeam: old.live.home, awayTeam: old.live.away, sets: d.sets, awards: awards };
+  validate(game);
+  // 留一份修改前的內容，改錯了主辦可以在指令碼屬性找回來
+  PropertiesService.getScriptProperties().setProperty('resultold:' + d.gameId, JSON.stringify({
+    by: m.nick, at: Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd HH:mm'), result: old.live
+  }));
+  return saveGame(game);
 }
 
 // 清掉管理員在這一場的測試資料，不會動到正式的

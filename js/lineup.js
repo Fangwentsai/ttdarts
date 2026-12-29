@@ -88,6 +88,33 @@
         return Date.parse(`${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}T00:00:00+08:00`);
     }
 
+    /** 排陣收到什麼時候：比賽日 21:05，或管理員延長後的時間 */
+    const deadline = (date, st) => Math.max(startOf(date) + LineupRules.CLOSE_MS, (st && st.until) || 0);
+    const isAdmin = async () => !!(savedUser() && ((await captain()) || {}).admin);
+
+    /** match-preview.js 畫完後呼叫：管理員可以延長排陣 */
+    window.ttPreviewAdmin = async function (header, gameId, st) {
+        const row = document.querySelector(`[data-game="${gameId}"][data-date]`);
+        if (!row || !(await isAdmin()) || !header.isConnected) return;
+        const start = startOf(row.dataset.date), now = Date.now();
+        if (now < start - OPEN_DAYS * DAY || now >= start + DAY) return;
+        const label = el('span'), btn = el('button', { type: 'button', textContent: '延長排陣 30 分鐘' });
+        const show = until => {
+            const at = until >= start + DAY ? '24:00' : new Date(until).toLocaleTimeString('en-GB', { timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit' });
+            label.textContent = `排陣 ${at} 截止${until <= Date.now() ? '（已截止）' : ''}`;
+        };
+        show(deadline(row.dataset.date, st));
+        btn.onclick = async () => {
+            btn.disabled = true;
+            const r = await api('/api/lineup', { action: 'extend', gameId });
+            btn.disabled = false;
+            if (r.status !== 'success') return alert(r.message);
+            show(r.until);
+            window.ttLineups(true);
+        };
+        header.append(el('div', { className: 'mp-admin' }, label, btn));
+    };
+
     /** main.js 畫完賽程表後呼叫。games: [{ gameNumber, date, homeTeam, awayTeam, homeScore, awayScore }] */
     window.initLineupSchedule = async function (games) {
         const me = await captain();
@@ -100,6 +127,13 @@
                 el('button', { type: 'button', textContent: '登出', onclick: logout })));
         }
         if (me.admin && testMode()) return games.forEach(paintTest);
+        // 賽程表上還沒打的比賽，管理員點了也能開預覽（延長排陣）
+        if (me.admin) games.filter(g => !(g.homeScore && g.awayScore)).forEach(g => {
+            const row = document.querySelector(`tr[data-game="${g.gameNumber}"]`);
+            if (!row) return;
+            row.style.cursor = 'pointer';
+            row.onclick = () => openMatchPreview(g.homeTeam, g.awayTeam, g.gameNumber);
+        });
         const open = games.filter(g => {
             const start = startOf(g.date), now = Date.now();
             return (g.homeTeam === me.team || g.awayTeam === me.team) && !(g.homeScore && g.awayScore)
@@ -148,8 +182,8 @@
         if (!cell) return;
         const side = game.homeTeam === me.team ? 'home' : 'away';
         const done = st && st[side], published = st && st.home && st.away;
-        // 比賽日 21:05 截止排陣，伺服器也會擋（api/lineup.js）
-        const closed = Date.now() >= startOf(game.date) + LineupRules.CLOSE_MS;
+        // 比賽日 21:05 截止排陣，管理員可以延長；GAS 也會擋
+        const closed = Date.now() >= deadline(game.date, st);
         // 比賽日 20:00 起，主場改成記分（js/live.js）。主場還沒排陣又還沒開始記分，就多留一顆排陣
         if (side === 'home' && Date.now() >= startOf(game.date) + 20 * 3600000) {
             const late = !done && !(st && st.live) && !closed;
@@ -183,7 +217,7 @@
     }
 
     window.openPublished = openPublished;
-    window.ttUI = { api, el, startOf, openPublished, playerInfo };
+    window.ttUI = { api, el, startOf, openPublished, playerInfo, isAdmin };
     function openPublished(gameId, test) {
         showMatchDetails(`game_result/${SEASONS[CURRENT_SEASON].resultDir}/g${gameId.slice(1)}.html${test ? '?test=1' : ''}`);
     }

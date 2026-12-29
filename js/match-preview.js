@@ -287,6 +287,7 @@
             <div class="mp-footer">
                 📊 個人戰績來自${sheet.label} Google Sheets，即時更新
             </div>`;
+        if (gameId && window.ttPreviewAdmin) ttPreviewAdmin(card.querySelector('.mp-header'), gameId, lineup);
     };
 
     // ========== 關閉預覽 ==========

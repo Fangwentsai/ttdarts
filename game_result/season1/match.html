@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="/styles/common/match-result.css?v=20261223f">
     <style>.tt-stat td.aw { color:#B8892E; font-weight:bold; } .tt-stat td, .tt-stat th { text-align:center; } .tt-stat td:first-child, .tt-stat th:first-child { text-align:left; }
     .tt-live { display:inline-block; padding:3px 9px; border-radius:4px; background:#c8102e; color:#fff; font-size:12px; letter-spacing:1px; }
+    .tt-edit { display:block; width:100%; margin:0 0 12px; padding:12px; border:0; border-radius:8px; background:#101a2c; color:#fff; font:inherit; font-size:15px; font-weight:700; cursor:pointer; }
     .tt-msg { max-width:760px; margin:40px auto; text-align:center; color:#666; font-size:15px; }</style>
 </head>
 <body>
@@ -92,6 +93,8 @@
         head('meta', { name: 'description', content: 'TTDarts 條通飛鏢聯賽 ' + rows[0][0] + ' ' + gameId + ' 賽果：' + home + ' ' + wins('home') + ' 比 ' + wins('away') + ' ' + away + '，每局選手與特殊獎紀錄。' });
         head('link', { rel: 'canonical', href: 'https://ttdarts.com/game_result/' + season.resultDir + '/' + gameId.toLowerCase() + '.html' });
         renderTTResult({ date: rows[0][0], venue: ttVenue(home), home, away, types, linkPlayers: true }, sets, aw);
+        // 從網站的彈窗打開時，管理員可以修改（js/live.js）
+        if (parent !== window && parent.ttResultAdmin && seasonNum === CURRENT_SEASON) parent.ttResultAdmin(root, gameId);
     } catch (e) {
         console.error(e);
         msg('賽果讀取失敗，請稍後再試');

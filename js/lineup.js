@@ -148,9 +148,12 @@
         if (!cell) return;
         const side = game.homeTeam === me.team ? 'home' : 'away';
         const done = st && st[side], published = st && st.home && st.away;
-        // 比賽日 20:00 起，主場改成記分（js/live.js）
+        // 比賽日 20:00 起，主場改成記分（js/live.js）。主場還沒排陣又還沒開始記分，就多留一顆排陣
         if (side === 'home' && Date.now() >= startOf(game.date) + 20 * 3600000) {
-            cell.replaceChildren(el('button', { type: 'button', className: 'lineup-btn score-btn', textContent: '記分', onclick: e => { e.stopPropagation(); openScoring(game); } }));
+            const late = !done && !(st && st.live) && Date.now() < startOf(game.date) + DAY;
+            cell.replaceChildren(
+                ...(late ? [el('button', { type: 'button', className: 'lineup-btn', textContent: '排陣', onclick: e => { e.stopPropagation(); openEditor(game, me); } })] : []),
+                el('button', { type: 'button', className: 'lineup-btn score-btn', textContent: '記分', onclick: e => { e.stopPropagation(); openScoring(game); } }));
             return;
         }
         if (st && st.live) return; // 客隊看 LIVE，由 live.js 顯示

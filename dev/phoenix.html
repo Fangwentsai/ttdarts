@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>鳳凰個人檔案</title>
+    <title>鳳凰個人檔案(dev測試版本)</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" href="../images/favicon.ico">
     <style>
@@ -46,7 +46,7 @@
     </style>
 </head>
 <body>
-    <header><h1>鳳凰個人檔案</h1></header>
+    <header><h1>鳳凰個人檔案(dev測試版本)</h1></header>
     <main>
         <div class="card">
             <div class="who">
@@ -64,14 +64,15 @@
         <div class="card">
             <h3>歷次紀錄</h3>
             <table class="log">
-                <thead><tr><th>時間</th><th>等級</th><th>Rating</th><th>PPD</th><th>MPR</th></tr></thead>
+                <thead><tr><th>時間</th><th>等級</th><th>PPD</th><th>MPR</th></tr></thead>
                 <tbody id="log"></tbody>
             </table>
         </div>
     </main>
     <script>
         const $ = id => document.getElementById(id);
-        const FIELDS = [['等級', 'level', 0], ['Rating', 'webrate', 2], ['一般', 'general', 2], ['比賽', 'competition', 2], ['PPD', 'ppd', 2], ['MPR', 'mpr', 2]];
+        // 等級用鳳凰的 Rating 顯示到小數第二位；level（整數）只拿來選等級圖示
+        const FIELDS = [['等級', 'webrate', 2], ['一般', 'general', 2], ['比賽', 'competition', 2], ['PPD', 'ppd', 2], ['MPR', 'mpr', 2]];
         const when = s => new Date(s).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
         const cell = (text, cls = '') => { const td = document.createElement('td'); td.textContent = text; td.className = cls; return td; };
         const show = (v, digits) => v == null ? '－' : Number(v).toFixed(digits);
@@ -102,7 +103,7 @@
             $('times').textContent = `目前：${when(cur.checkedAt)}` + (prev ? `　上次：${when(prev.checkedAt)}` : '');
             $('log').replaceChildren(...records.map(r => {
                 const tr = document.createElement('tr');
-                tr.append(cell(when(r.checkedAt)), cell(show(r.level, 0)), cell(show(r.webrate, 2)), cell(show(r.ppd, 2)), cell(show(r.mpr, 2)));
+                tr.append(cell(when(r.checkedAt)), cell(show(r.webrate, 2)), cell(show(r.ppd, 2)), cell(show(r.mpr, 2)));
                 return tr;
             }));
         }

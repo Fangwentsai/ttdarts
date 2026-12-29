@@ -38,6 +38,9 @@
             border: 0; border-radius: 10px; background: #D4A845; color: #101A2C; cursor: pointer; font-family: inherit;
         }
         button:disabled { opacity: .5; cursor: default; }
+        h3 { margin: 0 0 6px; font-size: 1rem; }
+        .log td { padding: 8px 2px; font-size: .85rem; }
+        .log td:first-child { font-weight: 400; white-space: nowrap; }
         .note { font-size: .85rem; color: #666; line-height: 1.6; margin: 10px 0 0; }
         .err { color: #c0392b; }
     </style>
@@ -58,21 +61,20 @@
             <p class="note" id="times"></p>
             <p class="note err" id="msg" role="status"></p>
         </div>
+        <div class="card">
+            <h3>歷次紀錄</h3>
+            <table class="log">
+                <thead><tr><th>時間</th><th>等級</th><th>Rating</th><th>PPD</th><th>MPR</th></tr></thead>
+                <tbody id="log"></tbody>
+            </table>
+        </div>
     </main>
     <script>
         const $ = id => document.getElementById(id);
-        const KEY = 'phoenix:1239573';
         const FIELDS = [['等級', 'level', 0], ['Rating', 'webrate', 2], ['一般', 'general', 2], ['比賽', 'competition', 2], ['PPD', 'ppd', 2], ['MPR', 'mpr', 2]];
-        // 還沒有紀錄的裝置，從 2026/12/29 的數字開始比
-        const BASE = { name: '孤寂火星人', shop: '酌燒 串燒酒食・台北', level: 20, webrate: 20.61, general: 21.11, competition: 17.86, ppd: 33.67, mpr: 3.99, checkedAt: '2026-12-29' };
-        let state = { cur: BASE, prev: null };
-        try {
-            const saved = JSON.parse(localStorage.getItem(KEY));
-            if (saved && saved.cur) state = saved;
-        } catch (e) { /* 無痕模式等情況，當作沒查過 */ }
-
-        const when = s => s.length === 10 ? s.slice(5).replace('-', '/')
-            : new Date(s).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+        const when = s => new Date(s).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+        const cell = (text, cls = '') => { const td = document.createElement('td'); td.textContent = text; td.className = cls; return td; };
+        const show = (v, digits) => v == null ? '－' : Number(v).toFixed(digits);
 
         function diffCell(now, last, digits) {
             const td = document.createElement('td');
@@ -83,45 +85,48 @@
             return td;
         }
 
-        function render() {
-            const { cur, prev } = state;
+        // records 新的在前：第一筆是目前，第二筆是上次按更新的數字
+        function render(records) {
+            const [cur, prev] = records;
+            if (!cur) return;
             $('name').textContent = cur.name;
             $('shop').textContent = cur.shop;
             $('icon').src = `../images/rating30/${cur.level}.webp`;
             $('icon').alt = `等級 ${cur.level}`;
             $('rows').replaceChildren(...FIELDS.map(([label, key, digits]) => {
                 const tr = document.createElement('tr');
-                const cell = (text, cls) => { const td = document.createElement('td'); td.textContent = text; td.className = cls; return td; };
-                const show = v => v == null ? '－' : Number(v).toFixed(digits);
                 const last = prev ? prev[key] : null;
-                tr.append(cell(label, ''), cell(show(cur[key]), 'now'), cell(show(last), 'last'), diffCell(cur[key], last, digits));
+                tr.append(cell(label), cell(show(cur[key], digits), 'now'), cell(show(last, digits), 'last'), diffCell(cur[key], last, digits));
                 return tr;
             }));
-            $('times').textContent = `目前：${when(cur.checkedAt)}` + (prev ? `　上次：${when(prev.checkedAt)}` : '　按「更新」抓最新數字');
+            $('times').textContent = `目前：${when(cur.checkedAt)}` + (prev ? `　上次：${when(prev.checkedAt)}` : '');
+            $('log').replaceChildren(...records.map(r => {
+                const tr = document.createElement('tr');
+                tr.append(cell(when(r.checkedAt)), cell(show(r.level, 0)), cell(show(r.webrate, 2)), cell(show(r.ppd, 2)), cell(show(r.mpr, 2)));
+                return tr;
+            }));
         }
 
-        async function refresh() {
-            $('refresh').disabled = true;
-            $('refresh').textContent = '查詢中…';
+        async function load(method) {
+            const btn = $('refresh');
+            btn.disabled = true;
+            btn.textContent = '查詢中…';
             $('msg').textContent = '';
             try {
-                const r = await fetch('/api/phoenix');
-                const { status, message, ...data } = await r.json().catch(() => ({}));
-                if (!r.ok) throw new Error(message || '查詢失敗，請稍後再試');
-                // 每按一次都和前一次按的時候比，數字沒變就是持平
-                state = { cur: data, prev: state.cur };
-                render();
-                try { localStorage.setItem(KEY, JSON.stringify(state)); }
-                catch (e) { $('msg').textContent = '這個瀏覽器不能儲存紀錄，下次沒辦法比較'; }
+                const r = await fetch('/api/phoenix', { method });
+                const data = await r.json().catch(() => ({}));
+                if (!r.ok) throw new Error(data.message || '查詢失敗，請稍後再試');
+                render(data.records);
+                if (data.tooSoon) $('msg').textContent = '一分鐘內剛更新過，請稍後再按';
             } catch (e) {
                 $('msg').textContent = e instanceof TypeError ? '連線失敗，請檢查網路後再試' : e.message;
             }
-            $('refresh').disabled = false;
-            $('refresh').textContent = '更新';
+            btn.disabled = false;
+            btn.textContent = '更新';
         }
 
-        $('refresh').addEventListener('click', refresh);
-        render();   // 打開網頁只顯示上一次的結果，按了才更新，差距才不會被洗掉
+        $('refresh').addEventListener('click', () => load('POST'));
+        load('GET');   // 打開網頁只讀紀錄，按「更新」才會抓新的並存一筆
     </script>
 </body>
 </html>

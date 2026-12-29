@@ -88,7 +88,7 @@
         // records 新的在前：第一筆是目前，第二筆是上次按更新的數字
         function render(records) {
             const [cur, prev] = records;
-            if (!cur) return;
+            if (!cur) return ($('times').textContent = '還沒有紀錄，按「更新」抓第一筆');
             $('name').textContent = cur.name;
             $('shop').textContent = cur.shop;
             $('icon').src = `../images/rating30/${cur.level}.webp`;

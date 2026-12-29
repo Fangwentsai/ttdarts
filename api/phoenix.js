@@ -5,17 +5,38 @@
  *   POST /api/phoenix → 同上，先去鳳凰抓最新數字、存成一筆再回傳
  *                        上一筆不到一分鐘就不再存，回 tooSoon: true
  *
- * 紀錄存在 GitHub 的 phoenix-log 分支（log.json），不進 main，所以存檔不會觸發部署。
+ * 紀錄存在 GitHub 的 phoenix-log 分支（log.enc），不進 main，所以存檔不會觸發部署。
+ * repo 是公開的，所以整份先用 AES-256-GCM 加密，鑰匙由 GAS_SECRET 推導；換掉 GAS_SECRET 舊紀錄就解不開。
  * 寫入用選手資料頁同一個 GITHUB_TOKEN。只查下面這個會員編號，不收參數。
  */
+const crypto = require('crypto');
+
 const C_SEQ = '1239573';
-const LOG_URL = 'https://api.github.com/repos/Fangwentsai/ttdarts/contents/log.json';
+const LOG_URL = 'https://api.github.com/repos/Fangwentsai/ttdarts/contents/log.enc';
 const LOG_BRANCH = 'phoenix-log';
 const MIN_GAP_MS = 60 * 1000;
 const SHOW = 30;
 
 const num = v => { const n = parseFloat(v); return Number.isFinite(n) && n > 0 ? n : null; };
 class UserError extends Error {}
+
+const key = () => {
+    if (!process.env.GAS_SECRET) throw new Error('缺少 GAS_SECRET');
+    return Buffer.from(crypto.hkdfSync('sha256', process.env.GAS_SECRET, '', 'phoenix-log', 32));
+};
+// 格式：12 bytes iv + 16 bytes 驗證碼 + 密文
+function encrypt(records) {
+    const iv = crypto.randomBytes(12);
+    const c = crypto.createCipheriv('aes-256-gcm', key(), iv);
+    const body = Buffer.concat([c.update(JSON.stringify(records), 'utf8'), c.final()]);
+    return Buffer.concat([iv, c.getAuthTag(), body]);
+}
+function decrypt(buf) {
+    if (!buf.length) return [];   // 分支剛建好時是空檔
+    const d = crypto.createDecipheriv('aes-256-gcm', key(), buf.subarray(0, 12), { authTagLength: 16 });
+    d.setAuthTag(buf.subarray(12, 28));
+    return JSON.parse(Buffer.concat([d.update(buf.subarray(28)), d.final()]).toString('utf8'));
+}
 
 function github(url, options = {}) {
     return fetch(url, {
@@ -35,7 +56,7 @@ async function readLog() {
     const r = await github(`${LOG_URL}?ref=${LOG_BRANCH}`);
     if (!r.ok) throw new Error('讀取紀錄 HTTP ' + r.status);
     const file = await r.json();
-    return { sha: file.sha, records: JSON.parse(Buffer.from(file.content, 'base64').toString('utf8')) };
+    return { sha: file.sha, records: decrypt(Buffer.from(file.content, 'base64')) };
 }
 
 async function fetchProfile() {
@@ -81,8 +102,8 @@ module.exports = async (req, res) => {
             const r = await github(LOG_URL, {
                 method: 'PUT',
                 body: JSON.stringify({
-                    message: '鳳凰紀錄 ' + latest.checkedAt,
-                    content: Buffer.from(JSON.stringify(records, null, 1) + '\n').toString('base64'),
+                    message: 'update log',
+                    content: encrypt(records).toString('base64'),
                     branch: LOG_BRANCH,
                     sha: log.sha
                 })

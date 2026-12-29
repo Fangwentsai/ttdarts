@@ -54,7 +54,7 @@
                 <thead><tr><th></th><th>目前</th><th>上次</th><th>差距</th></tr></thead>
                 <tbody id="rows"></tbody>
             </table>
-            <button id="refresh" type="button">重新整理</button>
+            <button id="refresh" type="button">更新</button>
             <p class="note" id="times"></p>
             <p class="note err" id="msg" role="status"></p>
         </div>
@@ -97,7 +97,7 @@
                 tr.append(cell(label, ''), cell(show(cur[key]), 'now'), cell(show(last), 'last'), diffCell(cur[key], last, digits));
                 return tr;
             }));
-            $('times').textContent = `目前：${when(cur.checkedAt)}` + (prev ? `　上次：${when(prev.checkedAt)}` : '');
+            $('times').textContent = `目前：${when(cur.checkedAt)}` + (prev ? `　上次：${when(prev.checkedAt)}` : '　按「更新」抓最新數字');
         }
 
         async function refresh() {
@@ -108,9 +108,8 @@
                 const r = await fetch('/api/phoenix');
                 const { status, message, ...data } = await r.json().catch(() => ({}));
                 if (!r.ok) throw new Error(message || '查詢失敗，請稍後再試');
-                // 數字沒變就保留原本的「上次」，連按兩下才不會把差距洗成 0
-                const changed = !state.prev || FIELDS.some(([, k]) => data[k] !== state.cur[k]);
-                state = { cur: data, prev: changed ? state.cur : state.prev };
+                // 每按一次都和前一次按的時候比，數字沒變就是持平
+                state = { cur: data, prev: state.cur };
                 render();
                 try { localStorage.setItem(KEY, JSON.stringify(state)); }
                 catch (e) { $('msg').textContent = '這個瀏覽器不能儲存紀錄，下次沒辦法比較'; }
@@ -118,12 +117,11 @@
                 $('msg').textContent = e instanceof TypeError ? '連線失敗，請檢查網路後再試' : e.message;
             }
             $('refresh').disabled = false;
-            $('refresh').textContent = '重新整理';
+            $('refresh').textContent = '更新';
         }
 
         $('refresh').addEventListener('click', refresh);
-        render();
-        refresh();   // 打開或重新整理網頁也會更新
+        render();   // 打開網頁只顯示上一次的結果，按了才更新，差距才不會被洗掉
     </script>
 </body>
 </html>

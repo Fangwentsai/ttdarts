@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鳳凰個人檔案</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="../images/favicon.ico">
+    <style>
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+        }
+        header { background: #101A2C; color: #fff; padding: 16px 20px; }
+        header h1 { margin: 0; font-size: 1.3rem; }
+        main { max-width: 560px; margin: 0 auto; padding: 16px; }
+        .card { background: #fff; border: 1px solid #e3e6ec; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+        .who { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+        .who .photo { width: 106px; height: 80px; object-fit: cover; border-radius: 8px; background: #eceff4; }
+        .who .icon { width: 48px; height: 28px; object-fit: contain; display: block; margin-top: 4px; }
+        .who h2 { margin: 0; font-size: 1.25rem; }
+        .who p { margin: 2px 0 0; font-size: .85rem; color: #666; overflow-wrap: anywhere; }
+        table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+        th { font-size: .8rem; color: #666; font-weight: 600; padding: 6px 4px; text-align: right; }
+        td { padding: 12px 4px; border-top: 1px solid #eceff4; text-align: right; }
+        th:first-child, td:first-child { text-align: left; font-weight: 700; }
+        td.now { font-size: 1.25rem; font-weight: 700; }
+        td.last { color: #666; }
+        .up { color: #1e8449; font-weight: 700; }
+        .down { color: #c0392b; font-weight: 700; }
+        .same { color: #888; }
+        button {
+            width: 100%; padding: 14px; margin-top: 14px; font-size: 1.05rem; font-weight: 700;
+            border: 0; border-radius: 10px; background: #D4A845; color: #101A2C; cursor: pointer; font-family: inherit;
+        }
+        button:disabled { opacity: .5; cursor: default; }
+        .note { font-size: .85rem; color: #666; line-height: 1.6; margin: 10px 0 0; }
+        .err { color: #c0392b; }
+    </style>
+</head>
+<body>
+    <header><h1>鳳凰個人檔案</h1></header>
+    <main>
+        <div class="card">
+            <div class="who">
+                <img class="photo" src="https://www.phoenixdarts.com/tw/member/getmemberphoto?c_seq=1239573" alt="" referrerpolicy="no-referrer">
+                <div><h2 id="name"></h2><p id="shop"></p><img class="icon" id="icon" alt=""></div>
+            </div>
+            <table>
+                <thead><tr><th></th><th>目前</th><th>上次</th><th>差距</th></tr></thead>
+                <tbody id="rows"></tbody>
+            </table>
+            <button id="refresh" type="button">重新整理</button>
+            <p class="note" id="times"></p>
+            <p class="note err" id="msg" role="status"></p>
+        </div>
+    </main>
+    <script>
+        const $ = id => document.getElementById(id);
+        const KEY = 'phoenix:1239573';
+        const FIELDS = [['等級', 'level', 0], ['Rating', 'webrate', 2], ['一般', 'general', 2], ['比賽', 'competition', 2], ['PPD', 'ppd', 2], ['MPR', 'mpr', 2]];
+        // 還沒有紀錄的裝置，從 2026/12/29 的數字開始比
+        const BASE = { name: '孤寂火星人', shop: '酌燒 串燒酒食・台北', level: 20, webrate: 20.61, general: 21.11, competition: 17.86, ppd: 33.67, mpr: 3.99, checkedAt: '2026-12-29' };
+        let state = { cur: BASE, prev: null };
+        try {
+            const saved = JSON.parse(localStorage.getItem(KEY));
+            if (saved && saved.cur) state = saved;
+        } catch (e) { /* 無痕模式等情況，當作沒查過 */ }
+
+        const when = s => s.length === 10 ? s.slice(5).replace('-', '/')
+            : new Date(s).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+
+        function diffCell(now, last, digits) {
+            const td = document.createElement('td');
+            if (now == null || last == null) { td.textContent = '－'; td.className = 'same'; return td; }
+            const d = Number((now - last).toFixed(digits));
+            td.className = d > 0 ? 'up' : d < 0 ? 'down' : 'same';
+            td.textContent = d === 0 ? '持平' : `${d > 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(digits)}`;
+            return td;
+        }
+
+        function render() {
+            const { cur, prev } = state;
+            $('name').textContent = cur.name;
+            $('shop').textContent = cur.shop;
+            $('icon').src = `../images/rating30/${cur.level}.webp`;
+            $('icon').alt = `等級 ${cur.level}`;
+            $('rows').replaceChildren(...FIELDS.map(([label, key, digits]) => {
+                const tr = document.createElement('tr');
+                const cell = (text, cls) => { const td = document.createElement('td'); td.textContent = text; td.className = cls; return td; };
+                const show = v => v == null ? '－' : Number(v).toFixed(digits);
+                const last = prev ? prev[key] : null;
+                tr.append(cell(label, ''), cell(show(cur[key]), 'now'), cell(show(last), 'last'), diffCell(cur[key], last, digits));
+                return tr;
+            }));
+            $('times').textContent = `目前：${when(cur.checkedAt)}` + (prev ? `　上次：${when(prev.checkedAt)}` : '');
+        }
+
+        async function refresh() {
+            $('refresh').disabled = true;
+            $('refresh').textContent = '查詢中…';
+            $('msg').textContent = '';
+            try {
+                const r = await fetch('/api/phoenix');
+                const { status, message, ...data } = await r.json().catch(() => ({}));
+                if (!r.ok) throw new Error(message || '查詢失敗，請稍後再試');
+                // 數字沒變就保留原本的「上次」，連按兩下才不會把差距洗成 0
+                const changed = !state.prev || FIELDS.some(([, k]) => data[k] !== state.cur[k]);
+                state = { cur: data, prev: changed ? state.cur : state.prev };
+                render();
+                try { localStorage.setItem(KEY, JSON.stringify(state)); }
+                catch (e) { $('msg').textContent = '這個瀏覽器不能儲存紀錄，下次沒辦法比較'; }
+            } catch (e) {
+                $('msg').textContent = e instanceof TypeError ? '連線失敗，請檢查網路後再試' : e.message;
+            }
+            $('refresh').disabled = false;
+            $('refresh').textContent = '重新整理';
+        }
+
+        $('refresh').addEventListener('click', refresh);
+        render();
+        refresh();   // 打開或重新整理網頁也會更新
+    </script>
+</body>
+</html>

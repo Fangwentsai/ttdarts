@@ -23,7 +23,7 @@ module.exports = async (req, res) => {
 
     const back = (reason, cookies = []) => {
         res.setHeader('Set-Cookie', [clearStateCookie(), ...cookies]);
-        return res.redirect(302, reason ? `${ADMIN_PAGE}?login=${reason}` : ADMIN_PAGE);
+        return res.redirect(302, reason ? `${ADMIN_PAGE}?login=${reason}` : `${ADMIN_PAGE}?line=1`);
     };
     if (!lineReady()) return back('setup');
 

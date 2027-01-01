@@ -1530,3 +1530,7 @@ body {
 #captainPanel h2 { font-size: 24px; font-weight: 700; letter-spacing: 1px; }
 #loginChoices .line-btn { margin-top: 32px; }
 #loginChoices .admin-login { margin-top: 32px; }
+
+.remember-me { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 0 8px; font-size: 15px; cursor: pointer; }
+.remember-me input { width: 20px; height: 20px; margin: 0; flex: none; }
+.admin-line { margin-left: auto; padding: 12px; color: #fff; font-size: 14px; text-decoration: none; white-space: nowrap; }

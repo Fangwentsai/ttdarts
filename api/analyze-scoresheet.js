@@ -17,7 +17,7 @@
  *     發現①（先攻/勝負讀反）的源頭修正，不是事後修補
  */
 
-const { verifyAdmin } = require('./_lib/admin-auth');
+const { isAdminRequest } = require('./_lib/admin-auth');
 const { deskewScoresheet } = require('./_lib/deskew');
 const { readCheckboxes } = require('./_lib/checkbox-reader');
 
@@ -60,7 +60,7 @@ module.exports = async (req, res) => {
     if (!process.env.ADMIN_PASSWORD) {
         return res.status(500).json({ error: '伺服器尚未設定完成，請聯絡主辦' });
     }
-    if (!verifyAdmin((req.body || {}).password).ok) {
+    if (!isAdminRequest(req)) {
         await new Promise(r => setTimeout(r, WRONG_PASSWORD_DELAY_MS));
         return res.status(403).json({ error: '登入已失效，請重新登入後台再辨識' });
     }

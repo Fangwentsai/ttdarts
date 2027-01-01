@@ -110,16 +110,39 @@ function initializeLogin() {
         const btn = loginForm.querySelector('button[type="submit"]');
         btn.disabled = true;
         window.__adminPass = document.getElementById('password').value;
-        const result = await postToAdminApi({ action: 'ping' });
+        const remember = document.getElementById('rememberAdmin').checked;
+        const result = await postToAdminApi({ action: 'ping', remember });
         btn.disabled = false;
 
         if (result.status === 'success') {
+            setRemembered(remember);
             showAdminDashboard();
         } else {
             window.__adminPass = '';
             showLoginError(result.message || '登入失敗');
         }
     });
+}
+
+// 只記「這台勾過記住我」，用來決定開頁時要不要自動登入；真正的憑證是 HttpOnly cookie
+function setRemembered(on) {
+    try { on ? localStorage.setItem('ttAdminRemember', '1') : localStorage.removeItem('ttAdminRemember'); } catch (e) { /* 無痕模式 */ }
+}
+
+/** 開頁時自動登入。剛從 LINE 登入回來（?line）就不要搶，讓隊長流程走完 */
+async function resumeAdmin() {
+    let remembered = false;
+    try { remembered = localStorage.getItem('ttAdminRemember') === '1'; } catch (e) { /* 無痕模式 */ }
+    const q = new URLSearchParams(location.search);
+    if (q.has('line')) history.replaceState(null, '', location.pathname);
+    if (!remembered || q.has('line') || q.has('login')) return false;
+    const r = await postToAdminApi({ action: 'ping' });
+    if (r.status === 'success') {
+        showAdminDashboard();
+        return true;
+    }
+    if (r.message === '登入已過期，請重新登入') setRemembered(false);
+    return false;
 }
 
 function showLoginError(message) {
@@ -133,6 +156,7 @@ function showLoginError(message) {
 }
 
 function showAdminDashboard() {
+    window.__isAdmin = true;
     document.body.className = 'admin-mode';
     // 後台目前只用來審核隊長。要登錄或更正賽果、綁定卡片，用 admin.html?tools=1 打開
     const tools = new URLSearchParams(location.search).has('tools');
@@ -162,6 +186,9 @@ function logout() {
     document.getElementById('adminDashboard').style.display = 'none';
     
     // 清空表單
+    window.__isAdmin = false;
+    setRemembered(false);
+    postToAdminApi({ action: 'forget' }).then(r => { if (r.status !== 'success') alert('這台裝置的自動登入沒有清掉，請檢查網路後再登出一次'); });
     window.__adminPass = '';
     document.getElementById('password').value = '';
     

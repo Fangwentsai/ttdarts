@@ -63,7 +63,7 @@ async function initCaptain() {
         note.style.display = 'block';
     }
     const r = await captainApi();
-    if (window.__adminPass) return; // 等待期間主辦已經用密碼登入
+    if (window.__isAdmin || window.__adminPass) return; // 等待期間主辦已經用密碼登入
     if (r.status !== 'success') {
         // 有登入但查不到權限時才需要說明；本機預覽沒有 API 就維持登入畫面
         if (r.message && !r.message.startsWith('連線失敗')) {
@@ -197,4 +197,5 @@ async function decideCaptain(m, decision, label) {
     else alert(r.message);
 }
 
-document.addEventListener('DOMContentLoaded', initCaptain);
+// 這台記住了主辦就直接進後台，不然有 LINE 登入的人會被帶去賽程頁
+document.addEventListener('DOMContentLoaded', async () => { if (!(await resumeAdmin())) initCaptain(); });

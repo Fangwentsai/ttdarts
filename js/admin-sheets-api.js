@@ -20,7 +20,8 @@ const SHEETS_CONFIG = {
 
 /**
  * 後台所有寫入的唯一出口：帶登入時的密碼，交給 /api/save-game 驗證後轉寫試算表。
- * 密碼只放在記憶體（window.__adminPass），重新整理就要重新登入。
+ * 密碼只放在記憶體（window.__adminPass），重新整理就要重新登入；
+ * 勾過「30 天內不用再輸入密碼」的裝置由 HttpOnly cookie 證明身分，這裡不存密碼。
  * 任何失敗都回 { status: 'error', message }，呼叫端只要看 status。
  */
 async function postToAdminApi(payload) {

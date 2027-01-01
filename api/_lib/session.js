@@ -8,6 +8,7 @@
 const crypto = require('crypto');
 
 const SESSION_COOKIE = 'tt_captain';
+const ADMIN_COOKIE = 'tt_admin';
 const STATE_COOKIE = 'tt_line_state';
 const SESSION_MAX_AGE = 30 * 24 * 60 * 60; // 30 天
 const STATE_MAX_AGE = 10 * 60;             // 登入流程 10 分鐘內要走完
@@ -46,7 +47,13 @@ function readCookie(req, name) {
 const cookie = (name, value, maxAge) =>
     `${name}=${value}; Path=/api; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
 
+// 主辦勾「30 天內不用再輸入密碼」。簽章綁目前的密碼，ADMIN_PASSWORD 一換，所有裝置都要重新登入
+const adminPurpose = () => `admin-session-v1:${crypto.createHash('sha256').update(String(process.env.ADMIN_PASSWORD)).digest('hex')}`;
+
 module.exports = {
+    adminCookie: () => cookie(ADMIN_COOKIE, seal({ admin: true }, adminPurpose(), SESSION_MAX_AGE), SESSION_MAX_AGE),
+    clearAdminCookie: () => cookie(ADMIN_COOKIE, '', 0),
+    isRememberedAdmin: (req) => !!process.env.ADMIN_PASSWORD && !!open(readCookie(req, ADMIN_COOKIE), adminPurpose()),
     sessionCookie: (user) => cookie(SESSION_COOKIE, seal(user, 'captain-session-v1', SESSION_MAX_AGE), SESSION_MAX_AGE),
     clearSessionCookie: () => cookie(SESSION_COOKIE, '', 0),
     /** 回傳 { sub, name } 或 null */
